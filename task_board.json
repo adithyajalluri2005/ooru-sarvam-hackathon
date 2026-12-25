@@ -1,0 +1,12 @@
+[
+  {
+    "id": "T-001",
+    "goal": "Build local Ooru Chennai Tamil mission prototype with Sarvam voice adapters and testable practice and challenge rules.",
+    "owner": "builder",
+    "acceptance": [
+      "node --test test/ooru.test.mjs",
+      "node --check public/app.js"
+    ],
+    "status": "done"
+  }
+]

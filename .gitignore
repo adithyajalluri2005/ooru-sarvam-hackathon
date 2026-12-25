@@ -1,0 +1,11 @@
+__pycache__/
+.env
+.ooru/
+node_modules/
+
+# Agent workbench runtime output
+init_report.json
+feedback_record.jsonl
+outputs/verification/
+outputs/handoff/
+outputs/rule_report.json
