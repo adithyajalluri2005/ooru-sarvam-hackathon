@@ -1,7 +1,0 @@
-{
-  "task_id": "T-001",
-  "acceptance_criteria": [
-    "node --test test/ooru.test.mjs",
-    "node --check public/app.js"
-  ]
-}

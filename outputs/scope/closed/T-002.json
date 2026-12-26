@@ -1,9 +1,0 @@
-{
-  "task_id": "T-002",
-  "acceptance_criteria": [
-    "node --env-file=.env.example --check server.mjs",
-    "node --env-file=.env --check server.mjs",
-    "git check-ignore .env",
-    "node --test test/ooru.test.mjs"
-  ]
-}

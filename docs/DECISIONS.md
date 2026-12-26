@@ -1,0 +1,60 @@
+# Decisions
+
+When a decision changes, edit its row, and fix every file it affects on the same day.
+
+## Decided
+
+| Decision | Who and when | Why |
+| --- | --- | --- |
+| The first language is Malayalam | Aakash, 26 Dec | someone who has moved to Kerala for work |
+| 35 fixed modules, daily needs first | Aakash, 26 Dec | the order follows real life |
+| Tap and choose, like a game | Aakash, 26 Dec | it is not a book |
+| More than one answer can be right | Aakash, 26 Dec | everyone speaks their own way |
+| Every line in Manglish and Malayalam script | Aakash, 26 Dec | learners can't read the script |
+| Set scenes, then the learner's own situation | Aakash, 26 Dec | practise first, then real life |
+| Calls are spoken, with no text box | Aakash, 26 Dec | it should feel like ringing a friend |
+| It sounds like people aged 18 to 25 | Aakash, 26 Dec | never an uncle from the 90s |
+| Gemini runs the talk. Sarvam hears and speaks | Aakash, 26 Dec | see open question 5 |
+| One prompt file for all AI | Aakash, 26 Dec | one place to improve |
+| Native speakers correct the wording later | Aakash, 26 Dec | the course is a draft until then |
+
+## Waiting for both of us
+
+Nobody builds on these until both have said yes. Then move the row up, with both names.
+
+| # | Question | Suggestion | Why |
+| --- | --- | --- | --- |
+| 1 | Does Malayalam replace the Chennai Tamil prototype? | yes, and keep Tamil runnable in `legacy/` until we submit | one language done well |
+| 2 | Next.js, or the plain Node server in this repo? | Next.js, as the PRD says, reusing the ideas below | it goes live on Vercel easily |
+| 3 | Do these rules replace the Python workbench? | yes | see below |
+| 4 | Who takes which tasks? | the split in `docs/TASKS.md` | fewer collisions |
+| 5 | Stay with Gemini, or move the talk to Sarvam 105B? | start with Gemini. Compare both in task 2 with the same ten lines | judges may score how central Sarvam is. The model sits behind one function, so switching is cheap |
+| 6 | Is the app called Ooru or DesiLingo? | pick one before task 1, because it is on every screen | |
+
+## What we kept from the Tamil prototype
+
+`legacy/server.mjs` already solves problems we will meet again. Read it before tasks 5, 6 and 10:
+- each turn has an ID, so sending it twice counts once;
+- a second request waits its turn while one is being answered. On Vercel this needs another way, because copies of the
+  server don't share memory;
+- a size limit on every request, and a time limit on every outside call;
+- it refuses requests that come from another website;
+- "Undo" for the last turn;
+- made voice lines are kept and reused.
+
+## What we kept from the first workbench
+
+**Kept, because they are good:** one rules file for every agent, the repo as the memory instead of the chat, a written
+check for each task, staying inside the task, writing down failed attempts and risks, a yes for new packages, and the
+five review questions.
+
+**Changed, after testing the scripts on 26 December:**
+
+| What the scripts did | What we do now |
+| --- | --- |
+| passed a task that doesn't exist | the board in `docs/TASKS.md`, and a person tries each task |
+| stayed passed after the code was broken, until someone ran the test again | the check runs on the current code, and again on GitHub |
+| stayed failed for ever after one failure, even once it was fixed | only the newest result counts |
+| never noticed changes outside the task | files are named before work, and the other person reads the change |
+| kept handover notes out of git, so they stayed on one laptop | logs are in `docs/log/`, in git |
+| one state file for everybody, which two people would keep overwriting | one log file per person |

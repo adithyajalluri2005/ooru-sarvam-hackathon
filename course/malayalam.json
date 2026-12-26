@@ -1,0 +1,7864 @@
+{
+ "language": "ml-IN",
+ "status": "draft: wording not yet checked by native speakers",
+ "stages": [
+  {
+   "name": "Day 1: survive",
+   "can": "Land, eat, ride and ask for help",
+   "modules": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Week 1: settle in",
+   "can": "Find a room, shop, take the bus",
+   "modules": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "name": "Month 1: run your life",
+   "can": "Cook, fix things, work, say no",
+   "modules": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "name": "Months 2 and 3: make friends",
+   "can": "Chat, ask back, talk about family",
+   "modules": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "name": "After that: go deeper",
+   "can": "Tell stories, listen, joke, dream",
+   "modules": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": 1,
+   "name": "First words",
+   "can": "Agree, refuse, say thanks",
+   "pattern": "Add -o to turn a word into a question. Venam means want. Veno? asks if you want it.",
+   "task": "Say no to something today with just \"venda, thanks\".",
+   "lines": [
+    {
+     "id": "1.1",
+     "kind": "say",
+     "en": "Yes",
+     "ml": "ആ",
+     "ro": "aa",
+     "textbook": {
+      "ml": "അതെ",
+      "ro": "athe"
+     },
+     "note": "Just a sound, like \"yeah\"."
+    },
+    {
+     "id": "1.2",
+     "kind": "say",
+     "en": "No, there isn't any",
+     "ml": "ഇല്ല",
+     "ro": "illa",
+     "textbook": {
+      "ml": "ഇല്ല",
+      "ro": "illa"
+     },
+     "note": "Same in books and on the street."
+    },
+    {
+     "id": "1.3",
+     "kind": "say",
+     "en": "I don't want it",
+     "ml": "വേണ്ട",
+     "ro": "venda",
+     "textbook": {
+      "ml": "എനിക്ക് വേണ്ട",
+      "ro": "enikku venda"
+     },
+     "note": "One word is enough."
+    },
+    {
+     "id": "1.4",
+     "kind": "say",
+     "en": "Okay, done",
+     "ml": "സെറ്റ്",
+     "ro": "set",
+     "textbook": {
+      "ml": "ശരി",
+      "ro": "shari"
+     },
+     "note": "For friends. Shari is still fine with a shopkeeper."
+    },
+    {
+     "id": "1.5",
+     "kind": "say",
+     "en": "Thank you",
+     "ml": "താങ്ക്സ്",
+     "ro": "thanks",
+     "textbook": {
+      "ml": "നന്ദി",
+      "ro": "nandi"
+     },
+     "note": "Nandi sounds like a speech."
+    },
+    {
+     "id": "1.6",
+     "kind": "hear",
+     "en": "Do you want it?",
+     "ml": "വേണോ?",
+     "ro": "veno?",
+     "note": "You'll hear this all day."
+    },
+    {
+     "id": "1.7",
+     "kind": "hear",
+     "en": "Is that enough?",
+     "ml": "മതിയോ?",
+     "ro": "mathiyo?",
+     "note": "Asked while they pour or serve."
+    },
+    {
+     "id": "1.8",
+     "kind": "hear",
+     "en": "Come, sit",
+     "ml": "വാ, ഇരിക്ക്",
+     "ro": "vaa, irikku",
+     "note": "Friendly, not an order."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "വാ, ഇരിക്ക്",
+     "ro": "vaa, irikku",
+     "en": "Come, sit"
+    },
+    {
+     "who": "you",
+     "ml": "താങ്ക്സ്",
+     "ro": "thanks",
+     "en": "Thanks",
+     "wrong": [
+      "1.3",
+      "1.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ചായ വേണോ?",
+     "ro": "chaaya veno?",
+     "en": "Want some tea?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ",
+     "ro": "aa",
+     "en": "Yeah",
+     "wrong": [
+      "1.2",
+      "1.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ബിസ്ക്കറ്റ് വേണോ?",
+     "ro": "biscuit veno?",
+     "en": "Want a biscuit?"
+    },
+    {
+     "who": "you",
+     "ml": "വേണ്ട, താങ്ക്സ്",
+     "ro": "venda, thanks",
+     "en": "No, thanks",
+     "wrong": [
+      "1.2",
+      "1.8"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your friend offers a second cup. You're full.",
+     "right": [
+      "1.3"
+     ],
+     "wrong": [
+      "1.1",
+      "1.2"
+     ]
+    },
+    {
+     "q": "A friend says \"six o'clock at the beach?\" and you agree.",
+     "right": [
+      "1.4",
+      "1.1"
+     ],
+     "wrong": [
+      "1.3",
+      "1.2"
+     ]
+    },
+    {
+     "q": "A shopkeeper offers you a bag. You don't need it.",
+     "people": 2,
+     "options": [
+      {
+       "ml": "വേണ്ട",
+       "ro": "venda"
+      },
+      {
+       "ml": "ഇല്ല",
+       "ro": "illa"
+      },
+      {
+       "ml": "മതിയോ?",
+       "ro": "mathiyo?"
+      }
+     ],
+     "answer": 0,
+     "why": "Illa means there isn't any. Venda means I don't want it."
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "her house",
+    "goal": "Accept one thing and turn down another",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She made too many snacks",
+     "She is watching a film",
+     "The tea is too hot"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "name": "When you don't understand",
+   "can": "Slow people down instead of giving up",
+   "pattern": "-illa means it didn't happen. Manassilaayi is \"got it\". Manassilaayilla is \"didn't get it\".",
+   "task": "Ask one person \"ithinu enthaa parayaa?\" and learn a free word.",
+   "lines": [
+    {
+     "id": "2.1",
+     "kind": "say",
+     "en": "I didn't get that",
+     "ml": "മനസ്സിലായില്ല",
+     "ro": "manassilaayilla",
+     "textbook": {
+      "ml": "എനിക്ക് മനസ്സിലായില്ല",
+      "ro": "enikku manassilaayilla"
+     },
+     "note": "Say this before you switch to English."
+    },
+    {
+     "id": "2.2",
+     "kind": "say",
+     "en": "Can you say it again?",
+     "ml": "ഒന്നൂടെ പറയാമോ?",
+     "ro": "onnoode parayaamo?",
+     "textbook": {
+      "ml": "ഒരിക്കൽ കൂടി പറയാമോ?",
+      "ro": "orikkal koodi parayaamo?"
+     },
+     "note": "Orikkal koodi squeezes into onnoode."
+    },
+    {
+     "id": "2.3",
+     "kind": "say",
+     "en": "Can you say it slowly?",
+     "ml": "പതുക്കെ പറയാമോ?",
+     "ro": "pathukke parayaamo?",
+     "textbook": {
+      "ml": "ദയവായി പതുക്കെ സംസാരിക്കൂ",
+      "ro": "dayavaayi pathukke samsaarikkoo"
+     },
+     "note": "To a close friend, \"pathukke para\" is enough."
+    },
+    {
+     "id": "2.4",
+     "kind": "say",
+     "en": "What do you call this?",
+     "ml": "ഇതിന് എന്താ പറയാ?",
+     "ro": "ithinu enthaa parayaa?",
+     "textbook": {
+      "ml": "ഇതിനെ എന്താണ് വിളിക്കുന്നത്?",
+      "ro": "ithine enthaanu vilikkunnathu?"
+     },
+     "note": "Point at anything."
+    },
+    {
+     "id": "2.5",
+     "kind": "say",
+     "en": "I only know a little Malayalam",
+     "ml": "കുറച്ച് മലയാളമേ അറിയൂ",
+     "ro": "kurachu malayaalame ariyoo",
+     "textbook": {
+      "ml": "എനിക്ക് കുറച്ച് മലയാളം മാത്രമേ അറിയൂ",
+      "ro": "enikku kurachu malayaalam maathrame ariyoo"
+     },
+     "note": "People get kinder when you say this."
+    },
+    {
+     "id": "2.6",
+     "kind": "hear",
+     "en": "Did you get it?",
+     "ml": "മനസ്സിലായോ?",
+     "ro": "manassilaayo?",
+     "note": "Answer aa or illa."
+    },
+    {
+     "id": "2.7",
+     "kind": "hear",
+     "en": "Do you know Malayalam?",
+     "ml": "മലയാളം അറിയോ?",
+     "ro": "malayaalam ariyo?",
+     "note": "The next line will be fast, so be ready."
+    },
+    {
+     "id": "2.8",
+     "kind": "hear",
+     "en": "What is it? What do you need?",
+     "ml": "എന്താ?",
+     "ro": "enthaa?",
+     "note": "Short, but not rude."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ?",
+     "ro": "enthaa?",
+     "en": "What do you need?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇതിന് എന്താ പറയാ?",
+     "ro": "ithinu enthaa parayaa?",
+     "en": "What do you call this?",
+     "wrong": [
+      "2.1",
+      "2.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇതോ? ചിരവ",
+     "ro": "itho? chirava",
+     "en": "This? A coconut scraper"
+    },
+    {
+     "who": "you",
+     "ml": "ഒന്നൂടെ പറയാമോ?",
+     "ro": "onnoode parayaamo?",
+     "en": "Can you say it again?",
+     "wrong": [
+      "2.5",
+      "2.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ചിരവ. മനസ്സിലായോ?",
+     "ro": "chirava. manassilaayo?",
+     "en": "Chirava. Got it?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ, താങ്ക്സ്",
+     "ro": "aa, thanks",
+     "en": "Yes, thanks",
+     "wrong": [
+      "2.4",
+      "2.1"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Someone talks at full speed and you catch nothing.",
+     "right": [
+      "2.1",
+      "2.2",
+      "2.3"
+     ],
+     "wrong": [
+      "2.4",
+      "2.8"
+     ]
+    },
+    {
+     "q": "You see a strange fruit and want its name.",
+     "right": [
+      "2.4"
+     ],
+     "wrong": [
+      "2.1",
+      "2.5"
+     ]
+    },
+    {
+     "q": "They ask \"malayaalam ariyo?\" and you know a few words.",
+     "right": [
+      "2.5"
+     ],
+     "wrong": [
+      "2.4",
+      "2.2"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Rajan, a shopkeeper",
+    "place": "a small shop",
+    "goal": "Learn the name of something you're pointing at",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "He speaks very fast",
+     "The shop is noisy",
+     "He knows a little Hindi and is proud of it"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "name": "Numbers and money",
+   "can": "Ask the price and pay",
+   "pattern": "Ethra asks how much. Ethrayaa? is the price of one thing. Ethrayaayi? is what it all came to.",
+   "task": "Ask one price in Malayalam, even if you can see the tag.",
+   "lines": [
+    {
+     "id": "3.1",
+     "kind": "say",
+     "en": "How much is it?",
+     "ml": "എത്രയാ?",
+     "ro": "ethrayaa?",
+     "textbook": {
+      "ml": "എത്ര രൂപയാണ്?",
+      "ro": "ethra roopayaanu?"
+     },
+     "note": "Nobody says rupees. It's clear."
+    },
+    {
+     "id": "3.2",
+     "kind": "say",
+     "en": "How much in total?",
+     "ml": "എത്രയായി?",
+     "ro": "ethrayaayi?",
+     "textbook": {
+      "ml": "ആകെ എത്ര രൂപയായി?",
+      "ro": "aake ethra roopayaayi?"
+     },
+     "note": "For the end, when you pay."
+    },
+    {
+     "id": "3.3",
+     "kind": "say",
+     "en": "Do you take GPay?",
+     "ml": "ജിപേ ഉണ്ടോ?",
+     "ro": "GPay undo?",
+     "textbook": {
+      "ml": "നിങ്ങൾ ഗൂഗിൾ പേ സ്വീകരിക്കുമോ?",
+      "ro": "ningal Google Pay sweekarikkumo?"
+     },
+     "note": "Undo? works for asking about almost anything."
+    },
+    {
+     "id": "3.4",
+     "kind": "say",
+     "en": "I don't have change",
+     "ml": "ചില്ലറ ഇല്ല",
+     "ro": "chillara illa",
+     "textbook": {
+      "ml": "എന്റെ കയ്യിൽ ചില്ലറ ഇല്ല",
+      "ro": "ente kayyil chillara illa"
+     },
+     "note": "Chillara is coins and small notes."
+    },
+    {
+     "id": "3.5",
+     "kind": "say",
+     "en": "My change?",
+     "ml": "ബാക്കി തരോ?",
+     "ro": "baakki tharo?",
+     "textbook": {
+      "ml": "ബാക്കി പണം തരാമോ?",
+      "ro": "baakki panam tharaamo?"
+     },
+     "note": "Baakki is whatever is left over."
+    },
+    {
+     "id": "3.6",
+     "kind": "hear",
+     "en": "120 rupees",
+     "ml": "നൂറ്റിയിരുപത് രൂപ",
+     "ro": "noottiyirupathu roopa",
+     "note": "Listen for the first part: nootti means a hundred and something."
+    },
+    {
+     "id": "3.7",
+     "kind": "hear",
+     "en": "Do you have change?",
+     "ml": "ചില്ലറ ഉണ്ടോ?",
+     "ro": "chillara undo?",
+     "note": "Asked when you hand over a 500."
+    },
+    {
+     "id": "3.8",
+     "kind": "hear",
+     "en": "It comes to 200",
+     "ml": "ഇരുന്നൂറ് ആയി",
+     "ro": "irunnooru aayi",
+     "note": "Aayi means \"it became\"."
+    }
+   ],
+   "lookUp": [
+    {
+     "ml": "ഒന്ന്",
+     "ro": "onnu",
+     "en": "1"
+    },
+    {
+     "ml": "രണ്ട്",
+     "ro": "randu",
+     "en": "2"
+    },
+    {
+     "ml": "മൂന്ന്",
+     "ro": "moonnu",
+     "en": "3"
+    },
+    {
+     "ml": "നാല്",
+     "ro": "naalu",
+     "en": "4"
+    },
+    {
+     "ml": "അഞ്ച്",
+     "ro": "anju",
+     "en": "5"
+    },
+    {
+     "ml": "ആറ്",
+     "ro": "aaru",
+     "en": "6"
+    },
+    {
+     "ml": "ഏഴ്",
+     "ro": "ezhu",
+     "en": "7"
+    },
+    {
+     "ml": "എട്ട്",
+     "ro": "ettu",
+     "en": "8"
+    },
+    {
+     "ml": "ഒൻപത്",
+     "ro": "onpathu",
+     "en": "9"
+    },
+    {
+     "ml": "പത്ത്",
+     "ro": "pathu",
+     "en": "10"
+    },
+    {
+     "ml": "ഇരുപത്",
+     "ro": "irupathu",
+     "en": "20"
+    },
+    {
+     "ml": "അമ്പത്",
+     "ro": "ambathu",
+     "en": "50"
+    },
+    {
+     "ml": "നൂറ്",
+     "ro": "nooru",
+     "en": "100"
+    },
+    {
+     "ml": "ഇരുന്നൂറ്",
+     "ro": "irunnooru",
+     "en": "200"
+    },
+    {
+     "ml": "അഞ്ഞൂറ്",
+     "ro": "anjooru",
+     "en": "500"
+    },
+    {
+     "ml": "ആയിരം",
+     "ro": "aayiram",
+     "en": "1000"
+    }
+   ],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഇരുന്നൂറ് ആയി",
+     "ro": "irunnooru aayi",
+     "en": "It comes to 200"
+    },
+    {
+     "who": "you",
+     "ml": "ജിപേ ഉണ്ടോ?",
+     "ro": "GPay undo?",
+     "en": "Do you take GPay?",
+     "wrong": [
+      "3.4",
+      "3.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇല്ല. ചില്ലറ ഉണ്ടോ?",
+     "ro": "illa. chillara undo?",
+     "en": "No. Do you have change?"
+    },
+    {
+     "who": "you",
+     "ml": "ചില്ലറ ഇല്ല",
+     "ro": "chillara illa",
+     "en": "I don't have change",
+     "wrong": [
+      "3.1",
+      "3.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ശരി, അഞ്ഞൂറ് താ",
+     "ro": "shari, anjooru thaa",
+     "en": "Okay, give me 500"
+    },
+    {
+     "who": "you",
+     "ml": "ബാക്കി തരോ?",
+     "ro": "baakki tharo?",
+     "en": "My change?",
+     "wrong": [
+      "3.2",
+      "3.4"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "You point at a packet of chips.",
+     "right": [
+      "3.1"
+     ],
+     "wrong": [
+      "3.2",
+      "3.5"
+     ]
+    },
+    {
+     "q": "You bought five things and want to pay.",
+     "right": [
+      "3.2"
+     ],
+     "wrong": [
+      "3.4",
+      "3.5"
+     ]
+    },
+    {
+     "q": "She keeps your 500 and turns away.",
+     "right": [
+      "3.5"
+     ],
+     "wrong": [
+      "3.3",
+      "3.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila, who runs a small shop",
+    "place": "a small shop",
+    "goal": "Ask the price, pay and get your change",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "She has no change",
+     "The scanner isn't working",
+     "A long queue is waiting"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "name": "Take an auto",
+   "can": "Tell a driver, and bargain a little",
+   "pattern": "Put -il ponam after a place to say you need to go there: stationil ponam.",
+   "task": "Tell one driver where to stop, in Malayalam.",
+   "lines": [
+    {
+     "id": "4.1",
+     "kind": "say",
+     "en": "I need to go to the station",
+     "ml": "സ്റ്റേഷനിൽ പോണം",
+     "ro": "stationil ponam",
+     "textbook": {
+      "ml": "എനിക്ക് സ്റ്റേഷനിലേക്ക് പോകണം",
+      "ro": "enikku stationilekku pokanam"
+     },
+     "note": "Pokanam shrinks to ponam."
+    },
+    {
+     "id": "4.2",
+     "kind": "say",
+     "en": "That's too much",
+     "ml": "കൂടുതലാ",
+     "ro": "kooduthalaa",
+     "textbook": {
+      "ml": "ഇത് വളരെ കൂടുതലാണ്",
+      "ro": "ithu valare kooduthalaanu"
+     },
+     "note": "Say it with a smile, then wait."
+    },
+    {
+     "id": "4.3",
+     "kind": "say",
+     "en": "Can you bring it down?",
+     "ml": "കുറയ്ക്കാമോ?",
+     "ro": "kuraykkaamo?",
+     "textbook": {
+      "ml": "കുറയ്ക്കാൻ സാധിക്കുമോ?",
+      "ro": "kuraykkaan saadhikkumo?"
+     },
+     "note": "The bargaining word."
+    },
+    {
+     "id": "4.4",
+     "kind": "say",
+     "en": "Turn left there",
+     "ml": "അവിടെ ലെഫ്റ്റ്",
+     "ro": "avide left",
+     "textbook": {
+      "ml": "അവിടെ ഇടത്തോട്ട് തിരിയണം",
+      "ro": "avide idathottu thiriyanam"
+     },
+     "note": "Left and right are used as they are."
+    },
+    {
+     "id": "4.5",
+     "kind": "say",
+     "en": "Stop here",
+     "ml": "ഇവിടെ നിർത്തിയാ മതി",
+     "ro": "ivide nirthiyaa mathi",
+     "textbook": {
+      "ml": "ഇവിടെ നിർത്തൂ",
+      "ro": "ivide nirthoo"
+     },
+     "note": "Word for word: stopping here is enough."
+    },
+    {
+     "id": "4.6",
+     "kind": "hear",
+     "en": "Where do you want to go?",
+     "ml": "എവിടെ പോണം?",
+     "ro": "evide ponam?",
+     "note": "The first thing every driver says."
+    },
+    {
+     "id": "4.7",
+     "kind": "hear",
+     "en": "Get in",
+     "ml": "കേറിക്കോ",
+     "ro": "kerikko",
+     "note": "You have a deal."
+    },
+    {
+     "id": "4.8",
+     "kind": "hear",
+     "en": "It'll be 150",
+     "ml": "നൂറ്റമ്പത് ആവും",
+     "ro": "noottambathu aavum",
+     "note": "Aavum means \"it will be\"."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എവിടെ പോണം?",
+     "ro": "evide ponam?",
+     "en": "Where to?"
+    },
+    {
+     "who": "you",
+     "ml": "സ്റ്റേഷനിൽ പോണം",
+     "ro": "stationil ponam",
+     "en": "To the station",
+     "wrong": [
+      "4.3",
+      "4.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നൂറ്റമ്പത് ആവും",
+     "ro": "noottambathu aavum",
+     "en": "It'll be 150"
+    },
+    {
+     "who": "you",
+     "ml": "കൂടുതലാ. കുറയ്ക്കാമോ?",
+     "ro": "kooduthalaa. kuraykkaamo?",
+     "en": "Too much. Can you bring it down?",
+     "wrong": [
+      "4.1",
+      "4.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ",
+     "ro": "shari, noottiyirupathu. kerikko",
+     "en": "Okay, 120. Get in"
+    },
+    {
+     "who": "you",
+     "ml": "സെറ്റ്, ചേട്ടാ",
+     "ro": "set, chetta",
+     "en": "Done, brother",
+     "wrong": [
+      "4.5",
+      "4.2"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "The driver asks for double the usual price.",
+     "right": [
+      "4.2",
+      "4.3"
+     ],
+     "wrong": [
+      "4.5",
+      "4.1"
+     ]
+    },
+    {
+     "q": "You can see your gate on the right side of the road.",
+     "right": [
+      "4.5"
+     ],
+     "wrong": [
+      "4.1",
+      "4.3"
+     ]
+    },
+    {
+     "q": "He asks \"evide ponam?\"",
+     "right": [
+      "4.1"
+     ],
+     "wrong": [
+      "4.2",
+      "4.5"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Biju, a chatty auto driver",
+    "place": "an auto stand in Kochi",
+    "goal": "Reach the station for 120 or less",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "There's a big traffic block",
+     "It has started to rain",
+     "He is about to go home for lunch",
+     "He wants to know where you're from"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "name": "Eat at a hotel",
+   "can": "Order, check it's veg, take it away",
+   "pattern": "Mathi means enough, but it also means \"that'll do\": parcel mathi, a parcel will do.",
+   "task": "Order your next meal without pointing.",
+   "lines": [
+    {
+     "id": "5.1",
+     "kind": "say",
+     "en": "One meals, please",
+     "ml": "ഒരു ഊണ്",
+     "ro": "oru oonu",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു ഊണ് വേണം",
+      "ro": "enikku oru oonu venam"
+     },
+     "note": "Swap in anything: oru chaaya, oru dosa."
+    },
+    {
+     "id": "5.2",
+     "kind": "say",
+     "en": "What do you have?",
+     "ml": "എന്താ ഉള്ളത്?",
+     "ro": "enthaa ullathu?",
+     "textbook": {
+      "ml": "കഴിക്കാൻ എന്തെല്ലാം ഉണ്ട്?",
+      "ro": "kazhikkaan enthellaam undu?"
+     },
+     "note": "He'll say a long list very fast."
+    },
+    {
+     "id": "5.3",
+     "kind": "say",
+     "en": "Is this veg?",
+     "ml": "ഇത് വെജാണോ?",
+     "ro": "ithu veg aano?",
+     "textbook": {
+      "ml": "ഇത് സസ്യാഹാരമാണോ?",
+      "ro": "ithu sasyaahaaramaano?"
+     },
+     "note": "Ask again if you're not sure."
+    },
+    {
+     "id": "5.4",
+     "kind": "say",
+     "en": "Less spicy, please",
+     "ml": "എരിവ് കുറച്ച് മതി",
+     "ro": "erivu kurachu mathi",
+     "textbook": {
+      "ml": "എനിക്ക് എരിവ് കുറഞ്ഞ ഭക്ഷണം വേണം",
+      "ro": "enikku erivu kuranja bhakshanam venam"
+     },
+     "note": "Erivu is chilli heat."
+    },
+    {
+     "id": "5.5",
+     "kind": "say",
+     "en": "I'll take it away",
+     "ml": "പാഴ്സൽ മതി",
+     "ro": "parcel mathi",
+     "textbook": {
+      "ml": "ഇത് പൊതിഞ്ഞു തരാമോ?",
+      "ro": "ithu pothinju tharaamo?"
+     },
+     "note": "Parcel is the normal word for takeaway."
+    },
+    {
+     "id": "5.6",
+     "kind": "hear",
+     "en": "What would you like?",
+     "ml": "എന്താ വേണ്ടേ?",
+     "ro": "enthaa vende?",
+     "note": "Said before you've even sat down."
+    },
+    {
+     "id": "5.7",
+     "kind": "hear",
+     "en": "It's finished",
+     "ml": "തീർന്നു",
+     "ro": "theernnu",
+     "note": "Pick something else."
+    },
+    {
+     "id": "5.8",
+     "kind": "hear",
+     "en": "Anything else?",
+     "ml": "വേറെ വല്ലതും?",
+     "ro": "vere vallathum?",
+     "note": "Say venda if you're done."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ വേണ്ടേ?",
+     "ro": "enthaa vende?",
+     "en": "What would you like?"
+    },
+    {
+     "who": "you",
+     "ml": "എന്താ ഉള്ളത്?",
+     "ro": "enthaa ullathu?",
+     "en": "What do you have?",
+     "wrong": [
+      "5.7",
+      "5.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഊണ്, ബിരിയാണി, പൊറോട്ട",
+     "ro": "oonu, biriyani, porotta",
+     "en": "Meals, biryani, porotta"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരു ഊണ്",
+     "ro": "oru oonu",
+     "en": "One meals",
+     "wrong": [
+      "5.7",
+      "5.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വേറെ വല്ലതും?",
+     "ro": "vere vallathum?",
+     "en": "Anything else?"
+    },
+    {
+     "who": "you",
+     "ml": "വേണ്ട. എത്രയായി?",
+     "ro": "venda. ethrayaayi?",
+     "en": "No. How much?",
+     "wrong": [
+      "5.2",
+      "5.3"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "There's no menu on the wall.",
+     "right": [
+      "5.2"
+     ],
+     "wrong": [
+      "5.5",
+      "5.4"
+     ]
+    },
+    {
+     "q": "You don't eat meat and the curry looks unclear.",
+     "right": [
+      "5.3"
+     ],
+     "wrong": [
+      "5.5",
+      "5.1"
+     ]
+    },
+    {
+     "q": "You want to eat at home.",
+     "right": [
+      "5.5"
+     ],
+     "wrong": [
+      "5.2",
+      "5.7"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Rajan, who runs a small hotel",
+    "place": "a busy small hotel",
+    "goal": "Order lunch and take some home",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "The biryani is finished",
+     "It's crowded and he is rushing",
+     "He wants you to try the fish",
+     "A cricket match is on"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "name": "Get help fast",
+   "can": "Get people to help you in a bad moment",
+   "pattern": "Poyi means it went. Phone poyi: the phone is gone.",
+   "task": "Save 112 in your phone. It's India's emergency number.",
+   "lines": [
+    {
+     "id": "6.1",
+     "kind": "say",
+     "en": "Can you help me?",
+     "ml": "ഒന്ന് ഹെൽപ്പ് ചെയ്യാമോ?",
+     "ro": "onnu help cheyyaamo?",
+     "textbook": {
+      "ml": "എന്നെ സഹായിക്കാമോ?",
+      "ro": "enne sahaayikkaamo?"
+     },
+     "note": "Help is normal Malayalam now."
+    },
+    {
+     "id": "6.2",
+     "kind": "say",
+     "en": "Call an ambulance",
+     "ml": "ആംബുലൻസ് വിളിക്ക്",
+     "ro": "ambulance vilikku",
+     "textbook": {
+      "ml": "ദയവായി ആംബുലൻസ് വിളിക്കൂ",
+      "ro": "dayavaayi ambulance vilikkoo"
+     },
+     "note": "In an emergency, English is fine too. Just shout."
+    },
+    {
+     "id": "6.3",
+     "kind": "say",
+     "en": "I need to see a doctor",
+     "ml": "ഡോക്ടറെ കാണണം",
+     "ro": "doctore kaananam",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു ഡോക്ടറെ കാണണം",
+      "ro": "enikku oru doctore kaananam"
+     },
+     "note": "Kaananam means need to see."
+    },
+    {
+     "id": "6.4",
+     "kind": "say",
+     "en": "I lost my phone",
+     "ml": "ഫോൺ പോയി",
+     "ro": "phone poyi",
+     "textbook": {
+      "ml": "എന്റെ ഫോൺ നഷ്ടപ്പെട്ടു",
+      "ro": "ente phone nashtappettu"
+     },
+     "note": "Works for keys and wallets too."
+    },
+    {
+     "id": "6.5",
+     "kind": "say",
+     "en": "Where's the toilet?",
+     "ml": "ടോയ്‌ലറ്റ് എവിടാ?",
+     "ro": "toilet evidaa?",
+     "textbook": {
+      "ml": "ശുചിമുറി എവിടെയാണ്?",
+      "ro": "shuchimuri evideyaanu?"
+     },
+     "note": "Put any place in front of evidaa."
+    },
+    {
+     "id": "6.6",
+     "kind": "hear",
+     "en": "What happened?",
+     "ml": "എന്ത് പറ്റി?",
+     "ro": "enthu patti?",
+     "note": "People will ask this first."
+    },
+    {
+     "id": "6.7",
+     "kind": "hear",
+     "en": "Don't be scared",
+     "ml": "പേടിക്കണ്ട",
+     "ro": "pedikkanda",
+     "note": "You're in good hands."
+    },
+    {
+     "id": "6.8",
+     "kind": "hear",
+     "en": "One minute, I'll call",
+     "ml": "ഒരു മിനിറ്റ്, വിളിക്കാം",
+     "ro": "oru minute, vilikkaam",
+     "note": "Stay where you are."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്ത് പറ്റി?",
+     "ro": "enthu patti?",
+     "en": "What happened?"
+    },
+    {
+     "who": "you",
+     "ml": "ഫോൺ പോയി. ഒന്ന് ഹെൽപ്പ് ചെയ്യാമോ?",
+     "ro": "phone poyi. onnu help cheyyaamo?",
+     "en": "I lost my phone. Can you help me?",
+     "wrong": [
+      "6.5",
+      "6.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പേടിക്കണ്ട. എവിടെ വെച്ചാ പോയേ?",
+     "ro": "pedikkanda. evide vechaa poye?",
+     "en": "Don't be scared. Where did you lose it?"
+    },
+    {
+     "who": "you",
+     "ml": "ഓട്ടോയിൽ",
+     "ro": "autoyil",
+     "en": "In the auto",
+     "wrong": [
+      "6.2",
+      "6.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഒരു മിനിറ്റ്, വിളിക്കാം",
+     "ro": "oru minute, vilikkaam",
+     "en": "One minute, I'll call"
+    },
+    {
+     "who": "you",
+     "ml": "താങ്ക്സ് ചേച്ചി",
+     "ro": "thanks chechi",
+     "en": "Thanks, chechi",
+     "wrong": [
+      "6.3",
+      "6.4"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Someone has fallen and isn't moving.",
+     "right": [
+      "6.2",
+      "6.1"
+     ],
+     "wrong": [
+      "6.5",
+      "6.4"
+     ]
+    },
+    {
+     "q": "You've felt ill since morning.",
+     "right": [
+      "6.3"
+     ],
+     "wrong": [
+      "6.2",
+      "6.4"
+     ]
+    },
+    {
+     "q": "You're in a mall and it's urgent.",
+     "right": [
+      "6.5"
+     ],
+     "wrong": [
+      "6.4",
+      "6.3"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila chechi, a passer-by",
+    "place": "a busy street",
+    "goal": "Tell her your phone is lost and get help",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "She thinks you left it in the auto",
+     "It's getting dark",
+     "She is on her way to work"
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "name": "Say who you are",
+   "can": "Answer the four questions everyone asks",
+   "pattern": "-uvaa means you're doing it now: padikkuvaa, I'm learning.",
+   "task": "Tell one person where you're from, in Malayalam.",
+   "lines": [
+    {
+     "id": "7.1",
+     "kind": "say",
+     "en": "I'm Arjun",
+     "ml": "ഞാൻ അർജുൻ",
+     "ro": "njaan Arjun",
+     "textbook": {
+      "ml": "എന്റെ പേര് അർജുൻ എന്നാണ്",
+      "ro": "ente peru Arjun ennaanu"
+     },
+     "note": "Njaan stays this time, because who you are is the news."
+    },
+    {
+     "id": "7.2",
+     "kind": "say",
+     "en": "I'm from Hyderabad",
+     "ml": "നാട് ഹൈദരാബാദ്",
+     "ro": "naadu Hyderabad",
+     "textbook": {
+      "ml": "ഞാൻ ഹൈദരാബാദിൽ നിന്നാണ്",
+      "ro": "njaan Hyderabadil ninnaanu"
+     },
+     "note": "Naadu is your home place."
+    },
+    {
+     "id": "7.3",
+     "kind": "say",
+     "en": "I work here",
+     "ml": "ഇവിടെയാ ജോലി",
+     "ro": "ivideyaa joli",
+     "textbook": {
+      "ml": "ഞാൻ ഇവിടെ ജോലി ചെയ്യുന്നു",
+      "ro": "njaan ivide joli cheyyunnu"
+     },
+     "note": "Joli is work."
+    },
+    {
+     "id": "7.4",
+     "kind": "say",
+     "en": "I only came last week",
+     "ml": "കഴിഞ്ഞ ആഴ്ച വന്നതേ ഉള്ളൂ",
+     "ro": "kazhinja aazhcha vannathe ulloo",
+     "textbook": {
+      "ml": "ഞാൻ കഴിഞ്ഞ ആഴ്ചയാണ് വന്നത്",
+      "ro": "njaan kazhinja aazhchayaanu vannathu"
+     },
+     "note": "A good excuse for everything."
+    },
+    {
+     "id": "7.5",
+     "kind": "say",
+     "en": "I'm learning Malayalam",
+     "ml": "മലയാളം പഠിക്കുവാ",
+     "ro": "malayaalam padikkuvaa",
+     "textbook": {
+      "ml": "ഞാൻ മലയാളം പഠിക്കുകയാണ്",
+      "ro": "njaan malayaalam padikkukayaanu"
+     },
+     "note": "Expect a big smile."
+    },
+    {
+     "id": "7.6",
+     "kind": "hear",
+     "en": "What's your name?",
+     "ml": "പേരെന്താ?",
+     "ro": "perenthaa?",
+     "note": "Peru and enthaa stuck together."
+    },
+    {
+     "id": "7.7",
+     "kind": "hear",
+     "en": "Where are you from?",
+     "ml": "നാട് എവിടാ?",
+     "ro": "naadu evidaa?",
+     "note": "The favourite question in Kerala."
+    },
+    {
+     "id": "7.8",
+     "kind": "hear",
+     "en": "What do you do?",
+     "ml": "എന്താ ജോലി?",
+     "ro": "enthaa joli?",
+     "note": "Not rude here. Everyone asks."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "പേരെന്താ?",
+     "ro": "perenthaa?",
+     "en": "What's your name?"
+    },
+    {
+     "who": "you",
+     "ml": "ഞാൻ അർജുൻ",
+     "ro": "njaan Arjun",
+     "en": "I'm Arjun",
+     "wrong": [
+      "7.2",
+      "7.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നാട് എവിടാ?",
+     "ro": "naadu evidaa?",
+     "en": "Where are you from?"
+    },
+    {
+     "who": "you",
+     "ml": "നാട് ഹൈദരാബാദ്",
+     "ro": "naadu Hyderabad",
+     "en": "I'm from Hyderabad",
+     "wrong": [
+      "7.1",
+      "7.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "മലയാളം അറിയോ?",
+     "ro": "malayaalam ariyo?",
+     "en": "Do you know Malayalam?"
+    },
+    {
+     "who": "you",
+     "ml": "മലയാളം പഠിക്കുവാ",
+     "ro": "malayaalam padikkuvaa",
+     "en": "I'm learning Malayalam",
+     "wrong": [
+      "7.1",
+      "7.2"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "They ask \"enthaa joli?\" outside your office.",
+     "right": [
+      "7.3"
+     ],
+     "wrong": [
+      "7.1",
+      "7.4"
+     ]
+    },
+    {
+     "q": "You get lost and someone laughs kindly at your Malayalam.",
+     "right": [
+      "7.4",
+      "7.5"
+     ],
+     "wrong": [
+      "7.1",
+      "7.7"
+     ]
+    },
+    {
+     "q": "Someone says \"naadu evidaa?\"",
+     "right": [
+      "7.2"
+     ],
+     "wrong": [
+      "7.3",
+      "7.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Vineeth, a new colleague",
+    "place": "the office pantry",
+    "goal": "Say your name, where you're from and what you do",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "male",
+    "twists": [
+     "He has visited your city",
+     "He keeps offering snacks",
+     "He wants to teach you bad words"
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "name": "Find a room",
+   "can": "Ask about rent, water and moving in",
+   "pattern": "Onnu softens a request. Onnu kandotte? is \"could I just have a look?\"",
+   "task": "Ask one house owner about water before you ask about WiFi.",
+   "lines": [
+    {
+     "id": "8.1",
+     "kind": "say",
+     "en": "Is there a room?",
+     "ml": "റൂം ഉണ്ടോ?",
+     "ro": "room undo?",
+     "textbook": {
+      "ml": "ഇവിടെ മുറി ഒഴിവുണ്ടോ?",
+      "ro": "ivide muri ozhivundo?"
+     },
+     "note": "Undo? again."
+    },
+    {
+     "id": "8.2",
+     "kind": "say",
+     "en": "How much is the rent?",
+     "ml": "വാടക എത്രയാ?",
+     "ro": "vaadaka ethrayaa?",
+     "textbook": {
+      "ml": "മാസവാടക എത്ര രൂപയാണ്?",
+      "ro": "maasavaadaka ethra roopayaanu?"
+     },
+     "note": "Vaadaka is rent."
+    },
+    {
+     "id": "8.3",
+     "kind": "say",
+     "en": "Can I have a look?",
+     "ml": "ഒന്ന് കണ്ടോട്ടെ?",
+     "ro": "onnu kandotte?",
+     "textbook": {
+      "ml": "എനിക്ക് മുറി കാണാൻ സാധിക്കുമോ?",
+      "ro": "enikku muri kaanaan saadhikkumo?"
+     },
+     "note": "Polite and short."
+    },
+    {
+     "id": "8.4",
+     "kind": "say",
+     "en": "Is there water all the time?",
+     "ml": "വെള്ളം എപ്പഴും ഉണ്ടോ?",
+     "ro": "vellam eppazhum undo?",
+     "textbook": {
+      "ml": "വെള്ളം എല്ലായ്പ്പോഴും ലഭിക്കുമോ?",
+      "ro": "vellam ellaayppozhum labhikkumo?"
+     },
+     "note": "Ask before you pay the advance."
+    },
+    {
+     "id": "8.5",
+     "kind": "say",
+     "en": "When can I move in?",
+     "ml": "എപ്പഴാ കേറാൻ പറ്റാ?",
+     "ro": "eppazhaa keraan pattaa?",
+     "textbook": {
+      "ml": "എപ്പോൾ മുതൽ താമസിക്കാം?",
+      "ro": "eppol muthal thaamasikkaam?"
+     },
+     "note": "Keraan is to get in."
+    },
+    {
+     "id": "8.6",
+     "kind": "hear",
+     "en": "Two months' advance",
+     "ml": "രണ്ട് മാസത്തെ അഡ്വാൻസ് വേണം",
+     "ro": "randu maasathe advance venam",
+     "note": "Maasam is month."
+    },
+    {
+     "id": "8.7",
+     "kind": "hear",
+     "en": "Are you alone?",
+     "ml": "ഒറ്റയ്ക്കാണോ?",
+     "ro": "ottaykkaano?",
+     "note": "They want to know who will live there."
+    },
+    {
+     "id": "8.8",
+     "kind": "hear",
+     "en": "Come, I'll show you",
+     "ml": "വാ, കാണിക്കാം",
+     "ro": "vaa, kaanikkaam",
+     "note": "Follow him."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ?",
+     "ro": "enthaa?",
+     "en": "Yes, what is it?"
+    },
+    {
+     "who": "you",
+     "ml": "റൂം ഉണ്ടോ അങ്കിൾ?",
+     "ro": "room undo uncle?",
+     "en": "Is there a room, uncle?",
+     "wrong": [
+      "8.4",
+      "8.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഉണ്ട്. ഒറ്റയ്ക്കാണോ?",
+     "ro": "undu. ottaykkaano?",
+     "en": "There is. Are you alone?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. ഒന്ന് കണ്ടോട്ടെ?",
+     "ro": "aa. onnu kandotte?",
+     "en": "Yes. Can I have a look?",
+     "wrong": [
+      "8.1",
+      "8.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വാ, കാണിക്കാം",
+     "ro": "vaa, kaanikkaam",
+     "en": "Come, I'll show you"
+    },
+    {
+     "who": "you",
+     "ml": "വാടക എത്രയാ?",
+     "ro": "vaadaka ethrayaa?",
+     "en": "How much is the rent?",
+     "wrong": [
+      "8.1",
+      "8.3"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "You like the room and have your bags ready.",
+     "right": [
+      "8.5"
+     ],
+     "wrong": [
+      "8.1",
+      "8.3"
+     ]
+    },
+    {
+     "q": "You heard the taps run dry in the afternoon.",
+     "right": [
+      "8.4"
+     ],
+     "wrong": [
+      "8.3",
+      "8.1"
+     ]
+    },
+    {
+     "q": "He says \"undu\". You want to see it.",
+     "right": [
+      "8.3"
+     ],
+     "wrong": [
+      "8.1",
+      "8.6"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Thomas uncle, the house owner",
+    "place": "a house in Kakkanad",
+    "goal": "See the room and find out the rent and advance",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "male",
+    "twists": [
+     "He only wants quiet tenants",
+     "Another person is coming to see it today",
+     "He insists on giving you tea"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "name": "Buy things for the house",
+   "can": "Find the right size, colour and price",
+   "pattern": "Ithu is this, athu is that, ethu is which.",
+   "task": "Buy one thing for your room without saying \"how much\".",
+   "lines": [
+    {
+     "id": "9.1",
+     "kind": "say",
+     "en": "I need a bucket",
+     "ml": "ഒരു ബക്കറ്റ് വേണം",
+     "ro": "oru bucket venam",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു ബക്കറ്റ് ആവശ്യമുണ്ട്",
+      "ro": "enikku oru bucket aavashyamundu"
+     },
+     "note": "Say the thing, then venam."
+    },
+    {
+     "id": "9.2",
+     "kind": "say",
+     "en": "Is there a smaller one?",
+     "ml": "ഇതിലും ചെറുത് ഉണ്ടോ?",
+     "ro": "ithilum cheruthu undo?",
+     "textbook": {
+      "ml": "ഇതിനേക്കാൾ ചെറിയത് ഉണ്ടോ?",
+      "ro": "ithinekkaal cheriyathu undo?"
+     },
+     "note": "For bigger, say valuthu."
+    },
+    {
+     "id": "9.3",
+     "kind": "say",
+     "en": "Any other colour?",
+     "ml": "വേറെ കളർ ഉണ്ടോ?",
+     "ro": "vere colour undo?",
+     "textbook": {
+      "ml": "മറ്റൊരു നിറം ലഭ്യമാണോ?",
+      "ro": "mattoru niram labhyamaano?"
+     },
+     "note": "Vere means other."
+    },
+    {
+     "id": "9.4",
+     "kind": "say",
+     "en": "Not that, this one",
+     "ml": "അതല്ല, ഇത്",
+     "ro": "athalla, ithu",
+     "textbook": {
+      "ml": "അതല്ല, ഇത് തരൂ",
+      "ro": "athalla, ithu tharoo"
+     },
+     "note": "Your finger does the rest."
+    },
+    {
+     "id": "9.5",
+     "kind": "say",
+     "en": "Is this any good?",
+     "ml": "ഇത് കൊള്ളാമോ?",
+     "ro": "ithu kollaamo?",
+     "textbook": {
+      "ml": "ഇതിന്റെ ഗുണനിലവാരം നല്ലതാണോ?",
+      "ro": "ithinte gunanilavaaram nallathaano?"
+     },
+     "note": "Kollaam means it's decent."
+    },
+    {
+     "id": "9.6",
+     "kind": "hear",
+     "en": "Which size?",
+     "ml": "ഏത് സൈസാ?",
+     "ro": "ethu size aa?",
+     "note": "Ethu means which."
+    },
+    {
+     "id": "9.7",
+     "kind": "hear",
+     "en": "Go on, take it",
+     "ml": "എടുത്തോ",
+     "ro": "edutho",
+     "note": "Often said with a discount."
+    },
+    {
+     "id": "9.8",
+     "kind": "hear",
+     "en": "The price is fixed",
+     "ml": "ഇത് ഫിക്സഡാ",
+     "ro": "ithu fixed aa",
+     "note": "You can still try kuraykkaamo?"
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ വേണ്ടേ?",
+     "ro": "enthaa vende?",
+     "en": "What would you like?"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരു ബക്കറ്റ് വേണം",
+     "ro": "oru bucket venam",
+     "en": "I need a bucket",
+     "wrong": [
+      "9.7",
+      "9.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇത് മതിയോ?",
+     "ro": "ithu mathiyo?",
+     "en": "Will this do?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇതിലും ചെറുത് ഉണ്ടോ?",
+     "ro": "ithilum cheruthu undo?",
+     "en": "Is there a smaller one?",
+     "wrong": [
+      "9.1",
+      "9.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഉണ്ട്. ഇത് എടുത്തോ",
+     "ro": "undu. ithu edutho",
+     "en": "There is. Take this one"
+    },
+    {
+     "who": "you",
+     "ml": "സെറ്റ്. എത്രയാ?",
+     "ro": "set. ethrayaa?",
+     "en": "Done. How much?",
+     "wrong": [
+      "9.2",
+      "9.3"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "The bucket is as big as you are.",
+     "right": [
+      "9.2"
+     ],
+     "wrong": [
+      "9.3",
+      "9.5"
+     ]
+    },
+    {
+     "q": "You love it, but it's bright pink.",
+     "right": [
+      "9.3"
+     ],
+     "wrong": [
+      "9.1",
+      "9.2"
+     ]
+    },
+    {
+     "q": "She picks up the wrong one.",
+     "right": [
+      "9.4"
+     ],
+     "wrong": [
+      "9.5",
+      "9.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila, who runs a home shop",
+    "place": "a home goods shop",
+    "goal": "Buy a bucket in the size you want",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "Only red ones are left",
+     "She says plastic is bad and steel is better",
+     "There's an Onam offer"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "name": "Vegetables and fish",
+   "can": "Pick fresh things and get the fish cleaned",
+   "pattern": "To a friend you say thaa (give). To others, tharo? or tharaamo? is softer.",
+   "task": "Buy half a kilo of tomatoes without any English.",
+   "lines": [
+    {
+     "id": "10.1",
+     "kind": "say",
+     "en": "Half a kilo",
+     "ml": "അര കിലോ",
+     "ro": "ara kilo",
+     "textbook": {
+      "ml": "എനിക്ക് അര കിലോ വേണം",
+      "ro": "enikku ara kilo venam"
+     },
+     "note": "Just the amount."
+    },
+    {
+     "id": "10.2",
+     "kind": "say",
+     "en": "Is it fresh?",
+     "ml": "ഫ്രഷാണോ?",
+     "ro": "fresh aano?",
+     "textbook": {
+      "ml": "ഇത് ഇന്നത്തേതാണോ?",
+      "ro": "ithu innathethaano?"
+     },
+     "note": "Fresh is everyday Malayalam."
+    },
+    {
+     "id": "10.3",
+     "kind": "say",
+     "en": "Pick me good ones",
+     "ml": "നല്ലത് നോക്കി താ",
+     "ro": "nallathu nokki thaa",
+     "textbook": {
+      "ml": "എനിക്ക് നല്ലത് നോക്കി തരൂ",
+      "ro": "enikku nallathu nokki tharoo"
+     },
+     "note": "Add chechi or chetta to keep it friendly."
+    },
+    {
+     "id": "10.4",
+     "kind": "say",
+     "en": "Can you cut the fish?",
+     "ml": "മീൻ വെട്ടി തരോ?",
+     "ro": "meen vetti tharo?",
+     "textbook": {
+      "ml": "മീൻ മുറിച്ചു തരാമോ?",
+      "ro": "meen murichu tharaamo?"
+     },
+     "note": "They clean it too."
+    },
+    {
+     "id": "10.5",
+     "kind": "say",
+     "en": "Any others?",
+     "ml": "വേറെ ഉണ്ടോ?",
+     "ro": "vere undo?",
+     "textbook": {
+      "ml": "വേറെ എന്തെങ്കിലും ഉണ്ടോ?",
+      "ro": "vere enthenkilum undo?"
+     },
+     "note": "When you don't like what you see."
+    },
+    {
+     "id": "10.6",
+     "kind": "hear",
+     "en": "40 a kilo",
+     "ml": "കിലോ നാല്പത്",
+     "ro": "kilo naalpathu",
+     "note": "The amount first, then the price."
+    },
+    {
+     "id": "10.7",
+     "kind": "hear",
+     "en": "What shall I get you?",
+     "ml": "എന്താ എടുക്കണ്ടേ?",
+     "ro": "enthaa edukkande?",
+     "note": "Name the vegetable."
+    },
+    {
+     "id": "10.8",
+     "kind": "hear",
+     "en": "It came this morning",
+     "ml": "രാവിലെ വന്നതാ",
+     "ro": "raavile vannathaa",
+     "note": "Every fish came this morning."
+    }
+   ],
+   "lookUp": [
+    {
+     "ml": "തക്കാളി",
+     "ro": "thakkaali",
+     "en": "tomato"
+    },
+    {
+     "ml": "സവാള",
+     "ro": "savaala",
+     "en": "onion"
+    },
+    {
+     "ml": "ഉരുളക്കിഴങ്ങ്",
+     "ro": "urulakkizhangu",
+     "en": "potato"
+    },
+    {
+     "ml": "പച്ചമുളക്",
+     "ro": "pachamulaku",
+     "en": "green chilli"
+    },
+    {
+     "ml": "തേങ്ങ",
+     "ro": "thenga",
+     "en": "coconut"
+    },
+    {
+     "ml": "മത്തി",
+     "ro": "maththi",
+     "en": "sardine"
+    },
+    {
+     "ml": "ചെമ്മീൻ",
+     "ro": "chemmeen",
+     "en": "prawns"
+    }
+   ],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ എടുക്കണ്ടേ?",
+     "ro": "enthaa edukkande?",
+     "en": "What shall I get you?"
+    },
+    {
+     "who": "you",
+     "ml": "തക്കാളി, അര കിലോ",
+     "ro": "thakkaali, ara kilo",
+     "en": "Tomatoes, half a kilo",
+     "wrong": [
+      "10.4",
+      "10.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "കിലോ നാല്പത്",
+     "ro": "kilo naalpathu",
+     "en": "40 a kilo"
+    },
+    {
+     "who": "you",
+     "ml": "നല്ലത് നോക്കി താ ചേച്ചി",
+     "ro": "nallathu nokki thaa chechi",
+     "en": "Pick me good ones, chechi",
+     "wrong": [
+      "10.1",
+      "10.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "രാവിലെ വന്നതാ. ഇത് മതിയോ?",
+     "ro": "raavile vannathaa. ithu mathiyo?",
+     "en": "It came this morning. Is this enough?"
+    },
+    {
+     "who": "you",
+     "ml": "മതി. എത്രയായി?",
+     "ro": "mathi. ethrayaayi?",
+     "en": "Enough. How much?",
+     "wrong": [
+      "10.2",
+      "10.4"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "The fish has a strange smell.",
+     "right": [
+      "10.2",
+      "10.5"
+     ],
+     "wrong": [
+      "10.1",
+      "10.4"
+     ]
+    },
+    {
+     "q": "You have no knife at home.",
+     "right": [
+      "10.4"
+     ],
+     "wrong": [
+      "10.3",
+      "10.1"
+     ]
+    },
+    {
+     "q": "She starts filling the bag without looking.",
+     "right": [
+      "10.3"
+     ],
+     "wrong": [
+      "10.2",
+      "10.6"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila, who sells vegetables",
+    "place": "a vegetable market",
+    "goal": "Buy half a kilo of good tomatoes",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "Tomatoes went up this week",
+     "Half the tomatoes are soft today",
+     "She is closing in ten minutes",
+     "She pushes her fresh beans"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "name": "Groceries and quantities",
+   "can": "Buy rice, milk and the rest",
+   "pattern": "Say the amount, then the thing: oru kilo ari, randu packet paal.",
+   "task": "Ask for a cover (carry bag) in Malayalam at the till.",
+   "lines": [
+    {
+     "id": "11.1",
+     "kind": "say",
+     "en": "One kilo of rice",
+     "ml": "ഒരു കിലോ അരി",
+     "ro": "oru kilo ari",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു കിലോ അരി തരൂ",
+      "ro": "enikku oru kilo ari tharoo"
+     },
+     "note": "Swap ari for anything."
+    },
+    {
+     "id": "11.2",
+     "kind": "say",
+     "en": "Is there a small packet?",
+     "ml": "ചെറിയ പാക്കറ്റ് ഉണ്ടോ?",
+     "ro": "cheriya packet undo?",
+     "textbook": {
+      "ml": "ചെറിയ പൊതി ലഭിക്കുമോ?",
+      "ro": "cheriya pothi labhikkumo?"
+     },
+     "note": "Good when you live alone."
+    },
+    {
+     "id": "11.3",
+     "kind": "say",
+     "en": "That's all",
+     "ml": "ഇത്രേം മതി",
+     "ro": "ithrem mathi",
+     "textbook": {
+      "ml": "ഇത്ര മാത്രം മതി",
+      "ro": "ithra maathram mathi"
+     },
+     "note": "The answer to vere vallathum?"
+    },
+    {
+     "id": "11.4",
+     "kind": "say",
+     "en": "Can I have a bag?",
+     "ml": "ഒരു കവർ തരോ?",
+     "ro": "oru cover tharo?",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു സഞ്ചി തരാമോ?",
+      "ro": "enikku oru sanchi tharaamo?"
+     },
+     "note": "A cover is a carry bag here."
+    },
+    {
+     "id": "11.5",
+     "kind": "say",
+     "en": "Is it past the date?",
+     "ml": "ഡേറ്റ് കഴിഞ്ഞോ?",
+     "ro": "date kazhinjo?",
+     "textbook": {
+      "ml": "ഇതിന്റെ കാലാവധി കഴിഞ്ഞോ?",
+      "ro": "ithinte kaalaavadhi kazhinjo?"
+     },
+     "note": "Kazhinjo? asks if something is over."
+    },
+    {
+     "id": "11.6",
+     "kind": "hear",
+     "en": "Out of stock, it'll come tomorrow",
+     "ml": "സ്റ്റോക്കില്ല, നാളെ വരും",
+     "ro": "stock illa, naale varum",
+     "note": "Naale is tomorrow."
+    },
+    {
+     "id": "11.7",
+     "kind": "hear",
+     "en": "How much do you want?",
+     "ml": "എത്ര വേണം?",
+     "ro": "ethra venam?",
+     "note": "Answer with an amount."
+    },
+    {
+     "id": "11.8",
+     "kind": "hear",
+     "en": "Which brand?",
+     "ml": "ഏത് ബ്രാൻഡാ?",
+     "ro": "ethu brand aa?",
+     "note": "Point if you don't know."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ വേണ്ടേ?",
+     "ro": "enthaa vende?",
+     "en": "What would you like?"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരു കിലോ അരി",
+     "ro": "oru kilo ari",
+     "en": "One kilo of rice",
+     "wrong": [
+      "11.5",
+      "11.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വേറെ വല്ലതും?",
+     "ro": "vere vallathum?",
+     "en": "Anything else?"
+    },
+    {
+     "who": "you",
+     "ml": "പാൽ ഉണ്ടോ?",
+     "ro": "paal undo?",
+     "en": "Is there milk?",
+     "wrong": [
+      "11.4",
+      "11.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സ്റ്റോക്കില്ല, നാളെ വരും",
+     "ro": "stock illa, naale varum",
+     "en": "Out of stock, it'll come tomorrow"
+    },
+    {
+     "who": "you",
+     "ml": "ഇത്രേം മതി. ഒരു കവർ തരോ?",
+     "ro": "ithrem mathi. oru cover tharo?",
+     "en": "That's all. Can I have a bag?",
+     "wrong": [
+      "11.2",
+      "11.5"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "The curd packet looks old.",
+     "right": [
+      "11.5"
+     ],
+     "wrong": [
+      "11.2",
+      "11.4"
+     ]
+    },
+    {
+     "q": "You have six things and two hands.",
+     "right": [
+      "11.4"
+     ],
+     "wrong": [
+      "11.1",
+      "11.5"
+     ]
+    },
+    {
+     "q": "He asks \"vere vallathum?\" and you're done.",
+     "right": [
+      "11.3"
+     ],
+     "wrong": [
+      "11.5",
+      "11.7"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Rajan, who runs a grocery shop",
+    "place": "a corner grocery shop",
+    "goal": "Buy rice and one more thing",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "The milk hasn't come yet",
+     "He wants you to buy the bigger packet",
+     "His son is minding the till"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "name": "Buses and directions",
+   "can": "Get on the right bus and off at the right stop",
+   "pattern": "-umbo means when: ethumbo, when it reaches.",
+   "task": "Ask someone if this bus goes to your stop, even if you know.",
+   "lines": [
+    {
+     "id": "12.1",
+     "kind": "say",
+     "en": "Does this go to Kakkanad?",
+     "ml": "ഇത് കാക്കനാട് പോവോ?",
+     "ro": "ithu Kakkanad povo?",
+     "textbook": {
+      "ml": "ഈ ബസ് കാക്കനാട്ടേക്ക് പോകുമോ?",
+      "ro": "ee bus Kakkanaattekku pokumo?"
+     },
+     "note": "Ask before you get on."
+    },
+    {
+     "id": "12.2",
+     "kind": "say",
+     "en": "One to Kakkanad",
+     "ml": "ഒരു കാക്കനാട്",
+     "ro": "oru Kakkanad",
+     "textbook": {
+      "ml": "എനിക്ക് കാക്കനാട്ടേക്ക് ഒരു ടിക്കറ്റ് വേണം",
+      "ro": "enikku Kakkanaattekku oru ticket venam"
+     },
+     "note": "One, and the place. That's a ticket."
+    },
+    {
+     "id": "12.3",
+     "kind": "say",
+     "en": "Will you tell me when it's the stop?",
+     "ml": "സ്റ്റോപ്പ് എത്തുമ്പോ പറയോ?",
+     "ro": "stop ethumbo parayo?",
+     "textbook": {
+      "ml": "സ്റ്റോപ്പ് എത്തുമ്പോൾ പറയാമോ?",
+      "ro": "stop ethumbol parayaamo?"
+     },
+     "note": "Conductors really do."
+    },
+    {
+     "id": "12.4",
+     "kind": "say",
+     "en": "Is it far?",
+     "ml": "ഒരുപാട് ദൂരം ഉണ്ടോ?",
+     "ro": "orupaadu dooram undo?",
+     "textbook": {
+      "ml": "അത് വളരെ ദൂരെയാണോ?",
+      "ro": "athu valare dooreyaano?"
+     },
+     "note": "Orupaadu means a lot."
+    },
+    {
+     "id": "12.5",
+     "kind": "say",
+     "en": "Where's the bus stop?",
+     "ml": "ബസ് സ്റ്റോപ്പ് എവിടാ?",
+     "ro": "bus stop evidaa?",
+     "textbook": {
+      "ml": "ബസ് സ്റ്റോപ്പ് എവിടെയാണ്?",
+      "ro": "bus stop evideyaanu?"
+     },
+     "note": "Same evidaa as before."
+    },
+    {
+     "id": "12.6",
+     "kind": "hear",
+     "en": "Just go straight",
+     "ml": "നേരെ പോയാ മതി",
+     "ro": "nere poyaa mathi",
+     "note": "Nere is straight."
+    },
+    {
+     "id": "12.7",
+     "kind": "hear",
+     "en": "Move inside",
+     "ml": "അകത്തോട്ട് കേറി നിൽക്ക്",
+     "ro": "akathottu keri nilkku",
+     "note": "There's no space inside either."
+    },
+    {
+     "id": "12.8",
+     "kind": "hear",
+     "en": "Get off here",
+     "ml": "ഇവിടെ ഇറങ്ങിക്കോ",
+     "ro": "ivide irangikko",
+     "note": "Quick, before it moves."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "ഇത് കാക്കനാട് പോവോ?",
+     "ro": "ithu Kakkanad povo?",
+     "en": "Does this go to Kakkanad?",
+     "wrong": [
+      "12.3",
+      "12.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പോവും. കേറിക്കോ",
+     "ro": "povum. kerikko",
+     "en": "It does. Get in"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരു കാക്കനാട്. ഒരുപാട് ദൂരം ഉണ്ടോ?",
+     "ro": "oru Kakkanad. orupaadu dooram undo?",
+     "en": "One to Kakkanad. Is it far?",
+     "wrong": [
+      "12.5",
+      "12.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇല്ല. അകത്തോട്ട് കേറി നിൽക്ക്",
+     "ro": "illa. akathottu keri nilkku",
+     "en": "No. Move inside"
+    },
+    {
+     "who": "you",
+     "ml": "സ്റ്റോപ്പ് എത്തുമ്പോ പറയോ?",
+     "ro": "stop ethumbo parayo?",
+     "en": "Will you tell me when it's the stop?",
+     "wrong": [
+      "12.1",
+      "12.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇവിടെ ഇറങ്ങിക്കോ",
+     "ro": "ivide irangikko",
+     "en": "Get off here"
+    }
+   ],
+   "situations": [
+    {
+     "q": "You're on the bus and all the signs are in Malayalam.",
+     "right": [
+      "12.3"
+     ],
+     "wrong": [
+      "12.5",
+      "12.2"
+     ]
+    },
+    {
+     "q": "You're on the road and can't see any bus.",
+     "right": [
+      "12.5"
+     ],
+     "wrong": [
+      "12.3",
+      "12.2"
+     ]
+    },
+    {
+     "q": "You're choosing between a walk and an auto.",
+     "right": [
+      "12.4"
+     ],
+     "wrong": [
+      "12.2",
+      "12.3"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Suresh, a bus conductor",
+    "place": "a crowded city bus",
+    "goal": "Get a ticket and ask him to tell you your stop",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "The bus is packed",
+     "He has no change",
+     "The route changed today because of road work"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "name": "Days and time",
+   "can": "Fix a time and understand \"just now\"",
+   "pattern": "Pattum means can. Pattilla means can't. No grammar needed.",
+   "task": "Tell one person a time in Malayalam.",
+   "lines": [
+    {
+     "id": "13.1",
+     "kind": "say",
+     "en": "What time is it?",
+     "ml": "സമയം എത്രയായി?",
+     "ro": "samayam ethrayaayi?",
+     "textbook": {
+      "ml": "ഇപ്പോൾ സമയം എത്രയാണ്?",
+      "ro": "ippol samayam ethrayaanu?"
+     },
+     "note": "Same ethrayaayi you use for a bill."
+    },
+    {
+     "id": "13.2",
+     "kind": "say",
+     "en": "When?",
+     "ml": "എപ്പഴാ?",
+     "ro": "eppazhaa?",
+     "textbook": {
+      "ml": "എപ്പോഴാണ്?",
+      "ro": "eppozhaanu?"
+     },
+     "note": "The middle of the word softens."
+    },
+    {
+     "id": "13.3",
+     "kind": "say",
+     "en": "Will it be open tomorrow?",
+     "ml": "നാളെ തുറക്കോ?",
+     "ro": "naale thurakko?",
+     "textbook": {
+      "ml": "നാളെ കട തുറക്കുമോ?",
+      "ro": "naale kada thurakkumo?"
+     },
+     "note": "Ask this before any holiday or hartal (strike)."
+    },
+    {
+     "id": "13.4",
+     "kind": "say",
+     "en": "I'll come at six",
+     "ml": "ആറ് മണിക്ക് വരാം",
+     "ro": "aaru manikku varaam",
+     "textbook": {
+      "ml": "ഞാൻ ആറ് മണിക്ക് വരാം",
+      "ro": "njaan aaru manikku varaam"
+     },
+     "note": "Number, then manikku."
+    },
+    {
+     "id": "13.5",
+     "kind": "say",
+     "en": "Can't today, tomorrow",
+     "ml": "ഇന്ന് പറ്റില്ല, നാളെ",
+     "ro": "innu pattilla, naale",
+     "textbook": {
+      "ml": "ഇന്ന് സാധിക്കില്ല, നാളെ ആകാം",
+      "ro": "innu saadhikkilla, naale aakaam"
+     },
+     "note": "Innu is today."
+    },
+    {
+     "id": "13.6",
+     "kind": "hear",
+     "en": "It'll be a bit late",
+     "ml": "കുറച്ച് ലേറ്റാവും",
+     "ro": "kurachu late aavum",
+     "note": "A bit is never a bit."
+    },
+    {
+     "id": "13.7",
+     "kind": "hear",
+     "en": "Not on Sundays",
+     "ml": "ഞായറാഴ്ച ഇല്ല",
+     "ro": "njaayaraazhcha illa",
+     "note": "Njaayar is Sunday."
+    },
+    {
+     "id": "13.8",
+     "kind": "hear",
+     "en": "Coming right now",
+     "ml": "ഇപ്പൊ വരാം",
+     "ro": "ippo varaam",
+     "note": "Two minutes, or forty."
+    }
+   ],
+   "lookUp": [
+    {
+     "ml": "തിങ്കൾ",
+     "ro": "thinkal",
+     "en": "Monday"
+    },
+    {
+     "ml": "ചൊവ്വ",
+     "ro": "chovva",
+     "en": "Tuesday"
+    },
+    {
+     "ml": "ബുധൻ",
+     "ro": "budhan",
+     "en": "Wednesday"
+    },
+    {
+     "ml": "വ്യാഴം",
+     "ro": "vyaazham",
+     "en": "Thursday"
+    },
+    {
+     "ml": "വെള്ളി",
+     "ro": "velli",
+     "en": "Friday"
+    },
+    {
+     "ml": "ശനി",
+     "ro": "shani",
+     "en": "Saturday"
+    },
+    {
+     "ml": "ഞായർ",
+     "ro": "njaayar",
+     "en": "Sunday"
+    },
+    {
+     "ml": "ഇന്നലെ",
+     "ro": "innale",
+     "en": "yesterday"
+    }
+   ],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഇന്ന് വരുന്നോ?",
+     "ro": "innu varunno?",
+     "en": "Coming today?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇന്ന് പറ്റില്ല, നാളെ",
+     "ro": "innu pattilla, naale",
+     "en": "Can't today, tomorrow",
+     "wrong": [
+      "13.1",
+      "13.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നാളെ എപ്പഴാ?",
+     "ro": "naale eppazhaa?",
+     "en": "When tomorrow?"
+    },
+    {
+     "who": "you",
+     "ml": "ആറ് മണിക്ക് വരാം",
+     "ro": "aaru manikku varaam",
+     "en": "I'll come at six",
+     "wrong": [
+      "13.3",
+      "13.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഞാൻ കുറച്ച് ലേറ്റാവും",
+     "ro": "njaan kurachu late aavum",
+     "en": "I'll be a bit late"
+    },
+    {
+     "who": "you",
+     "ml": "സെറ്റ്",
+     "ro": "set",
+     "en": "Okay",
+     "wrong": [
+      "13.1",
+      "13.2"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your phone is dead and you have a bus to catch.",
+     "right": [
+      "13.1"
+     ],
+     "wrong": [
+      "13.3",
+      "13.4"
+     ]
+    },
+    {
+     "q": "The shop is closing and you still need rice.",
+     "right": [
+      "13.3"
+     ],
+     "wrong": [
+      "13.1",
+      "13.8"
+     ]
+    },
+    {
+     "q": "A friend asks you out tonight but you're working.",
+     "right": [
+      "13.5"
+     ],
+     "wrong": [
+      "13.1",
+      "13.2"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "on the phone",
+    "goal": "Move tonight's dinner to tomorrow and fix a time",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She already booked a table",
+     "She is free only after eight",
+     "She keeps saying ippo varaam"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "name": "Cook for yourself",
+   "can": "Ask for a recipe and survive it",
+   "pattern": "Poyi after a verb means \"oops, it happened\": karinju poyi, it got burnt.",
+   "task": "Ask a colleague how to make one dish.",
+   "lines": [
+    {
+     "id": "14.1",
+     "kind": "say",
+     "en": "How do you make this?",
+     "ml": "ഇത് എങ്ങനാ ഉണ്ടാക്കാ?",
+     "ro": "ithu enganaa undaakkaa?",
+     "textbook": {
+      "ml": "ഇത് എങ്ങനെയാണ് ഉണ്ടാക്കുന്നത്?",
+      "ro": "ithu enganeyaanu undaakkunnathu?"
+     },
+     "note": "You'll make a friend with this."
+    },
+    {
+     "id": "14.2",
+     "kind": "say",
+     "en": "How much salt do I add?",
+     "ml": "ഉപ്പ് എത്ര ഇടണം?",
+     "ro": "uppu ethra idanam?",
+     "textbook": {
+      "ml": "എത്ര ഉപ്പ് ചേർക്കണം?",
+      "ro": "ethra uppu cherkkanam?"
+     },
+     "note": "Idanam means need to put."
+    },
+    {
+     "id": "14.3",
+     "kind": "say",
+     "en": "Is this enough?",
+     "ml": "ഇത്രേം മതിയോ?",
+     "ro": "ithrem mathiyo?",
+     "textbook": {
+      "ml": "ഇത്രയും മതിയാകുമോ?",
+      "ro": "ithrayum mathiyaakumo?"
+     },
+     "note": "Ithrem means this much."
+    },
+    {
+     "id": "14.4",
+     "kind": "say",
+     "en": "The gas is finished",
+     "ml": "ഗ്യാസ് തീർന്നു",
+     "ro": "gas theernnu",
+     "textbook": {
+      "ml": "പാചകവാതകം തീർന്നുപോയി",
+      "ro": "paachakavaathakam theernnupoyi"
+     },
+     "note": "Always during dinner."
+    },
+    {
+     "id": "14.5",
+     "kind": "say",
+     "en": "It got burnt",
+     "ml": "കരിഞ്ഞു പോയി",
+     "ro": "karinju poyi",
+     "textbook": {
+      "ml": "ഭക്ഷണം കരിഞ്ഞുപോയി",
+      "ro": "bhakshanam karinjupoyi"
+     },
+     "note": "You'll need this one."
+    },
+    {
+     "id": "14.6",
+     "kind": "hear",
+     "en": "Add a little water",
+     "ml": "കുറച്ച് വെള്ളം ഒഴിക്ക്",
+     "ro": "kurachu vellam ozhikku",
+     "note": "Ozhikku is pour."
+    },
+    {
+     "id": "14.7",
+     "kind": "hear",
+     "en": "Lower the flame",
+     "ml": "തീ കുറയ്ക്ക്",
+     "ro": "thee kuraykku",
+     "note": "Same kuraykku as bargaining: make it less."
+    },
+    {
+     "id": "14.8",
+     "kind": "hear",
+     "en": "Did it come out well?",
+     "ml": "നന്നായോ?",
+     "ro": "nannaayo?",
+     "note": "Say aa, whatever happened."
+    }
+   ],
+   "lookUp": [
+    {
+     "ml": "ഉപ്പ്",
+     "ro": "uppu",
+     "en": "salt"
+    },
+    {
+     "ml": "മുളകുപൊടി",
+     "ro": "mulakupodi",
+     "en": "chilli powder"
+    },
+    {
+     "ml": "മഞ്ഞൾ",
+     "ro": "manjal",
+     "en": "turmeric"
+    },
+    {
+     "ml": "വെളിച്ചെണ്ണ",
+     "ro": "velichenna",
+     "en": "coconut oil"
+    },
+    {
+     "ml": "വെളുത്തുള്ളി",
+     "ro": "veluthulli",
+     "en": "garlic"
+    },
+    {
+     "ml": "ഇഞ്ചി",
+     "ro": "inchi",
+     "en": "ginger"
+    }
+   ],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "നന്നായോ?",
+     "ro": "nannaayo?",
+     "en": "Did it come out well?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇല്ല ആന്റി, കരിഞ്ഞു പോയി",
+     "ro": "illa aunty, karinju poyi",
+     "en": "No aunty, it got burnt",
+     "wrong": [
+      "14.4",
+      "14.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അയ്യോ! തീ കുറയ്ക്ക്",
+     "ro": "ayyo! thee kuraykku",
+     "en": "Oh no! Lower the flame"
+    },
+    {
+     "who": "you",
+     "ml": "ഉപ്പ് എത്ര ഇടണം?",
+     "ro": "uppu ethra idanam?",
+     "en": "How much salt do I add?",
+     "wrong": [
+      "14.5",
+      "14.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "കുറച്ച് മതി. വെള്ളം ഒഴിക്ക്",
+     "ro": "kurachu mathi. vellam ozhikku",
+     "en": "Just a little. Add water"
+    },
+    {
+     "who": "you",
+     "ml": "ഇത്രേം മതിയോ?",
+     "ro": "ithrem mathiyo?",
+     "en": "Is this enough?",
+     "wrong": [
+      "14.4",
+      "14.5"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your neighbour's curry is the best thing you've eaten.",
+     "right": [
+      "14.1"
+     ],
+     "wrong": [
+      "14.2",
+      "14.4"
+     ]
+    },
+    {
+     "q": "You're cooking and the flame goes out by itself.",
+     "right": [
+      "14.4"
+     ],
+     "wrong": [
+      "14.5",
+      "14.3"
+     ]
+    },
+    {
+     "q": "There's smoke and everything is black.",
+     "right": [
+      "14.5"
+     ],
+     "wrong": [
+      "14.2",
+      "14.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Latha aunty, your neighbour",
+    "place": "on the phone from your kitchen",
+    "goal": "Find out how to save your curry",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "female",
+    "twists": [
+     "She thinks you eat too little",
+     "She wants to come over and cook it herself",
+     "Her own recipe is a secret"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "name": "Get something fixed",
+   "can": "Call someone and explain what's broken",
+   "pattern": "-aan patto? asks \"can you?\": varaan patto?, can you come?",
+   "task": "Report one small problem in Malayalam.",
+   "lines": [
+    {
+     "id": "15.1",
+     "kind": "say",
+     "en": "The fan isn't working",
+     "ml": "ഫാൻ വർക്ക് ചെയ്യുന്നില്ല",
+     "ro": "fan work cheyyunnilla",
+     "textbook": {
+      "ml": "ഫാൻ പ്രവർത്തിക്കുന്നില്ല",
+      "ro": "fan pravarthikkunnilla"
+     },
+     "note": "Swap fan for WiFi, AC or light."
+    },
+    {
+     "id": "15.2",
+     "kind": "say",
+     "en": "The power's gone",
+     "ml": "കറന്റ് പോയി",
+     "ro": "current poyi",
+     "textbook": {
+      "ml": "വൈദ്യുതി നിലച്ചു",
+      "ro": "vaidyuthi nilachu"
+     },
+     "note": "Current is electricity here."
+    },
+    {
+     "id": "15.3",
+     "kind": "say",
+     "en": "Water is leaking",
+     "ml": "വെള്ളം ലീക്കാവുന്നുണ്ട്",
+     "ro": "vellam leak aavunnundu",
+     "textbook": {
+      "ml": "വെള്ളം ചോരുന്നുണ്ട്",
+      "ro": "vellam chorunnundu"
+     },
+     "note": "Say where: bathroomil."
+    },
+    {
+     "id": "15.4",
+     "kind": "say",
+     "en": "Can you come today?",
+     "ml": "ഇന്ന് വരാൻ പറ്റോ?",
+     "ro": "innu varaan patto?",
+     "textbook": {
+      "ml": "ഇന്ന് വരാൻ സാധിക്കുമോ?",
+      "ro": "innu varaan saadhikkumo?"
+     },
+     "note": "Patto? is \"possible?\""
+    },
+    {
+     "id": "15.5",
+     "kind": "say",
+     "en": "How much to fix it?",
+     "ml": "ശരിയാക്കാൻ എത്രയാവും?",
+     "ro": "shariyaakkaan ethrayaavum?",
+     "textbook": {
+      "ml": "ഇത് നന്നാക്കാൻ എത്ര രൂപയാകും?",
+      "ro": "ithu nannaakkaan ethra roopayaakum?"
+     },
+     "note": "Ask before he opens his bag."
+    },
+    {
+     "id": "15.6",
+     "kind": "hear",
+     "en": "Let me look",
+     "ml": "നോക്കട്ടെ",
+     "ro": "nokkatte",
+     "note": "Followed by a long silence."
+    },
+    {
+     "id": "15.7",
+     "kind": "hear",
+     "en": "You'll need a new one",
+     "ml": "പുതിയത് വേണ്ടി വരും",
+     "ro": "puthiyathu vendi varum",
+     "note": "Ask the price first."
+    },
+    {
+     "id": "15.8",
+     "kind": "hear",
+     "en": "It's fixed",
+     "ml": "ശരിയായി",
+     "ro": "shariyaayi",
+     "note": "Test it before he leaves."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഹലോ, എന്താ?",
+     "ro": "hello, enthaa?",
+     "en": "Hello, what is it?"
+    },
+    {
+     "who": "you",
+     "ml": "ചേട്ടാ, ഫാൻ വർക്ക് ചെയ്യുന്നില്ല",
+     "ro": "chetta, fan work cheyyunnilla",
+     "en": "Chetta, the fan isn't working",
+     "wrong": [
+      "15.5",
+      "15.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "കറന്റ് ഉണ്ടോ?",
+     "ro": "current undo?",
+     "en": "Is there power?"
+    },
+    {
+     "who": "you",
+     "ml": "ഉണ്ട്. ഇന്ന് വരാൻ പറ്റോ?",
+     "ro": "undu. innu varaan patto?",
+     "en": "There is. Can you come today?",
+     "wrong": [
+      "15.2",
+      "15.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വൈകിട്ട് വരാം",
+     "ro": "vaikittu varaam",
+     "en": "I'll come in the evening"
+    },
+    {
+     "who": "you",
+     "ml": "ശരിയാക്കാൻ എത്രയാവും?",
+     "ro": "shariyaakkaan ethrayaavum?",
+     "en": "How much to fix it?",
+     "wrong": [
+      "15.3",
+      "15.4"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your whole street is dark.",
+     "right": [
+      "15.2"
+     ],
+     "wrong": [
+      "15.1",
+      "15.3"
+     ]
+    },
+    {
+     "q": "There's a pool on the bathroom floor.",
+     "right": [
+      "15.3"
+     ],
+     "wrong": [
+      "15.2",
+      "15.1"
+     ]
+    },
+    {
+     "q": "He says it's a small job and picks up his tools.",
+     "right": [
+      "15.5"
+     ],
+     "wrong": [
+      "15.2",
+      "15.4"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Suresh, an electrician",
+    "place": "on the phone",
+    "goal": "Get him to come today and ask the cost",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "He is on another job",
+     "There's a power cut in the whole area",
+     "He asks many questions first"
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "name": "Neighbours and house help",
+   "can": "Say hello, ask small favours",
+   "pattern": "-aa at the end can mean if: vannaa, if it comes.",
+   "task": "Say hello to one neighbour by asking them something.",
+   "lines": [
+    {
+     "id": "16.1",
+     "kind": "say",
+     "en": "I've just moved in next door",
+     "ml": "അപ്പുറത്ത് പുതിയതായി വന്നതാ",
+     "ro": "appurathu puthiyathaayi vannathaa",
+     "textbook": {
+      "ml": "ഞാൻ അടുത്ത വീട്ടിൽ പുതുതായി താമസം തുടങ്ങി",
+      "ro": "njaan adutha veettil puthuthaayi thaamasam thudangi"
+     },
+     "note": "Appurathu is next door."
+    },
+    {
+     "id": "16.2",
+     "kind": "say",
+     "en": "Will you come tomorrow, chechi?",
+     "ml": "നാളെ വരോ ചേച്ചി?",
+     "ro": "naale varo chechi?",
+     "textbook": {
+      "ml": "നിങ്ങൾ നാളെ വരുമോ?",
+      "ro": "ningal naale varumo?"
+     },
+     "note": "Chechi does the job of a polite you."
+    },
+    {
+     "id": "16.3",
+     "kind": "say",
+     "en": "Can you clean the kitchen?",
+     "ml": "കിച്ചൻ ഒന്ന് ക്ലീൻ ചെയ്യാമോ?",
+     "ro": "kitchen onnu clean cheyyaamo?",
+     "textbook": {
+      "ml": "അടുക്കള വൃത്തിയാക്കാമോ?",
+      "ro": "adukkala vrithiyaakkaamo?"
+     },
+     "note": "Onnu keeps it polite."
+    },
+    {
+     "id": "16.4",
+     "kind": "say",
+     "en": "If a parcel comes, can you take it?",
+     "ml": "പാഴ്സൽ വന്നാ ഒന്ന് വാങ്ങി വെക്കോ?",
+     "ro": "parcel vannaa onnu vaangi vekko?",
+     "textbook": {
+      "ml": "എന്റെ പാഴ്സൽ വന്നാൽ വാങ്ങി വയ്ക്കാമോ?",
+      "ro": "ente parcel vannaal vaangi vaykkaamo?"
+     },
+     "note": "The most useful favour there is."
+    },
+    {
+     "id": "16.5",
+     "kind": "say",
+     "en": "Where do I put the rubbish?",
+     "ml": "വേസ്റ്റ് എവിടാ ഇടണ്ടേ?",
+     "ro": "waste evidaa idande?",
+     "textbook": {
+      "ml": "മാലിന്യം എവിടെയാണ് ഇടേണ്ടത്?",
+      "ro": "maalinyam evideyaanu idendathu?"
+     },
+     "note": "Ask before the neighbours ask you."
+    },
+    {
+     "id": "16.6",
+     "kind": "hear",
+     "en": "All settled in?",
+     "ml": "ഒക്കെ സെറ്റായോ?",
+     "ro": "okke set aayo?",
+     "note": "Same set as before."
+    },
+    {
+     "id": "16.7",
+     "kind": "hear",
+     "en": "Just tell me if you need anything",
+     "ml": "എന്തേലും വേണേ പറഞ്ഞാ മതി",
+     "ro": "enthelum vene paranjaa mathi",
+     "note": "They mean it."
+    },
+    {
+     "id": "16.8",
+     "kind": "hear",
+     "en": "Where do you live?",
+     "ml": "എവിടാ താമസം?",
+     "ro": "evidaa thaamasam?",
+     "note": "Different from naadu, your home place."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "ഹലോ ചേച്ചി, അപ്പുറത്ത് പുതിയതായി വന്നതാ",
+     "ro": "hello chechi, appurathu puthiyathaayi vannathaa",
+     "en": "Hello chechi, I've just moved in next door",
+     "wrong": [
+      "16.5",
+      "16.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആണോ! ഒക്കെ സെറ്റായോ?",
+     "ro": "aano! okke set aayo?",
+     "en": "Really! All settled in?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. വേസ്റ്റ് എവിടാ ഇടണ്ടേ?",
+     "ro": "aa. waste evidaa idande?",
+     "en": "Yes. Where do I put the rubbish?",
+     "wrong": [
+      "16.2",
+      "16.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "താഴെ ഇട്ടാ മതി",
+     "ro": "thaazhe ittaa mathi",
+     "en": "Just leave it downstairs"
+    },
+    {
+     "who": "you",
+     "ml": "പാഴ്സൽ വന്നാ ഒന്ന് വാങ്ങി വെക്കോ?",
+     "ro": "parcel vannaa onnu vaangi vekko?",
+     "en": "If a parcel comes, can you take it?",
+     "wrong": [
+      "16.3",
+      "16.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പിന്നെന്താ! എന്തേലും വേണേ പറഞ്ഞാ മതി",
+     "ro": "pinnenthaa! enthelum vene paranjaa mathi",
+     "en": "Of course! Just tell me if you need anything"
+    }
+   ],
+   "situations": [
+    {
+     "q": "You meet the lady next door for the first time.",
+     "right": [
+      "16.1"
+     ],
+     "wrong": [
+      "16.3",
+      "16.4"
+     ]
+    },
+    {
+     "q": "You'll be at work when the courier comes.",
+     "right": [
+      "16.4"
+     ],
+     "wrong": [
+      "16.5",
+      "16.3"
+     ]
+    },
+    {
+     "q": "Guests are coming and the stove is a mess.",
+     "right": [
+      "16.3"
+     ],
+     "wrong": [
+      "16.1",
+      "16.5"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila chechi, who helps in the house",
+    "place": "your kitchen",
+    "goal": "Ask her to clean the kitchen and come tomorrow",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "She can only stay an hour",
+     "She has gossip about the building",
+     "She thinks your kitchen is a disaster"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "name": "Phone calls and deliveries",
+   "can": "Guide a delivery rider to your door",
+   "pattern": "-nte adutha means near: pumpinte aduthaa, near the pump.",
+   "task": "Give your address once using a landmark.",
+   "lines": [
+    {
+     "id": "17.1",
+     "kind": "say",
+     "en": "Who is this?",
+     "ml": "ആരാ?",
+     "ro": "aaraa?",
+     "textbook": {
+      "ml": "ആരാണ് സംസാരിക്കുന്നത്?",
+      "ro": "aaraanu samsaarikkunnathu?"
+     },
+     "note": "Normal on the phone."
+    },
+    {
+     "id": "17.2",
+     "kind": "say",
+     "en": "I can't hear you",
+     "ml": "കേൾക്കുന്നില്ല",
+     "ro": "kelkkunnilla",
+     "textbook": {
+      "ml": "എനിക്ക് നിങ്ങളെ കേൾക്കാൻ സാധിക്കുന്നില്ല",
+      "ro": "enikku ningale kelkkaan saadhikkunnilla"
+     },
+     "note": "Say it louder than you need to."
+    },
+    {
+     "id": "17.3",
+     "kind": "say",
+     "en": "I'll call you later",
+     "ml": "പിന്നെ വിളിക്കാം",
+     "ro": "pinne vilikkaam",
+     "textbook": {
+      "ml": "ഞാൻ നിന്നെ പിന്നീട് വിളിക്കാം",
+      "ro": "njaan ninne pinneedu vilikkaam"
+     },
+     "note": "I and you both disappear."
+    },
+    {
+     "id": "17.4",
+     "kind": "say",
+     "en": "It's next to the petrol pump",
+     "ml": "പെട്രോൾ പമ്പിന്റെ അടുത്താ",
+     "ro": "petrol pumpinte aduthaa",
+     "textbook": {
+      "ml": "എന്റെ വീട് പെട്രോൾ പമ്പിന്റെ സമീപമാണ്",
+      "ro": "ente veedu petrol pumpinte sameepamaanu"
+     },
+     "note": "Landmarks beat addresses."
+    },
+    {
+     "id": "17.5",
+     "kind": "say",
+     "en": "Just leave it at the door",
+     "ml": "ഡോറിന്റെ അവിടെ വെച്ചാ മതി",
+     "ro": "doorinte avide vechaa mathi",
+     "textbook": {
+      "ml": "വാതിലിനടുത്ത് വയ്ക്കൂ",
+      "ro": "vaathilinaduthu vaykkoo"
+     },
+     "note": "The mathi pattern again."
+    },
+    {
+     "id": "17.6",
+     "kind": "hear",
+     "en": "Where exactly?",
+     "ml": "കറക്റ്റ് എവിടാ?",
+     "ro": "correct evidaa?",
+     "note": "Give a landmark."
+    },
+    {
+     "id": "17.7",
+     "kind": "hear",
+     "en": "I'm here. Can you come down?",
+     "ml": "എത്തി, താഴേക്ക് വരോ?",
+     "ro": "ethi, thaazhekku varo?",
+     "note": "Ethi means reached."
+    },
+    {
+     "id": "17.8",
+     "kind": "hear",
+     "en": "Can you tell me the OTP?",
+     "ml": "ഒടിപി പറയോ?",
+     "ro": "OTP parayo?",
+     "note": "Only for your delivery. Never share a bank OTP."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "പാഴ്സലാ. കറക്റ്റ് എവിടാ?",
+     "ro": "parcel aa. correct evidaa?",
+     "en": "It's a parcel. Where exactly?"
+    },
+    {
+     "who": "you",
+     "ml": "പെട്രോൾ പമ്പിന്റെ അടുത്താ",
+     "ro": "petrol pumpinte aduthaa",
+     "en": "Next to the petrol pump",
+     "wrong": [
+      "17.1",
+      "17.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എത്തി, താഴേക്ക് വരോ?",
+     "ro": "ethi, thaazhekku varo?",
+     "en": "I'm here. Can you come down?"
+    },
+    {
+     "who": "you",
+     "ml": "ഡോറിന്റെ അവിടെ വെച്ചാ മതി",
+     "ro": "doorinte avide vechaa mathi",
+     "en": "Just leave it at the door",
+     "wrong": [
+      "17.1",
+      "17.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സെറ്റ്",
+     "ro": "set",
+     "en": "Okay"
+    },
+    {
+     "who": "you",
+     "ml": "താങ്ക്സ് ചേട്ടാ",
+     "ro": "thanks chetta",
+     "en": "Thanks, chetta",
+     "wrong": [
+      "17.2",
+      "17.1"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "An unknown number says \"hello, Arjun alle?\"",
+     "right": [
+      "17.1"
+     ],
+     "wrong": [
+      "17.5",
+      "17.4"
+     ]
+    },
+    {
+     "q": "The line is all noise.",
+     "right": [
+      "17.2",
+      "17.3"
+     ],
+     "wrong": [
+      "17.5",
+      "17.4"
+     ]
+    },
+    {
+     "q": "You're in a meeting when a friend rings.",
+     "right": [
+      "17.3"
+     ],
+     "wrong": [
+      "17.4",
+      "17.5"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Akhil, a delivery rider",
+    "place": "on the phone",
+    "goal": "Guide him to your building",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "He is at the wrong gate",
+     "His phone battery is at two percent",
+     "It's raining hard"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "name": "Pharmacy and doctor",
+   "can": "Say what's wrong and follow the instructions",
+   "pattern": "Undu at the end means you have it: paniyundu, I have a fever.",
+   "task": "Learn the word for anything you're allergic to.",
+   "lines": [
+    {
+     "id": "18.1",
+     "kind": "say",
+     "en": "I have a fever",
+     "ml": "പനിയുണ്ട്",
+     "ro": "paniyundu",
+     "textbook": {
+      "ml": "എനിക്ക് പനിയുണ്ട്",
+      "ro": "enikku paniyundu"
+     },
+     "note": "If it's serious, use English as well. Being clear matters more."
+    },
+    {
+     "id": "18.2",
+     "kind": "say",
+     "en": "I have a headache",
+     "ml": "തലവേദനയാ",
+     "ro": "thalavedanayaa",
+     "textbook": {
+      "ml": "എനിക്ക് തലവേദന അനുഭവപ്പെടുന്നു",
+      "ro": "enikku thalavedana anubhavappedunnu"
+     },
+     "note": "Thala is head, vedana is pain."
+    },
+    {
+     "id": "18.3",
+     "kind": "say",
+     "en": "I'm allergic to this",
+     "ml": "എനിക്ക് ഇത് അലർജിയാ",
+     "ro": "enikku ithu allergy aa",
+     "textbook": {
+      "ml": "എനിക്ക് ഇത് അലർജിയാണ്",
+      "ro": "enikku ithu allergy aanu"
+     },
+     "note": "Keep enikku here, so it's clear who is allergic."
+    },
+    {
+     "id": "18.4",
+     "kind": "say",
+     "en": "How many times a day?",
+     "ml": "ദിവസം എത്ര നേരം?",
+     "ro": "divasam ethra neram?",
+     "textbook": {
+      "ml": "ഒരു ദിവസം എത്ര തവണ കഴിക്കണം?",
+      "ro": "oru divasam ethra thavana kazhikkanam?"
+     },
+     "note": "Ask them to write it down too."
+    },
+    {
+     "id": "18.5",
+     "kind": "say",
+     "en": "Before or after food?",
+     "ml": "ഭക്ഷണത്തിന് മുമ്പോ ശേഷമോ?",
+     "ro": "bhakshanathinu mumbo sheshamo?",
+     "textbook": {
+      "ml": "ഇത് ഭക്ഷണത്തിന് മുമ്പാണോ ശേഷമാണോ കഴിക്കേണ്ടത്?",
+      "ro": "ithu bhakshanathinu mumbaano sheshamaano kazhikkendathu?"
+     },
+     "note": "Mumbu is before, shesham is after."
+    },
+    {
+     "id": "18.6",
+     "kind": "hear",
+     "en": "Where does it hurt?",
+     "ml": "എവിടാ വേദന?",
+     "ro": "evidaa vedana?",
+     "note": "Just point."
+    },
+    {
+     "id": "18.7",
+     "kind": "hear",
+     "en": "When did it start?",
+     "ml": "എപ്പഴാ തുടങ്ങിയേ?",
+     "ro": "eppazhaa thudangiye?",
+     "note": "Innale is yesterday."
+    },
+    {
+     "id": "18.8",
+     "kind": "hear",
+     "en": "Three times a day, after food",
+     "ml": "മൂന്ന് നേരം, ഭക്ഷണം കഴിഞ്ഞ്",
+     "ro": "moonnu neram, bhakshanam kazhinju",
+     "note": "An example. Always follow what your doctor or label says."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്ത് പറ്റി?",
+     "ro": "enthu patti?",
+     "en": "What happened?"
+    },
+    {
+     "who": "you",
+     "ml": "പനിയുണ്ട്",
+     "ro": "paniyundu",
+     "en": "I have a fever",
+     "wrong": [
+      "18.4",
+      "18.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എപ്പഴാ തുടങ്ങിയേ?",
+     "ro": "eppazhaa thudangiye?",
+     "en": "When did it start?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇന്നലെ",
+     "ro": "innale",
+     "en": "Yesterday",
+     "wrong": [
+      "18.2",
+      "18.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഡോക്ടറെ കാണണം, കേട്ടോ",
+     "ro": "doctore kaananam, ketto",
+     "en": "You should see a doctor, okay?"
+    },
+    {
+     "who": "you",
+     "ml": "ശരി, താങ്ക്സ്",
+     "ro": "shari, thanks",
+     "en": "Okay, thanks",
+     "wrong": [
+      "18.5",
+      "18.2"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "They hand you a tablet you've reacted badly to before.",
+     "right": [
+      "18.3"
+     ],
+     "wrong": [
+      "18.4",
+      "18.5"
+     ]
+    },
+    {
+     "q": "The label is in tiny print.",
+     "right": [
+      "18.4",
+      "18.5"
+     ],
+     "wrong": [
+      "18.2",
+      "18.7"
+     ]
+    },
+    {
+     "q": "You've been looking at a screen for ten hours.",
+     "right": [
+      "18.2"
+     ],
+     "wrong": [
+      "18.3",
+      "18.5"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "A pharmacist",
+    "place": "a medical shop",
+    "goal": "Say what's wrong and ask how to take the medicine",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "female",
+    "twists": [
+     "There's a queue behind you",
+     "She tells you to see a doctor if it lasts",
+     "She asks if you're allergic to anything"
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "name": "At work",
+   "can": "Talk to colleagues between the emails",
+   "pattern": "-aalo? means how about: chaaya kudichaalo?, how about tea?",
+   "task": "Ask a colleague out for tea in Malayalam.",
+   "lines": [
+    {
+     "id": "19.1",
+     "kind": "say",
+     "en": "Shall we get some tea?",
+     "ml": "ചായ കുടിച്ചാലോ?",
+     "ro": "chaaya kudichaalo?",
+     "textbook": {
+      "ml": "നമുക്ക് ചായ കുടിക്കാൻ പോകാം",
+      "ro": "namukku chaaya kudikkaan pokaam"
+     },
+     "note": "This is how you make friends at work."
+    },
+    {
+     "id": "19.2",
+     "kind": "say",
+     "en": "I'm in a meeting",
+     "ml": "മീറ്റിങ്ങിലാ",
+     "ro": "meetingilaa",
+     "textbook": {
+      "ml": "ഞാൻ ഒരു മീറ്റിംഗിലാണ്",
+      "ro": "njaan oru meetingilaanu"
+     },
+     "note": "Whisper it."
+    },
+    {
+     "id": "19.3",
+     "kind": "say",
+     "en": "I'll finish it today",
+     "ml": "ഇന്ന് തീർക്കാം",
+     "ro": "innu theerkkaam",
+     "textbook": {
+      "ml": "ഞാൻ ഇന്ന് പൂർത്തിയാക്കാം",
+      "ro": "njaan innu poorthiyaakkaam"
+     },
+     "note": "Only if you mean it."
+    },
+    {
+     "id": "19.4",
+     "kind": "say",
+     "en": "I have a doubt",
+     "ml": "ഒരു ഡൗട്ട് ഉണ്ട്",
+     "ro": "oru doubt undu",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു സംശയമുണ്ട്",
+      "ro": "enikku oru samshayamundu"
+     },
+     "note": "A doubt is a question here."
+    },
+    {
+     "id": "19.5",
+     "kind": "say",
+     "en": "I'll leave early today",
+     "ml": "ഇന്ന് നേരത്തെ ഇറങ്ങും",
+     "ro": "innu nerathe irangum",
+     "textbook": {
+      "ml": "ഞാൻ ഇന്ന് നേരത്തെ പോകും",
+      "ro": "njaan innu nerathe pokum"
+     },
+     "note": "Nerathe is early."
+    },
+    {
+     "id": "19.6",
+     "kind": "hear",
+     "en": "Is it done?",
+     "ml": "കഴിഞ്ഞോ?",
+     "ro": "kazhinjo?",
+     "note": "Usually about your work."
+    },
+    {
+     "id": "19.7",
+     "kind": "hear",
+     "en": "Are you busy?",
+     "ml": "ബിസിയാണോ?",
+     "ro": "busy aano?",
+     "note": "Something is coming your way."
+    },
+    {
+     "id": "19.8",
+     "kind": "hear",
+     "en": "Send it across",
+     "ml": "ഒന്ന് അയച്ചേക്ക്",
+     "ro": "onnu ayachekku",
+     "note": "A file, a link, a photo."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ബിസിയാണോ?",
+     "ro": "busy aano?",
+     "en": "Are you busy?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇല്ല. ചായ കുടിച്ചാലോ?",
+     "ro": "illa. chaaya kudichaalo?",
+     "en": "No. Shall we get some tea?",
+     "wrong": [
+      "19.2",
+      "19.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പോവാം. റിപ്പോർട്ട് കഴിഞ്ഞോ?",
+     "ro": "povaam. report kazhinjo?",
+     "en": "Let's go. Is the report done?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇന്ന് തീർക്കാം. ഒരു ഡൗട്ട് ഉണ്ട്",
+     "ro": "innu theerkkaam. oru doubt undu",
+     "en": "I'll finish it today. I have a doubt",
+     "wrong": [
+      "19.2",
+      "19.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഒന്ന് അയച്ചേക്ക്",
+     "ro": "onnu ayachekku",
+     "en": "Send it across"
+    },
+    {
+     "who": "you",
+     "ml": "സെറ്റ്",
+     "ro": "set",
+     "en": "Okay",
+     "wrong": [
+      "19.1",
+      "19.2"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "It's four o'clock and everyone looks sleepy.",
+     "right": [
+      "19.1"
+     ],
+     "wrong": [
+      "19.2",
+      "19.3"
+     ]
+    },
+    {
+     "q": "Your mother calls while the client is talking.",
+     "right": [
+      "19.2"
+     ],
+     "wrong": [
+      "19.1",
+      "19.4"
+     ]
+    },
+    {
+     "q": "You don't understand one part of the task.",
+     "right": [
+      "19.4"
+     ],
+     "wrong": [
+      "19.2",
+      "19.5"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Vineeth, a colleague your age",
+    "place": "the office",
+    "goal": "Get him to take a tea break and ask him a work doubt",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "male",
+    "twists": [
+     "The boss is walking around",
+     "He has a deadline in an hour",
+     "It's someone's birthday and there is cake"
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "name": "Complain, and say no nicely",
+   "can": "Fix a mistake without a fight",
+   "pattern": "Nokkaam, \"we'll see\", is a soft no. Everyone understands it.",
+   "task": "Say no to one thing with \"pinne oru divasam nokkaam\".",
+   "lines": [
+    {
+     "id": "20.1",
+     "kind": "say",
+     "en": "This isn't what I ordered",
+     "ml": "ഇതല്ല പറഞ്ഞത്",
+     "ro": "ithalla paranjathu",
+     "textbook": {
+      "ml": "ഞാൻ ആവശ്യപ്പെട്ടത് ഇതല്ല",
+      "ro": "njaan aavashyappettathu ithalla"
+     },
+     "note": "Calm voice. It works better."
+    },
+    {
+     "id": "20.2",
+     "kind": "say",
+     "en": "This is spoilt or broken",
+     "ml": "ഇത് കേടാ",
+     "ro": "ithu kedaa",
+     "textbook": {
+      "ml": "ഇത് കേടായിരിക്കുന്നു",
+      "ro": "ithu kedaayirikkunnu"
+     },
+     "note": "For food and for things."
+    },
+    {
+     "id": "20.3",
+     "kind": "say",
+     "en": "Can you change it?",
+     "ml": "മാറ്റി തരോ?",
+     "ro": "maatti tharo?",
+     "textbook": {
+      "ml": "ഇത് മാറ്റി തരാമോ?",
+      "ro": "ithu maatti tharaamo?"
+     },
+     "note": "Keep the bill with you."
+    },
+    {
+     "id": "20.4",
+     "kind": "say",
+     "en": "Not now, thanks",
+     "ml": "ഇപ്പൊ വേണ്ട, താങ്ക്സ്",
+     "ro": "ippo venda, thanks",
+     "textbook": {
+      "ml": "ഇപ്പോൾ ആവശ്യമില്ല, നന്ദി",
+      "ro": "ippol aavashyamilla, nandi"
+     },
+     "note": "For sales calls and second helpings."
+    },
+    {
+     "id": "20.5",
+     "kind": "say",
+     "en": "Some other day",
+     "ml": "പിന്നെ ഒരു ദിവസം നോക്കാം",
+     "ro": "pinne oru divasam nokkaam",
+     "textbook": {
+      "ml": "മറ്റൊരു ദിവസം ആകാം",
+      "ro": "mattoru divasam aakaam"
+     },
+     "note": "A friendly no."
+    },
+    {
+     "id": "20.6",
+     "kind": "hear",
+     "en": "Sorry, there was a mix-up",
+     "ml": "സോറി, മാറിപ്പോയി",
+     "ro": "sorry, maarippoyi",
+     "note": "Smile, it's solved."
+    },
+    {
+     "id": "20.7",
+     "kind": "hear",
+     "en": "Wait, I'll change it",
+     "ml": "നിൽക്ക്, മാറ്റി തരാം",
+     "ro": "nilkku, maatti tharaam",
+     "note": "Nilkku is wait or stand."
+    },
+    {
+     "id": "20.8",
+     "kind": "hear",
+     "en": "Do you have the bill?",
+     "ml": "ബില്ലുണ്ടോ?",
+     "ro": "bill undo?",
+     "note": "Always keep it."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "ചേട്ടാ, ഇതല്ല പറഞ്ഞത്",
+     "ro": "chetta, ithalla paranjathu",
+     "en": "Chetta, this isn't what I ordered",
+     "wrong": [
+      "20.5",
+      "20.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആണോ? എന്താ പറഞ്ഞേ?",
+     "ro": "aano? enthaa paranje?",
+     "en": "Is it? What did you order?"
+    },
+    {
+     "who": "you",
+     "ml": "ഊണ്. മാറ്റി തരോ?",
+     "ro": "oonu. maatti tharo?",
+     "en": "Meals. Can you change it?",
+     "wrong": [
+      "20.4",
+      "20.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സോറി, മാറിപ്പോയി. ചായ വേണോ?",
+     "ro": "sorry, maarippoyi. chaaya veno?",
+     "en": "Sorry, there was a mix-up. Want some tea?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇപ്പൊ വേണ്ട, താങ്ക്സ്",
+     "ro": "ippo venda, thanks",
+     "en": "Not now, thanks",
+     "wrong": [
+      "20.1",
+      "20.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നിൽക്ക്, മാറ്റി തരാം",
+     "ro": "nilkku, maatti tharaam",
+     "en": "Wait, I'll change it"
+    }
+   ],
+   "situations": [
+    {
+     "q": "The new kettle won't switch on.",
+     "right": [
+      "20.2",
+      "20.3"
+     ],
+     "wrong": [
+      "20.1",
+      "20.4"
+     ]
+    },
+    {
+     "q": "A colleague invites you to a six-hour temple trip.",
+     "right": [
+      "20.5"
+     ],
+     "wrong": [
+      "20.1",
+      "20.3"
+     ]
+    },
+    {
+     "q": "You asked for veg and got chicken.",
+     "right": [
+      "20.1",
+      "20.3"
+     ],
+     "wrong": [
+      "20.5",
+      "20.4"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Rajan, who runs a restaurant",
+    "place": "a restaurant",
+    "goal": "Tell him the order is wrong and get it changed",
+    "others": "Nobody",
+    "tone": "shop",
+    "voice": "male",
+    "twists": [
+     "The cook is new",
+     "He says it's the same dish",
+     "He offers a free tea to say sorry"
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "name": "Small talk",
+   "can": "Keep a light chat going",
+   "pattern": "Answers can be tiny. \"Ingane ponu\" says everything is going along.",
+   "task": "Open one chat with \"kazhicho?\" and see what happens.",
+   "lines": [
+    {
+     "id": "21.1",
+     "kind": "say",
+     "en": "What's up?",
+     "ml": "എന്തുണ്ട്?",
+     "ro": "enthundu?",
+     "textbook": {
+      "ml": "നിങ്ങൾക്ക് സുഖമാണോ?",
+      "ro": "ningalkku sukhamaano?"
+     },
+     "note": "The book asks about your health. Friends don't."
+    },
+    {
+     "id": "21.2",
+     "kind": "say",
+     "en": "Have you eaten?",
+     "ml": "കഴിച്ചോ?",
+     "ro": "kazhicho?",
+     "textbook": {
+      "ml": "നീ കഴിച്ചോ?",
+      "ro": "nee kazhicho?"
+     },
+     "note": "Nee drops out. It also just means hello."
+    },
+    {
+     "id": "21.3",
+     "kind": "say",
+     "en": "What are you up to?",
+     "ml": "എന്താ പരിപാടി?",
+     "ro": "enthaa paripaadi?",
+     "textbook": {
+      "ml": "നീ എന്താണ് ചെയ്യുന്നത്?",
+      "ro": "nee enthaanu cheyyunnathu?"
+     },
+     "note": "Paripaadi is plan or programme."
+    },
+    {
+     "id": "21.4",
+     "kind": "say",
+     "en": "Going along, same as ever",
+     "ml": "ഇങ്ങനെ പോണു",
+     "ro": "ingane ponu",
+     "textbook": {
+      "ml": "എല്ലാം പതിവുപോലെ നടക്കുന്നു",
+      "ro": "ellaam pathivupole nadakkunnu"
+     },
+     "note": "The perfect lazy answer."
+    },
+    {
+     "id": "21.5",
+     "kind": "say",
+     "en": "What rain!",
+     "ml": "എന്തൊരു മഴയാ",
+     "ro": "enthoru mazhayaa",
+     "textbook": {
+      "ml": "ഇന്ന് വളരെ ശക്തമായ മഴയാണ്",
+      "ro": "innu valare shakthamaaya mazhayaanu"
+     },
+     "note": "From June you can say this daily."
+    },
+    {
+     "id": "21.6",
+     "kind": "hear",
+     "en": "Any news?",
+     "ml": "എന്താ വിശേഷം?",
+     "ro": "enthaa vishesham?",
+     "note": "Vishesham is news."
+    },
+    {
+     "id": "21.7",
+     "kind": "hear",
+     "en": "It's been a while",
+     "ml": "കണ്ടിട്ട് കുറെ ആയല്ലോ",
+     "ro": "kandittu kure aayallo",
+     "note": "They missed you."
+    },
+    {
+     "id": "21.8",
+     "kind": "hear",
+     "en": "Nothing much",
+     "ml": "പ്രത്യേകിച്ച് ഒന്നുമില്ല",
+     "ro": "prathyekichu onnumilla",
+     "note": "Long word, small meaning."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "കണ്ടിട്ട് കുറെ ആയല്ലോ!",
+     "ro": "kandittu kure aayallo!",
+     "en": "It's been a while!"
+    },
+    {
+     "who": "you",
+     "ml": "ആ! എന്തുണ്ട്?",
+     "ro": "aa! enthundu?",
+     "en": "Yeah! What's up?",
+     "wrong": [
+      "21.5",
+      "21.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പ്രത്യേകിച്ച് ഒന്നുമില്ല. നിനക്കോ?",
+     "ro": "prathyekichu onnumilla. ninakko?",
+     "en": "Nothing much. You?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇങ്ങനെ പോണു",
+     "ro": "ingane ponu",
+     "en": "Going along, same as ever",
+     "wrong": [
+      "21.2",
+      "21.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എന്തൊരു മഴയാ, അല്ലേ?",
+     "ro": "enthoru mazhayaa, alle?",
+     "en": "What rain, right?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ! കഴിച്ചോ?",
+     "ro": "aa! kazhicho?",
+     "en": "Yeah! Have you eaten?",
+     "wrong": [
+      "21.4",
+      "21.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇല്ല. വിശക്കുന്നു",
+     "ro": "illa. vishakkunnu",
+     "en": "No. I'm hungry"
+    },
+    {
+     "who": "you",
+     "ml": "പൊറോട്ട കഴിച്ചാലോ?",
+     "ro": "porotta kazhichaalo?",
+     "en": "How about porotta?",
+     "wrong": [
+      "21.4",
+      "21.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പൊളി! വാ",
+     "ro": "poli! vaa",
+     "en": "Great! Come on"
+    }
+   ],
+   "situations": [
+    {
+     "q": "A friend asks \"enthundu?\" and nothing is new.",
+     "right": [
+      "21.4",
+      "21.8"
+     ],
+     "wrong": [
+      "21.2",
+      "21.5"
+     ]
+    },
+    {
+     "q": "You ring a friend at one in the afternoon.",
+     "right": [
+      "21.2",
+      "21.1",
+      "21.3"
+     ],
+     "wrong": [
+      "21.4",
+      "21.7"
+     ]
+    },
+    {
+     "q": "You both stand under a shop roof, soaked.",
+     "right": [
+      "21.5"
+     ],
+     "wrong": [
+      "21.4",
+      "21.8"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "the tea shop",
+    "goal": "Chat for a minute and ask her at least two things",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She is bored at work",
+     "She just got a haircut",
+     "She's soaked from the rain"
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "name": "Ask back",
+   "can": "Keep someone talking with tiny questions",
+   "pattern": "One word can be a whole question: ennittu?, sathyam?, neeyo?",
+   "task": "Ask \"ennittu?\" three times in one chat.",
+   "lines": [
+    {
+     "id": "22.1",
+     "kind": "say",
+     "en": "And then?",
+     "ml": "എന്നിട്ട്?",
+     "ro": "ennittu?",
+     "textbook": {
+      "ml": "അതിനു ശേഷം എന്ത് സംഭവിച്ചു?",
+      "ro": "athinu shesham enthu sambhavichu?"
+     },
+     "note": "The most useful word in this course."
+    },
+    {
+     "id": "22.2",
+     "kind": "say",
+     "en": "Why is that?",
+     "ml": "അതെന്താ?",
+     "ro": "athenthaa?",
+     "textbook": {
+      "ml": "അത് എന്തുകൊണ്ടാണ്?",
+      "ro": "athu enthukondaanu?"
+     },
+     "note": "Curious, not rude."
+    },
+    {
+     "id": "22.3",
+     "kind": "say",
+     "en": "What about you?",
+     "ml": "നീയോ?",
+     "ro": "neeyo?",
+     "textbook": {
+      "ml": "നിന്റെ കാര്യം എങ്ങനെയാണ്?",
+      "ro": "ninte kaaryam enganeyaanu?"
+     },
+     "note": "To someone older, say chechiyo? or chettano?"
+    },
+    {
+     "id": "22.4",
+     "kind": "say",
+     "en": "Really?",
+     "ml": "സത്യം?",
+     "ro": "sathyam?",
+     "textbook": {
+      "ml": "ഇത് സത്യമാണോ?",
+      "ro": "ithu sathyamaano?"
+     },
+     "note": "As an answer it means \"true\"."
+    },
+    {
+     "id": "22.5",
+     "kind": "say",
+     "en": "How come?",
+     "ml": "അതെങ്ങനെ?",
+     "ro": "athengane?",
+     "textbook": {
+      "ml": "അത് എങ്ങനെ സംഭവിച്ചു?",
+      "ro": "athu engane sambhavichu?"
+     },
+     "note": "When it makes no sense."
+    },
+    {
+     "id": "22.6",
+     "kind": "hear",
+     "en": "You tell me",
+     "ml": "നീ പറ",
+     "ro": "nee para",
+     "note": "Now it's your turn."
+    },
+    {
+     "id": "22.7",
+     "kind": "hear",
+     "en": "Why do you ask?",
+     "ml": "എന്താ ചോദിച്ചേ?",
+     "ro": "enthaa chodiche?",
+     "note": "Say chummaa, \"just like that\"."
+    },
+    {
+     "id": "22.8",
+     "kind": "hear",
+     "en": "That's a long story",
+     "ml": "അതൊരു വലിയ കഥയാ",
+     "ro": "athoru valiya kathayaa",
+     "note": "They want you to ask again."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഇന്ന് ഓഫീസിൽ ഒരു സീൻ ഉണ്ടായി",
+     "ro": "innu officeil oru scene undaayi",
+     "en": "There was some drama at the office today"
+    },
+    {
+     "who": "you",
+     "ml": "സത്യം? എന്നിട്ട്?",
+     "ro": "sathyam? ennittu?",
+     "en": "Really? And then?",
+     "wrong": [
+      "22.3",
+      "22.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ബോസ് ഇറങ്ങി പോയി",
+     "ro": "boss irangi poyi",
+     "en": "The boss walked out"
+    },
+    {
+     "who": "you",
+     "ml": "അതെന്താ?",
+     "ro": "athenthaa?",
+     "en": "Why is that?",
+     "wrong": [
+      "22.3",
+      "22.6"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അതൊരു വലിയ കഥയാ",
+     "ro": "athoru valiya kathayaa",
+     "en": "That's a long story"
+    },
+    {
+     "who": "you",
+     "ml": "പറ പറ!",
+     "ro": "para para!",
+     "en": "Tell me, tell me!",
+     "wrong": [
+      "22.3",
+      "22.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആരോ പുള്ളിയുടെ ചായ കുടിച്ചു",
+     "ro": "aaro pulliyude chaaya kudichu",
+     "en": "Someone drank his tea"
+    },
+    {
+     "who": "you",
+     "ml": "നീയാണോ?",
+     "ro": "neeyaano?",
+     "en": "Was it you?",
+     "wrong": [
+      "22.7",
+      "22.6"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അല്ല! നീ എന്താ ഇങ്ങനെ ചോദിച്ചേ?",
+     "ro": "alla! nee enthaa ingane chodiche?",
+     "en": "No! Why would you ask that?"
+    },
+    {
+     "who": "you",
+     "ml": "ചുമ്മാ",
+     "ro": "chummaa",
+     "en": "Just like that",
+     "wrong": [
+      "22.3",
+      "22.5"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "A friend stops in the middle of a good story.",
+     "right": [
+      "22.1"
+     ],
+     "wrong": [
+      "22.3",
+      "22.7"
+     ]
+    },
+    {
+     "q": "Someone says they love Mondays.",
+     "right": [
+      "22.4",
+      "22.2",
+      "22.5"
+     ],
+     "wrong": [
+      "22.3",
+      "22.8"
+     ]
+    },
+    {
+     "q": "They ask what film you like. You answer. Now keep it going.",
+     "right": [
+      "22.3"
+     ],
+     "wrong": [
+      "22.5",
+      "22.8"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "on the phone",
+    "goal": "Get the whole story out of her by asking questions",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She met someone famous but won't say who",
+     "Her boss did something strange",
+     "She won a small prize"
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "name": "Tell them about your family",
+   "can": "Say who's at home and where",
+   "pattern": "Naattilaa: in the home town. Add -laa to a place to say someone is there.",
+   "task": "Tell one person how many people are in your family.",
+   "lines": [
+    {
+     "id": "23.1",
+     "kind": "say",
+     "en": "There are four of us at home",
+     "ml": "വീട്ടിൽ ഞങ്ങൾ നാല് പേരാ",
+     "ro": "veettil njangal naalu peraa",
+     "textbook": {
+      "ml": "എന്റെ കുടുംബത്തിൽ നാല് അംഗങ്ങളുണ്ട്",
+      "ro": "ente kudumbathil naalu angangalundu"
+     },
+     "note": "Peru counts people."
+    },
+    {
+     "id": "23.2",
+     "kind": "say",
+     "en": "Mum and dad are back home",
+     "ml": "അച്ഛനും അമ്മയും നാട്ടിലാ",
+     "ro": "achanum ammayum naattilaa",
+     "textbook": {
+      "ml": "എന്റെ മാതാപിതാക്കൾ നാട്ടിലാണ്",
+      "ro": "ente maathaapithaakkal naattilaanu"
+     },
+     "note": "-um and -um join two people."
+    },
+    {
+     "id": "23.3",
+     "kind": "say",
+     "en": "I have a younger sister",
+     "ml": "ഒരു അനിയത്തിയുണ്ട്",
+     "ro": "oru aniyathiyundu",
+     "textbook": {
+      "ml": "എനിക്ക് ഒരു ഇളയ സഹോദരിയുണ്ട്",
+      "ro": "enikku oru ilaya sahodariyundu"
+     },
+     "note": "Aniyan: younger brother. Chechi: older sister. Chettan: older brother."
+    },
+    {
+     "id": "23.4",
+     "kind": "say",
+     "en": "She's studying",
+     "ml": "അവള് പഠിക്കുവാ",
+     "ro": "avalu padikkuvaa",
+     "textbook": {
+      "ml": "അവൾ പഠിക്കുകയാണ്",
+      "ro": "aval padikkukayaanu"
+     },
+     "note": "He is avan."
+    },
+    {
+     "id": "23.5",
+     "kind": "say",
+     "en": "I miss them",
+     "ml": "അവരെ മിസ്സ് ചെയ്യുന്നുണ്ട്",
+     "ro": "avare miss cheyyunnundu",
+     "textbook": {
+      "ml": "എനിക്ക് അവരുടെ അഭാവം അനുഭവപ്പെടുന്നു",
+      "ro": "enikku avarude abhaavam anubhavappedunnu"
+     },
+     "note": "Miss is used just like this."
+    },
+    {
+     "id": "23.6",
+     "kind": "hear",
+     "en": "Who all is at home?",
+     "ml": "വീട്ടിൽ ആരൊക്കെയുണ്ട്?",
+     "ro": "veettil aarokkeyundu?",
+     "note": "Everyone will ask you this."
+    },
+    {
+     "id": "23.7",
+     "kind": "hear",
+     "en": "Older or younger brother?",
+     "ml": "ചേട്ടനാണോ അനിയനാണോ?",
+     "ro": "chettanaano aniyanaano?",
+     "note": "Malayalam always wants to know which."
+    },
+    {
+     "id": "23.8",
+     "kind": "hear",
+     "en": "What does your dad do?",
+     "ml": "അച്ഛന് എന്താ ജോലി?",
+     "ro": "achanu enthaa joli?",
+     "note": "Normal, not nosy."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "വീട്ടിൽ ആരൊക്കെയുണ്ട്?",
+     "ro": "veettil aarokkeyundu?",
+     "en": "Who all is at home?"
+    },
+    {
+     "who": "you",
+     "ml": "ഞങ്ങൾ നാല് പേരാ. ഒരു അനിയത്തിയുണ്ട്",
+     "ro": "njangal naalu peraa. oru aniyathiyundu",
+     "en": "There are four of us. I have a younger sister",
+     "wrong": [
+      "23.5",
+      "23.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അവള് എന്ത് ചെയ്യുന്നു?",
+     "ro": "avalu enthu cheyyunnu?",
+     "en": "What does she do?"
+    },
+    {
+     "who": "you",
+     "ml": "അവള് പഠിക്കുവാ",
+     "ro": "avalu padikkuvaa",
+     "en": "She's studying",
+     "wrong": [
+      "23.1",
+      "23.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അച്ഛനും അമ്മയും എവിടാ?",
+     "ro": "achanum ammayum evidaa?",
+     "en": "Where are mum and dad?"
+    },
+    {
+     "who": "you",
+     "ml": "നാട്ടിലാ. അവരെ മിസ്സ് ചെയ്യുന്നുണ്ട്",
+     "ro": "naattilaa. avare miss cheyyunnundu",
+     "en": "Back home. I miss them",
+     "wrong": [
+      "23.3",
+      "23.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇടയ്ക്ക് പോവണം, കേട്ടോ",
+     "ro": "idaykku povanam, ketto",
+     "en": "You should go now and then, okay?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. ആന്റിയുടെ വീട്ടിൽ ആരൊക്കെയുണ്ട്?",
+     "ro": "aa. auntyude veettil aarokkeyundu?",
+     "en": "Yes. Who all is at your home, aunty?",
+     "wrong": [
+      "23.4",
+      "23.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഞങ്ങൾ മൂന്ന് പേരാ",
+     "ro": "njangal moonnu peraa",
+     "en": "There are three of us"
+    }
+   ],
+   "situations": [
+    {
+     "q": "They ask \"veettil aarokkeyundu?\"",
+     "right": [
+      "23.1",
+      "23.3"
+     ],
+     "wrong": [
+      "23.5",
+      "23.4"
+     ]
+    },
+    {
+     "q": "Someone asks where your parents live.",
+     "right": [
+      "23.2"
+     ],
+     "wrong": [
+      "23.3",
+      "23.1"
+     ]
+    },
+    {
+     "q": "It's your first festival away from home.",
+     "right": [
+      "23.5"
+     ],
+     "wrong": [
+      "23.4",
+      "23.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Latha aunty, your friend's mother",
+    "place": "her living room",
+    "goal": "Tell her who is in your family and ask about hers",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "female",
+    "twists": [
+     "She wants to see a photo",
+     "She knows someone in your city",
+     "She keeps comparing you to her son"
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "name": "Explain your family",
+   "can": "Say who does what, and what they're like",
+   "pattern": "Pakshe means but. It lets you say two things about one person.",
+   "task": "Describe one person in your family in two lines.",
+   "lines": [
+    {
+     "id": "24.1",
+     "kind": "say",
+     "en": "Mum works in a bank",
+     "ml": "അമ്മ ബാങ്കിലാ",
+     "ro": "amma bankilaa",
+     "textbook": {
+      "ml": "എന്റെ അമ്മ ബാങ്കിൽ ജോലി ചെയ്യുന്നു",
+      "ro": "ente amma bankil joli cheyyunnu"
+     },
+     "note": "The place is enough. Work drops out."
+    },
+    {
+     "id": "24.2",
+     "kind": "say",
+     "en": "My older brother's in the Gulf",
+     "ml": "ചേട്ടൻ ഗൾഫിലാ",
+     "ro": "chettan Gulfilaa",
+     "textbook": {
+      "ml": "എന്റെ ജ്യേഷ്ഠൻ ഗൾഫിലാണ്",
+      "ro": "ente jyeshtan Gulfilaanu"
+     },
+     "note": "Every family here has one."
+    },
+    {
+     "id": "24.3",
+     "kind": "say",
+     "en": "Dad's strict, but he's sweet",
+     "ml": "അച്ഛൻ സ്ട്രിക്ടാ, പക്ഷേ പാവാ",
+     "ro": "achan strict aa, pakshe paavaa",
+     "textbook": {
+      "ml": "അച്ഛൻ കർക്കശക്കാരനാണ്, എന്നാൽ നല്ലവനാണ്",
+      "ro": "achan karkkashakkaaranaanu, ennaal nallavanaanu"
+     },
+     "note": "Paavam is someone harmless and sweet."
+    },
+    {
+     "id": "24.4",
+     "kind": "say",
+     "en": "I'm closest to my sister",
+     "ml": "അനിയത്തിയോടാ കൂടുതൽ കമ്പനി",
+     "ro": "aniyathiyodaa kooduthal company",
+     "textbook": {
+      "ml": "എനിക്ക് അനിയത്തിയോടാണ് കൂടുതൽ അടുപ്പം",
+      "ro": "enikku aniyathiyodaanu kooduthal aduppam"
+     },
+     "note": "Company means closeness."
+    },
+    {
+     "id": "24.5",
+     "kind": "say",
+     "en": "We talk every day",
+     "ml": "എന്നും വിളിക്കും",
+     "ro": "ennum vilikkum",
+     "textbook": {
+      "ml": "ഞങ്ങൾ എല്ലാ ദിവസവും സംസാരിക്കും",
+      "ro": "njangal ellaa divasavum samsaarikkum"
+     },
+     "note": "Ennum is daily."
+    },
+    {
+     "id": "24.6",
+     "kind": "hear",
+     "en": "Is he married?",
+     "ml": "കല്യാണം കഴിഞ്ഞോ?",
+     "ro": "kalyaanam kazhinjo?",
+     "note": "They may mean you."
+    },
+    {
+     "id": "24.7",
+     "kind": "hear",
+     "en": "Where are they?",
+     "ml": "അവര് എവിടാ?",
+     "ro": "avaru evidaa?",
+     "note": "Avaru is they."
+    },
+    {
+     "id": "24.8",
+     "kind": "hear",
+     "en": "Do you go home now and then?",
+     "ml": "ഇടയ്ക്ക് നാട്ടിൽ പോവോ?",
+     "ro": "idaykku naattil povo?",
+     "note": "Idaykku is now and then."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ചേട്ടൻ എന്ത് ചെയ്യുന്നു?",
+     "ro": "chettan enthu cheyyunnu?",
+     "en": "What does your brother do?"
+    },
+    {
+     "who": "you",
+     "ml": "ചേട്ടൻ ഗൾഫിലാ",
+     "ro": "chettan Gulfilaa",
+     "en": "He's in the Gulf",
+     "wrong": [
+      "24.1",
+      "24.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "കല്യാണം കഴിഞ്ഞോ?",
+     "ro": "kalyaanam kazhinjo?",
+     "en": "Is he married?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇല്ല. നിന്റെ ചേട്ടനോ?",
+     "ro": "illa. ninte chettano?",
+     "en": "No. What about your brother?",
+     "wrong": [
+      "24.1",
+      "24.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അടുത്ത മാസമാ കല്യാണം!",
+     "ro": "adutha maasamaa kalyaanam!",
+     "en": "The wedding's next month!"
+    },
+    {
+     "who": "you",
+     "ml": "പൊളി! നിന്റെ അച്ഛൻ എങ്ങനാ?",
+     "ro": "poli! ninte achan enganaa?",
+     "en": "Great! What's your dad like?",
+     "wrong": [
+      "24.2",
+      "24.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സ്ട്രിക്ടാ. നിന്റെയോ?",
+     "ro": "strict aa. ninteyo?",
+     "en": "Strict. And yours?"
+    },
+    {
+     "who": "you",
+     "ml": "സ്ട്രിക്ടാ, പക്ഷേ പാവാ",
+     "ro": "strict aa, pakshe paavaa",
+     "en": "Strict, but sweet",
+     "wrong": [
+      "24.1",
+      "24.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വീട്ടിൽ ആരോടാ കൂടുതൽ കമ്പനി?",
+     "ro": "veettil aarodaa kooduthal company?",
+     "en": "Who are you closest to at home?"
+    },
+    {
+     "who": "you",
+     "ml": "അനിയത്തിയോടാ. എന്നും വിളിക്കും",
+     "ro": "aniyathiyodaa. ennum vilikkum",
+     "en": "My sister. We talk every day",
+     "wrong": [
+      "24.2",
+      "24.1"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "They ask what your mother does.",
+     "right": [
+      "24.1"
+     ],
+     "wrong": [
+      "24.5",
+      "24.4"
+     ]
+    },
+    {
+     "q": "Your father shouts first and buys you ice cream later.",
+     "right": [
+      "24.3"
+     ],
+     "wrong": [
+      "24.2",
+      "24.5"
+     ]
+    },
+    {
+     "q": "They ask how often you're in touch with home.",
+     "right": [
+      "24.5"
+     ],
+     "wrong": [
+      "24.2",
+      "24.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "a long bus ride",
+    "goal": "Explain what two people in your family are like, and ask about hers",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "Her brother is getting married",
+     "She had a fight with her dad",
+     "She is looking at your family photos"
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "name": "Make plans",
+   "can": "Fix where, when and who",
+   "pattern": "With a group, add the name: Anu varunno? Alone with her, just varunno?",
+   "task": "Make one plan this week fully in Malayalam.",
+   "lines": [
+    {
+     "id": "25.1",
+     "kind": "say",
+     "en": "Are you coming?",
+     "ml": "വരുന്നോ?",
+     "ro": "varunno?",
+     "textbook": {
+      "ml": "നീ വരുന്നുണ്ടോ?",
+      "ro": "nee varunnundo?"
+     },
+     "note": "Nee drops out."
+    },
+    {
+     "id": "25.2",
+     "kind": "say",
+     "en": "Are you free on Saturday?",
+     "ml": "ശനിയാഴ്ച ഫ്രീയാണോ?",
+     "ro": "shaniyaazhcha free aano?",
+     "textbook": {
+      "ml": "ശനിയാഴ്ച നിനക്ക് ഒഴിവുണ്ടോ?",
+      "ro": "shaniyaazhcha ninakku ozhivundo?"
+     },
+     "note": "Swap in any day."
+    },
+    {
+     "id": "25.3",
+     "kind": "say",
+     "en": "I'm heading out",
+     "ml": "ഇറങ്ങുവാ",
+     "ro": "iranguvaa",
+     "textbook": {
+      "ml": "ഞാൻ പുറപ്പെടുകയാണ്",
+      "ro": "njaan purappedukayaanu"
+     },
+     "note": "What you text when you leave home."
+    },
+    {
+     "id": "25.4",
+     "kind": "say",
+     "en": "Where shall we meet?",
+     "ml": "എവിടെ കാണാം?",
+     "ro": "evide kaanaam?",
+     "textbook": {
+      "ml": "നമുക്ക് എവിടെ വെച്ച് കണ്ടുമുട്ടാം?",
+      "ro": "namukku evide vechu kandumuttaam?"
+     },
+     "note": "Two words do the job."
+    },
+    {
+     "id": "25.5",
+     "kind": "say",
+     "en": "I'll come",
+     "ml": "വരാം",
+     "ro": "varaam",
+     "textbook": {
+      "ml": "ഞാൻ വരാം",
+      "ro": "njaan varaam"
+     },
+     "note": "Njaan drops out."
+    },
+    {
+     "id": "25.6",
+     "kind": "hear",
+     "en": "Where to?",
+     "ml": "എങ്ങോട്ടാ?",
+     "ro": "engottaa?",
+     "note": "When they see you leaving."
+    },
+    {
+     "id": "25.7",
+     "kind": "hear",
+     "en": "Have you reached?",
+     "ml": "എത്തിയോ?",
+     "ro": "ethiyo?",
+     "note": "You'll hear this on every call."
+    },
+    {
+     "id": "25.8",
+     "kind": "hear",
+     "en": "I'm out",
+     "ml": "ഞാൻ ഇല്ല",
+     "ro": "njaan illa",
+     "note": "It means \"count me out\"."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ശനിയാഴ്ച ഫ്രീയാണോ?",
+     "ro": "shaniyaazhcha free aano?",
+     "en": "Are you free on Saturday?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. എന്താ പരിപാടി?",
+     "ro": "aa. enthaa paripaadi?",
+     "en": "Yeah. What's the plan?",
+     "wrong": [
+      "25.7",
+      "25.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ബീച്ചിൽ പോവാം. വരുന്നോ?",
+     "ro": "beachil povaam. varunno?",
+     "en": "Let's go to the beach. Coming?"
+    },
+    {
+     "who": "you",
+     "ml": "വരാം. എപ്പഴാ?",
+     "ro": "varaam. eppazhaa?",
+     "en": "I'll come. When?",
+     "wrong": [
+      "25.7",
+      "25.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആറ് മണിക്ക്",
+     "ro": "aaru manikku",
+     "en": "At six"
+    },
+    {
+     "who": "you",
+     "ml": "എവിടെ കാണാം?",
+     "ro": "evide kaanaam?",
+     "en": "Where shall we meet?",
+     "wrong": [
+      "25.2",
+      "25.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സ്റ്റേഷനിൽ",
+     "ro": "stationil",
+     "en": "At the station"
+    },
+    {
+     "who": "you",
+     "ml": "ബിജു വരുന്നോ?",
+     "ro": "Biju varunno?",
+     "en": "Is Biju coming?",
+     "wrong": [
+      "25.7",
+      "25.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അറിയില്ല. വിളിച്ചു നോക്ക്",
+     "ro": "ariyilla. vilichu nokku",
+     "en": "Don't know. Try calling him"
+    },
+    {
+     "who": "you",
+     "ml": "സെറ്റ്",
+     "ro": "set",
+     "en": "Done",
+     "wrong": [
+      "25.7",
+      "25.8"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "You want a friend to join you for a film, right now.",
+     "right": [
+      "25.1"
+     ],
+     "wrong": [
+      "25.3",
+      "25.7"
+     ]
+    },
+    {
+     "q": "You're putting on your shoes and she's waiting.",
+     "right": [
+      "25.3"
+     ],
+     "wrong": [
+      "25.4",
+      "25.2"
+     ]
+    },
+    {
+     "q": "You're with two friends. Ask Anu if she's coming.",
+     "people": 3,
+     "options": [
+      {
+       "ml": "അനു വരുന്നോ?",
+       "ro": "Anu varunno?"
+      },
+      {
+       "ml": "വരുന്നോ?",
+       "ro": "varunno?"
+      },
+      {
+       "ml": "നീ വരുന്നുണ്ടോ?",
+       "ro": "nee varunnundo?"
+      }
+     ],
+     "answer": 0,
+     "why": "Two people could answer, so you need the name."
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "home, on the phone",
+    "goal": "Fix where and when to meet on Saturday",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She has no money till Monday",
+     "She wants to bring her cousin",
+     "Her parents want her home by eight",
+     "It might rain"
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "name": "React like a local",
+   "can": "Sound awake while a friend is talking",
+   "pattern": "Scene means trouble. Scene aanu: trouble. Scene illa: no problem.",
+   "task": "Answer one message today with just \"poli\".",
+   "lines": [
+    {
+     "id": "26.1",
+     "kind": "say",
+     "en": "That's great",
+     "ml": "പൊളി",
+     "ro": "poli",
+     "textbook": {
+      "ml": "വളരെ നന്നായി",
+      "ro": "valare nannaayi"
+     },
+     "note": "For friends, films, food and good news."
+    },
+    {
+     "id": "26.2",
+     "kind": "say",
+     "en": "That's trouble",
+     "ml": "സീനാണ്",
+     "ro": "scene aanu",
+     "textbook": {
+      "ml": "ഒരു പ്രശ്നം ഉണ്ട്",
+      "ro": "oru prashnam undu"
+     },
+     "note": "Exams, parents, rent: all scene."
+    },
+    {
+     "id": "26.3",
+     "kind": "say",
+     "en": "Don't worry",
+     "ml": "ചിൽ ബ്രോ",
+     "ro": "chill bro",
+     "textbook": {
+      "ml": "വിഷമിക്കേണ്ട",
+      "ro": "vishamikkenda"
+     },
+     "note": "Friends only."
+    },
+    {
+     "id": "26.4",
+     "kind": "say",
+     "en": "No problem",
+     "ml": "സീനില്ല",
+     "ro": "scene illa",
+     "textbook": {
+      "ml": "പ്രശ്നമൊന്നുമില്ല",
+      "ro": "prashnamonnumilla"
+     },
+     "note": "When they say sorry or ask a favour."
+    },
+    {
+     "id": "26.5",
+     "kind": "say",
+     "en": "I'm fed up",
+     "ml": "മടുത്തു",
+     "ro": "maduthu",
+     "textbook": {
+      "ml": "എനിക്ക് മടുപ്പ് തോന്നുന്നു",
+      "ro": "enikku maduppu thonnunnu"
+     },
+     "note": "Good for Mondays."
+    },
+    {
+     "id": "26.6",
+     "kind": "hear",
+     "en": "What's going on?",
+     "ml": "എന്താ സീൻ?",
+     "ro": "enthaa scene?",
+     "note": "They've noticed something."
+    },
+    {
+     "id": "26.7",
+     "kind": "hear",
+     "en": "Superb",
+     "ml": "കിടു",
+     "ro": "kidu",
+     "note": "Stronger than good."
+    },
+    {
+     "id": "26.8",
+     "kind": "hear",
+     "en": "Oh, that's too bad",
+     "ml": "അയ്യോ, കഷ്ടം",
+     "ro": "ayyo, kashtam",
+     "note": "Ayyo works for everything."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എക്സാം പാസ്സായി!",
+     "ro": "exam pass aayi!",
+     "en": "I passed the exam!"
+    },
+    {
+     "who": "you",
+     "ml": "പൊളി!",
+     "ro": "poli!",
+     "en": "That's great!",
+     "wrong": [
+      "26.2",
+      "26.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പക്ഷേ ലാപ്ടോപ്പ് പോയി",
+     "ro": "pakshe laptop poyi",
+     "en": "But my laptop died"
+    },
+    {
+     "who": "you",
+     "ml": "അയ്യോ! സീനാണ്. എന്നിട്ട്?",
+     "ro": "ayyo! scene aanu. ennittu?",
+     "en": "Oh no! That's trouble. And then?",
+     "wrong": [
+      "26.1",
+      "26.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നാളെ സബ്മിറ്റ് ചെയ്യണം. മടുത്തു",
+     "ro": "naale submit cheyyanam. maduthu",
+     "en": "I have to submit tomorrow. I'm fed up"
+    },
+    {
+     "who": "you",
+     "ml": "ചിൽ ബ്രോ. എന്റെ ലാപ്ടോപ്പ് എടുത്തോ",
+     "ro": "chill bro. ente laptop edutho",
+     "en": "Don't worry. Take my laptop",
+     "wrong": [
+      "26.5",
+      "26.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സത്യം? താങ്ക്സ്!",
+     "ro": "sathyam? thanks!",
+     "en": "Really? Thanks!"
+    },
+    {
+     "who": "you",
+     "ml": "സീനില്ല",
+     "ro": "scene illa",
+     "en": "No problem",
+     "wrong": [
+      "26.2",
+      "26.5"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "A friend got a job.",
+     "right": [
+      "26.1",
+      "26.7"
+     ],
+     "wrong": [
+      "26.2",
+      "26.5"
+     ]
+    },
+    {
+     "q": "A friend says sorry for being ten minutes late.",
+     "right": [
+      "26.4",
+      "26.3"
+     ],
+     "wrong": [
+      "26.2",
+      "26.5"
+     ]
+    },
+    {
+     "q": "A friend is panicking about a small thing.",
+     "right": [
+      "26.3",
+      "26.4"
+     ],
+     "wrong": [
+      "26.2",
+      "26.7"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "on the phone",
+    "goal": "React to three bits of news from her day",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She passed a hard exam",
+     "Her laptop died before a deadline",
+     "Her landlord raised the rent"
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "name": "Films, food and opinions",
+   "can": "Say what you like and ask what they like",
+   "pattern": "Alle? at the end means \"right?\" Use it to pull someone in.",
+   "task": "Ask someone \"ettavum ishtam ethu padaa?\"",
+   "lines": [
+    {
+     "id": "27.1",
+     "kind": "say",
+     "en": "I liked it",
+     "ml": "ഇഷ്ടായി",
+     "ro": "ishtaayi",
+     "textbook": {
+      "ml": "എനിക്ക് ഇഷ്ടപ്പെട്ടു",
+      "ro": "enikku ishtappettu"
+     },
+     "note": "Two words become one."
+    },
+    {
+     "id": "27.2",
+     "kind": "say",
+     "en": "Not that good",
+     "ml": "അത്ര പോരാ",
+     "ro": "athra poraa",
+     "textbook": {
+      "ml": "അത് അത്ര നന്നായിരുന്നില്ല",
+      "ro": "athu athra nannaayirunnilla"
+     },
+     "note": "Honest, but not harsh."
+    },
+    {
+     "id": "27.3",
+     "kind": "say",
+     "en": "Which film do you like most?",
+     "ml": "ഏറ്റവും ഇഷ്ടം ഏത് പടാ?",
+     "ro": "ettavum ishtam ethu padaa?",
+     "textbook": {
+      "ml": "നിനക്ക് ഏറ്റവും ഇഷ്ടപ്പെട്ട സിനിമ ഏതാണ്?",
+      "ro": "ninakku ettavum ishtappetta cinema ethaanu?"
+     },
+     "note": "Padam is a film."
+    },
+    {
+     "id": "27.4",
+     "kind": "say",
+     "en": "That's how it felt to me",
+     "ml": "എനിക്കങ്ങനെ തോന്നി",
+     "ro": "enikkangane thonni",
+     "textbook": {
+      "ml": "എന്റെ അഭിപ്രായം അങ്ങനെയാണ്",
+      "ro": "ente abhipraayam anganeyaanu"
+     },
+     "note": "Ends an argument softly."
+    },
+    {
+     "id": "27.5",
+     "kind": "say",
+     "en": "You have to see it",
+     "ml": "എന്തായാലും കാണണം",
+     "ro": "enthaayaalum kaananam",
+     "textbook": {
+      "ml": "നീ അത് തീർച്ചയായും കാണണം",
+      "ro": "nee athu theerchayaayum kaananam"
+     },
+     "note": "Enthaayaalum means no matter what."
+    },
+    {
+     "id": "27.6",
+     "kind": "hear",
+     "en": "How was the film?",
+     "ml": "പടം എങ്ങനുണ്ട്?",
+     "ro": "padam enganundu?",
+     "note": "Works for food too: oonu enganundu?"
+    },
+    {
+     "id": "27.7",
+     "kind": "hear",
+     "en": "Have you seen it?",
+     "ml": "കണ്ടോ?",
+     "ro": "kando?",
+     "note": "Careful with spoilers."
+    },
+    {
+     "id": "27.8",
+     "kind": "hear",
+     "en": "Right?",
+     "ml": "അല്ലേ?",
+     "ro": "alle?",
+     "note": "They want you to agree."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "പടം എങ്ങനുണ്ട്?",
+     "ro": "padam enganundu?",
+     "en": "How was the film?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇഷ്ടായി. നിനക്കോ?",
+     "ro": "ishtaayi. ninakko?",
+     "en": "I liked it. You?",
+     "wrong": [
+      "27.3",
+      "27.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അത്ര പോരാ. നീളം കൂടുതലാ, അല്ലേ?",
+     "ro": "athra poraa. neelam kooduthalaa, alle?",
+     "en": "Not that good. It's too long, right?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ, പക്ഷേ പാട്ട് പൊളി",
+     "ro": "aa, pakshe paattu poli",
+     "en": "Yeah, but the songs are great",
+     "wrong": [
+      "27.3",
+      "27.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പാട്ട് കിടു",
+     "ro": "paattu kidu",
+     "en": "The songs are superb"
+    },
+    {
+     "who": "you",
+     "ml": "നിനക്ക് ഏറ്റവും ഇഷ്ടം ഏത് പടാ?",
+     "ro": "ninakku ettavum ishtam ethu padaa?",
+     "en": "Which film do you like most?",
+     "wrong": [
+      "27.4",
+      "27.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പഴയ കോമഡി പടങ്ങൾ",
+     "ro": "pazhaya comedy padangal",
+     "en": "Old comedy films"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരെണ്ണം പറ. ഞാൻ കാണാം",
+     "ro": "orennam para. njaan kaanaam",
+     "en": "Name one. I'll watch it",
+     "wrong": [
+      "27.2",
+      "27.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സെറ്റ്, അയക്കാം",
+     "ro": "set, ayakkaam",
+     "en": "Done, I'll send it"
+    }
+   ],
+   "situations": [
+    {
+     "q": "Everyone loved the film. You were bored.",
+     "right": [
+      "27.2",
+      "27.4"
+     ],
+     "wrong": [
+      "27.5",
+      "27.1"
+     ]
+    },
+    {
+     "q": "A friend hasn't seen your favourite film.",
+     "right": [
+      "27.5"
+     ],
+     "wrong": [
+      "27.2",
+      "27.4"
+     ]
+    },
+    {
+     "q": "The chat about films is dying.",
+     "right": [
+      "27.3"
+     ],
+     "wrong": [
+      "27.4",
+      "27.2"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Vineeth, a friend who loves films",
+    "place": "a tea shop after a film",
+    "goal": "Say what you thought of the film and ask his favourite",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "male",
+    "twists": [
+     "He cried at the end and denies it",
+     "He hates remakes",
+     "He wants to go again tomorrow"
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "name": "Meet the family",
+   "can": "Stay casual and still be polite",
+   "pattern": "Aunty, uncle, chechi and chetta do the job of a polite \"you\".",
+   "task": "Turn down a second helping politely.",
+   "lines": [
+    {
+     "id": "28.1",
+     "kind": "say",
+     "en": "How are you, aunty?",
+     "ml": "സുഖാണോ ആന്റി?",
+     "ro": "sukhaano aunty?",
+     "textbook": {
+      "ml": "നിങ്ങൾക്ക് സുഖമാണോ?",
+      "ro": "ningalkku sukhamaano?"
+     },
+     "note": "Here asking about health is right."
+    },
+    {
+     "id": "28.2",
+     "kind": "say",
+     "en": "Just a little",
+     "ml": "കുറച്ച് മതി",
+     "ro": "kurachu mathi",
+     "textbook": {
+      "ml": "എനിക്ക് കുറച്ച് മതി",
+      "ro": "enikku kurachu mathi"
+     },
+     "note": "Say it early."
+    },
+    {
+     "id": "28.3",
+     "kind": "say",
+     "en": "The food was great",
+     "ml": "അടിപൊളി ആയിരുന്നു",
+     "ro": "adipoli aayirunnu",
+     "textbook": {
+      "ml": "ഭക്ഷണം വളരെ രുചികരമായിരുന്നു",
+      "ro": "bhakshanam valare ruchikaramaayirunnu"
+     },
+     "note": "Adipoli is fine at any age. Poli bro isn't."
+    },
+    {
+     "id": "28.4",
+     "kind": "say",
+     "en": "Can I get going?",
+     "ml": "ഇറങ്ങട്ടേ?",
+     "ro": "irangatte?",
+     "textbook": {
+      "ml": "ഞാൻ പോകട്ടെ?",
+      "ro": "njaan pokatte?"
+     },
+     "note": "You ask to leave. You don't announce it."
+    },
+    {
+     "id": "28.5",
+     "kind": "say",
+     "en": "I'll come again",
+     "ml": "പിന്നെ വരാം",
+     "ro": "pinne varaam",
+     "textbook": {
+      "ml": "ഞാൻ വീണ്ടും വരാം",
+      "ro": "njaan veendum varaam"
+     },
+     "note": "The right last line at the door."
+    },
+    {
+     "id": "28.6",
+     "kind": "hear",
+     "en": "Have some more",
+     "ml": "കുറച്ചൂടെ കഴിക്ക്",
+     "ro": "kurachoode kazhikku",
+     "note": "It will be said three times."
+    },
+    {
+     "id": "28.7",
+     "kind": "hear",
+     "en": "Don't be shy",
+     "ml": "മടിക്കണ്ട",
+     "ro": "madikkanda",
+     "note": "Too late, your plate is full."
+    },
+    {
+     "id": "28.8",
+     "kind": "hear",
+     "en": "Do come again",
+     "ml": "ഇനിയും വരണേ",
+     "ro": "iniyum varane",
+     "note": "They mean it."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "സുഖാണോ ആന്റി?",
+     "ro": "sukhaano aunty?",
+     "en": "How are you, aunty?",
+     "wrong": [
+      "28.4",
+      "28.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "സുഖം. വാ, ഇരിക്ക്. കഴിച്ചോ?",
+     "ro": "sukham. vaa, irikku. kazhicho?",
+     "en": "I'm well. Come, sit. Have you eaten?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇല്ല ആന്റി",
+     "ro": "illa aunty",
+     "en": "No, aunty",
+     "wrong": [
+      "28.8",
+      "28.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എന്നാ കഴിക്ക്. മടിക്കണ്ട",
+     "ro": "ennaa kazhikku. madikkanda",
+     "en": "Then eat. Don't be shy"
+    },
+    {
+     "who": "you",
+     "ml": "കുറച്ച് മതി ആന്റി",
+     "ro": "kurachu mathi aunty",
+     "en": "Just a little, aunty",
+     "wrong": [
+      "28.1",
+      "28.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എങ്ങനുണ്ട്?",
+     "ro": "enganundu?",
+     "en": "How is it?"
+    },
+    {
+     "who": "you",
+     "ml": "അടിപൊളി! ഇത് എങ്ങനാ ഉണ്ടാക്കാ?",
+     "ro": "adipoli! ithu enganaa undaakkaa?",
+     "en": "Great! How do you make this?",
+     "wrong": [
+      "28.4",
+      "28.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അടുത്ത തവണ കാണിക്കാം",
+     "ro": "adutha thavana kaanikkaam",
+     "en": "I'll show you next time"
+    },
+    {
+     "who": "you",
+     "ml": "ഇറങ്ങട്ടേ ആന്റി? പിന്നെ വരാം",
+     "ro": "irangatte aunty? pinne varaam",
+     "en": "Can I get going, aunty? I'll come again",
+     "wrong": [
+      "28.1",
+      "28.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇനിയും വരണേ",
+     "ro": "iniyum varane",
+     "en": "Do come again"
+    }
+   ],
+   "situations": [
+    {
+     "q": "She's coming with the rice for the third time.",
+     "right": [
+      "28.2"
+     ],
+     "wrong": [
+      "28.1",
+      "28.6"
+     ]
+    },
+    {
+     "q": "It's nine at night and you have work tomorrow.",
+     "right": [
+      "28.4",
+      "28.5"
+     ],
+     "wrong": [
+      "28.1",
+      "28.6"
+     ]
+    },
+    {
+     "q": "Your friend's mother asks how the food was.",
+     "people": 2,
+     "options": [
+      {
+       "ml": "അടിപൊളി ആന്റി",
+       "ro": "adipoli aunty"
+      },
+      {
+       "ml": "പൊളി ബ്രോ",
+       "ro": "poli bro"
+      },
+      {
+       "ml": "കരിഞ്ഞു പോയി",
+       "ro": "karinju poyi"
+      }
+     ],
+     "answer": 0,
+     "why": "She isn't your bro. And never say it was burnt."
+    }
+   ],
+   "practiceCall": {
+    "person": "Latha aunty, your friend's mother",
+    "place": "her dining table",
+    "goal": "Say no to extra food and leave politely",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "female",
+    "twists": [
+     "She thinks you're too thin",
+     "A neighbour drops in",
+     "She has made far too much food",
+     "Your friend is still asleep"
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "name": "Festivals and weddings",
+   "can": "Turn up, dress right and eat well",
+   "pattern": "-ande? asks what you should do: idande?, should I wear or put?",
+   "task": "Wish one person at the next festival.",
+   "lines": [
+    {
+     "id": "29.1",
+     "kind": "say",
+     "en": "Happy Onam!",
+     "ml": "ഹാപ്പി ഓണം!",
+     "ro": "happy Onam!",
+     "textbook": {
+      "ml": "ഓണാശംസകൾ",
+      "ro": "onaashamsakal"
+     },
+     "note": "Works for Vishu, Eid and Christmas too."
+    },
+    {
+     "id": "29.2",
+     "kind": "say",
+     "en": "Congrats!",
+     "ml": "കൺഗ്രാറ്റ്സ്!",
+     "ro": "congrats!",
+     "textbook": {
+      "ml": "അഭിനന്ദനങ്ങൾ",
+      "ro": "abhinandanangal"
+     },
+     "note": "The Malayalam one is for speeches."
+    },
+    {
+     "id": "29.3",
+     "kind": "say",
+     "en": "When's the feast?",
+     "ml": "സദ്യ എപ്പഴാ?",
+     "ro": "sadya eppazhaa?",
+     "textbook": {
+      "ml": "സദ്യ എപ്പോഴാണ്?",
+      "ro": "sadya eppozhaanu?"
+     },
+     "note": "Sadya is the big meal on a banana leaf."
+    },
+    {
+     "id": "29.4",
+     "kind": "say",
+     "en": "What should I wear?",
+     "ml": "എന്താ ഇടണ്ടേ?",
+     "ro": "enthaa idande?",
+     "textbook": {
+      "ml": "ഞാൻ എന്ത് വസ്ത്രമാണ് ധരിക്കേണ്ടത്?",
+      "ro": "njaan enthu vasthramaanu dharikkendathu?"
+     },
+     "note": "Mundu or saree is never wrong at Onam."
+    },
+    {
+     "id": "29.5",
+     "kind": "say",
+     "en": "The payasam is great",
+     "ml": "പായസം പൊളി",
+     "ro": "paayasam poli",
+     "textbook": {
+      "ml": "പായസം വളരെ നന്നായിട്ടുണ്ട്",
+      "ro": "paayasam valare nannaayittundu"
+     },
+     "note": "Payasam is the sweet at the end."
+    },
+    {
+     "id": "29.6",
+     "kind": "hear",
+     "en": "Come early",
+     "ml": "നേരത്തെ വരണേ",
+     "ro": "nerathe varane",
+     "note": "There's work to do before lunch."
+    },
+    {
+     "id": "29.7",
+     "kind": "hear",
+     "en": "Shall I serve one more?",
+     "ml": "ഒന്നൂടെ വിളമ്പട്ടേ?",
+     "ro": "onnoode vilambatte?",
+     "note": "Fold the leaf if you're done."
+    },
+    {
+     "id": "29.8",
+     "kind": "hear",
+     "en": "Let's take a photo",
+     "ml": "ഒരു ഫോട്ടോ എടുക്കാം",
+     "ro": "oru photo edukkaam",
+     "note": "One means forty."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "നാളെ വരുന്നില്ലേ?",
+     "ro": "naale varunnille?",
+     "en": "Aren't you coming tomorrow?"
+    },
+    {
+     "who": "you",
+     "ml": "വരാം! എന്താ ഇടണ്ടേ?",
+     "ro": "varaam! enthaa idande?",
+     "en": "I'll come! What should I wear?",
+     "wrong": [
+      "29.2",
+      "29.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "മുണ്ട് ഉണ്ടോ?",
+     "ro": "mundu undo?",
+     "en": "Do you have a mundu?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇല്ല. എവിടെ കിട്ടും?",
+     "ro": "illa. evide kittum?",
+     "en": "No. Where can I get one?",
+     "wrong": [
+      "29.1",
+      "29.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ചേട്ടന്റെ ഒരെണ്ണം തരാം",
+     "ro": "chettante orennam tharaam",
+     "en": "I'll give you one of my brother's"
+    },
+    {
+     "who": "you",
+     "ml": "പൊളി. സദ്യ എപ്പഴാ?",
+     "ro": "poli. sadya eppazhaa?",
+     "en": "Great. When's the feast?",
+     "wrong": [
+      "29.2",
+      "29.7"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പന്ത്രണ്ട് മണിക്ക്. നേരത്തെ വരണേ",
+     "ro": "panthrandu manikku. nerathe varane",
+     "en": "At twelve. Come early"
+    },
+    {
+     "who": "you",
+     "ml": "എന്തേലും കൊണ്ടുവരണോ?",
+     "ro": "enthelum konduvarano?",
+     "en": "Should I bring anything?",
+     "wrong": [
+      "29.5",
+      "29.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വേണ്ട, നീ വന്നാ മതി",
+     "ro": "venda, nee vannaa mathi",
+     "en": "No, just come"
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your colleague shows you her engagement ring.",
+     "right": [
+      "29.2"
+     ],
+     "wrong": [
+      "29.3",
+      "29.1"
+     ]
+    },
+    {
+     "q": "The wedding is tomorrow and you only own jeans.",
+     "right": [
+      "29.4"
+     ],
+     "wrong": [
+      "29.2",
+      "29.5"
+     ]
+    },
+    {
+     "q": "You're hungry and the hall smells amazing.",
+     "right": [
+      "29.3"
+     ],
+     "wrong": [
+      "29.1",
+      "29.2"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "on the phone, the day before Onam",
+    "goal": "Find out when to come and what to wear",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "Her whole family will be there",
+     "She wants you to help with the flower carpet",
+     "Lunch has 26 dishes"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "name": "Tell your own story",
+   "can": "Tell something that happened to you",
+   "pattern": "-uvaayirunnu sets the scene: varuvaayirunnu, I was coming.",
+   "task": "Tell one friend what happened to you yesterday, in three lines.",
+   "lines": [
+    {
+     "id": "30.1",
+     "kind": "say",
+     "en": "Do you know what happened yesterday?",
+     "ml": "ഇന്നലെ എന്താ ഉണ്ടായേന്ന് അറിയോ?",
+     "ro": "innale enthaa undaayennu ariyo?",
+     "textbook": {
+      "ml": "ഇന്നലെ എന്താണ് സംഭവിച്ചതെന്ന് അറിയാമോ?",
+      "ro": "innale enthaanu sambhavichathennu ariyaamo?"
+     },
+     "note": "Now everyone is listening."
+    },
+    {
+     "id": "30.2",
+     "kind": "say",
+     "en": "I was coming home",
+     "ml": "വീട്ടിലോട്ട് വരുവായിരുന്നു",
+     "ro": "veettilottu varuvaayirunnu",
+     "textbook": {
+      "ml": "ഞാൻ വീട്ടിലേക്ക് വരികയായിരുന്നു",
+      "ro": "njaan veettilekku varikayaayirunnu"
+     },
+     "note": "Set the scene first."
+    },
+    {
+     "id": "30.3",
+     "kind": "say",
+     "en": "Suddenly the bike stopped",
+     "ml": "പെട്ടെന്ന് വണ്ടി നിന്നു",
+     "ro": "pettennu vandi ninnu",
+     "textbook": {
+      "ml": "പെട്ടെന്ന് വാഹനം നിലച്ചു",
+      "ro": "pettennu vaahanam nilachu"
+     },
+     "note": "Pettennu wakes people up."
+    },
+    {
+     "id": "30.4",
+     "kind": "say",
+     "en": "I got scared",
+     "ml": "പേടിച്ചു പോയി",
+     "ro": "pedichu poyi",
+     "textbook": {
+      "ml": "ഞാൻ ഭയന്നുപോയി",
+      "ro": "njaan bhayannupoyi"
+     },
+     "note": "The poyi pattern again."
+    },
+    {
+     "id": "30.5",
+     "kind": "say",
+     "en": "In the end it was all fine",
+     "ml": "അവസാനം ഒക്കെ ശരിയായി",
+     "ro": "avasaanam okke shariyaayi",
+     "textbook": {
+      "ml": "ഒടുവിൽ എല്ലാം ശരിയായി",
+      "ro": "oduvil ellaam shariyaayi"
+     },
+     "note": "Avasaanam is the end."
+    },
+    {
+     "id": "30.6",
+     "kind": "hear",
+     "en": "And what happened?",
+     "ml": "പിന്നെ എന്തായി?",
+     "ro": "pinne enthaayi?",
+     "note": "Keep going, they're hooked."
+    },
+    {
+     "id": "30.7",
+     "kind": "hear",
+     "en": "Oh no!",
+     "ml": "അയ്യോ!",
+     "ro": "ayyo!",
+     "note": "Your story is working."
+    },
+    {
+     "id": "30.8",
+     "kind": "hear",
+     "en": "Lucky!",
+     "ml": "ഭാഗ്യം",
+     "ro": "bhaagyam",
+     "note": "The right place to stop."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "ഇന്നലെ എന്താ ഉണ്ടായേന്ന് അറിയോ?",
+     "ro": "innale enthaa undaayennu ariyo?",
+     "en": "Do you know what happened yesterday?",
+     "wrong": [
+      "30.5",
+      "30.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എന്താ?",
+     "ro": "enthaa?",
+     "en": "What?"
+    },
+    {
+     "who": "you",
+     "ml": "വീട്ടിലോട്ട് വരുവായിരുന്നു. പെട്ടെന്ന് വണ്ടി നിന്നു",
+     "ro": "veettilottu varuvaayirunnu. pettennu vandi ninnu",
+     "en": "I was coming home. Suddenly the bike stopped",
+     "wrong": [
+      "30.5",
+      "30.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "അയ്യോ! പിന്നെ എന്തായി?",
+     "ro": "ayyo! pinne enthaayi?",
+     "en": "Oh no! And what happened?"
+    },
+    {
+     "who": "you",
+     "ml": "നല്ല മഴ. പേടിച്ചു പോയി",
+     "ro": "nalla mazha. pedichu poyi",
+     "en": "Heavy rain. I got scared",
+     "wrong": [
+      "30.1",
+      "30.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആരേലും വന്നോ?",
+     "ro": "aarelum vanno?",
+     "en": "Did anyone come?"
+    },
+    {
+     "who": "you",
+     "ml": "ഒരു ചേട്ടൻ വന്നു. പുള്ളി ശരിയാക്കി തന്നു",
+     "ro": "oru chettan vannu. pulli shariyaakki thannu",
+     "en": "A man came. He fixed it for me",
+     "wrong": [
+      "30.1",
+      "30.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഭാഗ്യം!",
+     "ro": "bhaagyam!",
+     "en": "Lucky!"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. നിനക്ക് ഇങ്ങനെ പറ്റിയിട്ടുണ്ടോ?",
+     "ro": "aa. ninakku ingane pattiyittundo?",
+     "en": "Yeah. Has this ever happened to you?",
+     "wrong": [
+      "30.2",
+      "30.3"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "You have good gossip and want attention.",
+     "right": [
+      "30.1"
+     ],
+     "wrong": [
+      "30.5",
+      "30.8"
+     ]
+    },
+    {
+     "q": "They ask \"pinne enthaayi?\" and it ended well.",
+     "right": [
+      "30.5"
+     ],
+     "wrong": [
+      "30.2",
+      "30.1"
+     ]
+    },
+    {
+     "q": "You tell them about a snake in the bathroom.",
+     "right": [
+      "30.4"
+     ],
+     "wrong": [
+      "30.5",
+      "30.8"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "a tea shop",
+    "goal": "Tell her about something that went wrong and how it ended",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She keeps guessing the ending",
+     "She has a worse story",
+     "She thinks you're making it up"
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "name": "Explain your story",
+   "can": "Say why, and what you thought at the time",
+   "pattern": "Athukondaa means that's why. Pakshe turns the story around.",
+   "task": "Explain why you moved, in two lines.",
+   "lines": [
+    {
+     "id": "31.1",
+     "kind": "say",
+     "en": "That's why I was late",
+     "ml": "അതുകൊണ്ടാ വൈകിയത്",
+     "ro": "athukondaa vaikiyathu",
+     "textbook": {
+      "ml": "അതുകൊണ്ടാണ് ഞാൻ വൈകിയത്",
+      "ro": "athukondaanu njaan vaikiyathu"
+     },
+     "note": "Give the reason first, then this."
+    },
+    {
+     "id": "31.2",
+     "kind": "say",
+     "en": "I thought it would be easy",
+     "ml": "ഈസിയാവുംന്ന് വിചാരിച്ചു",
+     "ro": "easy aavumnnu vichaarichu",
+     "textbook": {
+      "ml": "എളുപ്പമാകുമെന്ന് ഞാൻ വിചാരിച്ചു",
+      "ro": "eluppamaakumennu njaan vichaarichu"
+     },
+     "note": "Vichaarichu: I thought."
+    },
+    {
+     "id": "31.3",
+     "kind": "say",
+     "en": "But it wasn't like that",
+     "ml": "പക്ഷേ അങ്ങനല്ലായിരുന്നു",
+     "ro": "pakshe anganallaayirunnu",
+     "textbook": {
+      "ml": "എന്നാൽ അത് അങ്ങനെയായിരുന്നില്ല",
+      "ro": "ennaal athu anganeyaayirunnilla"
+     },
+     "note": "The twist in every story."
+    },
+    {
+     "id": "31.4",
+     "kind": "say",
+     "en": "At first I understood nothing",
+     "ml": "ആദ്യം ഒന്നും മനസ്സിലായില്ല",
+     "ro": "aadyam onnum manassilaayilla",
+     "textbook": {
+      "ml": "ആദ്യം എനിക്ക് ഒന്നും മനസ്സിലായിരുന്നില്ല",
+      "ro": "aadyam enikku onnum manassilaayirunnilla"
+     },
+     "note": "Aadyam is first."
+    },
+    {
+     "id": "31.5",
+     "kind": "say",
+     "en": "That's how I ended up here",
+     "ml": "അങ്ങനെയാ ഇവിടെ എത്തിയേ",
+     "ro": "anganeyaa ivide ethiye",
+     "textbook": {
+      "ml": "അങ്ങനെയാണ് ഞാൻ ഇവിടെ എത്തിയത്",
+      "ro": "anganeyaanu njaan ivide ethiyathu"
+     },
+     "note": "A good last line."
+    },
+    {
+     "id": "31.6",
+     "kind": "hear",
+     "en": "Why did you come to Kerala?",
+     "ml": "എന്താ കേരളത്തിൽ വന്നേ?",
+     "ro": "enthaa Keralathil vanne?",
+     "note": "Have a two-line answer ready."
+    },
+    {
+     "id": "31.7",
+     "kind": "hear",
+     "en": "Wasn't it hard?",
+     "ml": "ബുദ്ധിമുട്ടായില്ലേ?",
+     "ro": "buddhimuttaayille?",
+     "note": "Buddhimuttu is trouble."
+    },
+    {
+     "id": "31.8",
+     "kind": "hear",
+     "en": "So how did you manage?",
+     "ml": "പിന്നെ എങ്ങനെ മാനേജ് ചെയ്തു?",
+     "ro": "pinne engane manage cheythu?",
+     "note": "Now tell the good part."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "എന്താ കേരളത്തിൽ വന്നേ?",
+     "ro": "enthaa Keralathil vanne?",
+     "en": "Why did you come to Kerala?"
+    },
+    {
+     "who": "you",
+     "ml": "ജോലി കിട്ടി. അങ്ങനെയാ ഇവിടെ എത്തിയേ",
+     "ro": "joli kitti. anganeyaa ivide ethiye",
+     "en": "I got a job. That's how I ended up here",
+     "wrong": [
+      "31.1",
+      "31.3"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ബുദ്ധിമുട്ടായില്ലേ?",
+     "ro": "buddhimuttaayille?",
+     "en": "Wasn't it hard?"
+    },
+    {
+     "who": "you",
+     "ml": "ഈസിയാവുംന്ന് വിചാരിച്ചു. പക്ഷേ അങ്ങനല്ലായിരുന്നു",
+     "ro": "easy aavumnnu vichaarichu. pakshe anganallaayirunnu",
+     "en": "I thought it would be easy. But it wasn't like that",
+     "wrong": [
+      "31.1",
+      "31.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എന്ത് പറ്റി?",
+     "ro": "enthu patti?",
+     "en": "What happened?"
+    },
+    {
+     "who": "you",
+     "ml": "ആദ്യം ഒന്നും മനസ്സിലായില്ല",
+     "ro": "aadyam onnum manassilaayilla",
+     "en": "At first I understood nothing",
+     "wrong": [
+      "31.1",
+      "31.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പിന്നെ എങ്ങനെ മാനേജ് ചെയ്തു?",
+     "ro": "pinne engane manage cheythu?",
+     "en": "So how did you manage?"
+    },
+    {
+     "who": "you",
+     "ml": "കൂട്ടുകാര് പഠിപ്പിച്ചു",
+     "ro": "koottukaaru padippichu",
+     "en": "My friends taught me",
+     "wrong": [
+      "31.1",
+      "31.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "മോനേ, മലയാളം പൊളിയാ!",
+     "ro": "mone, malayaalam poliyaa!",
+     "en": "Your Malayalam is great, dear!"
+    },
+    {
+     "who": "you",
+     "ml": "താങ്ക്സ് ചേച്ചി! ചേച്ചിയുടെ മോൻ എവിടാ?",
+     "ro": "thanks chechi! chechiyude mon evidaa?",
+     "en": "Thanks, chechi! Where's your son?",
+     "wrong": [
+      "31.1",
+      "31.4"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "You explain the traffic, and your boss looks at the clock.",
+     "right": [
+      "31.1"
+     ],
+     "wrong": [
+      "31.2",
+      "31.5"
+     ]
+    },
+    {
+     "q": "The first day at the gym, and the second.",
+     "right": [
+      "31.2",
+      "31.3"
+     ],
+     "wrong": [
+      "31.5",
+      "31.1"
+     ]
+    },
+    {
+     "q": "They ask how a person from so far away is standing here.",
+     "right": [
+      "31.5"
+     ],
+     "wrong": [
+      "31.1",
+      "31.3"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Shaila chechi, your neighbour",
+    "place": "her veranda",
+    "goal": "Explain why you came to Kerala and how the first days were",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "female",
+    "twists": [
+     "Her son moved away for work too",
+     "She thinks the first month is always the worst",
+     "She wants to know if you cook"
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "name": "Ask for their story, and listen",
+   "can": "Let someone else talk, and show you care",
+   "pattern": "-ille? shows you're with them: pedi thonniyille?, weren't you scared?",
+   "task": "Ask one older person how things were back then.",
+   "lines": [
+    {
+     "id": "32.1",
+     "kind": "say",
+     "en": "Tell me about it",
+     "ml": "അത് പറ",
+     "ro": "athu para",
+     "textbook": {
+      "ml": "അതിനെക്കുറിച്ച് പറയൂ",
+      "ro": "athinekkurichu parayoo"
+     },
+     "note": "To someone older: athu parayaamo?"
+    },
+    {
+     "id": "32.2",
+     "kind": "say",
+     "en": "What was it like back then?",
+     "ml": "അന്ന് എങ്ങനായിരുന്നു?",
+     "ro": "annu enganaayirunnu?",
+     "textbook": {
+      "ml": "അക്കാലത്ത് എങ്ങനെയായിരുന്നു?",
+      "ro": "akkaalathu enganeyaayirunnu?"
+     },
+     "note": "Older people love this one."
+    },
+    {
+     "id": "32.3",
+     "kind": "say",
+     "en": "And what did you do?",
+     "ml": "എന്നിട്ട് എന്ത് ചെയ്തു?",
+     "ro": "ennittu enthu cheythu?",
+     "textbook": {
+      "ml": "അതിനു ശേഷം നീ എന്താണ് ചെയ്തത്?",
+      "ro": "athinu shesham nee enthaanu cheythathu?"
+     },
+     "note": "Ennittu again, with more."
+    },
+    {
+     "id": "32.4",
+     "kind": "say",
+     "en": "Weren't you scared?",
+     "ml": "പേടി തോന്നിയില്ലേ?",
+     "ro": "pedi thonniyille?",
+     "textbook": {
+      "ml": "നിനക്ക് ഭയം തോന്നിയില്ലേ?",
+      "ro": "ninakku bhayam thonniyille?"
+     },
+     "note": "Shows you're listening."
+    },
+    {
+     "id": "32.5",
+     "kind": "say",
+     "en": "Mm-hm, go on",
+     "ml": "ആ, ബാക്കി പറ",
+     "ro": "aa, baakki para",
+     "textbook": {
+      "ml": "തുടർന്നു പറയൂ",
+      "ro": "thudarnnu parayoo"
+     },
+     "note": "Baakki is the rest, like your change."
+    },
+    {
+     "id": "32.6",
+     "kind": "hear",
+     "en": "Listen to this",
+     "ml": "ഇത് കേൾക്ക്",
+     "ro": "ithu kelkku",
+     "note": "Put your phone down."
+    },
+    {
+     "id": "32.7",
+     "kind": "hear",
+     "en": "Want to hear the rest?",
+     "ml": "ബാക്കി കേൾക്കണോ?",
+     "ro": "baakki kelkkano?",
+     "note": "There's only one answer."
+    },
+    {
+     "id": "32.8",
+     "kind": "hear",
+     "en": "It was great fun",
+     "ml": "നല്ല രസമായിരുന്നു",
+     "ro": "nalla rasamaayirunnu",
+     "note": "Rasam here is fun, not the soup."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഞാൻ ഒരിക്കൽ ആനയെ കണ്ടു, റോഡിൽ",
+     "ro": "njaan orikkal aanaye kandu, roadil",
+     "en": "I once saw an elephant, on the road"
+    },
+    {
+     "who": "you",
+     "ml": "സത്യം? എന്നിട്ട് എന്ത് ചെയ്തു?",
+     "ro": "sathyam? ennittu enthu cheythu?",
+     "en": "Really? And what did you do?",
+     "wrong": [
+      "32.2",
+      "32.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "വണ്ടി നിർത്തി. ലൈറ്റ് ഓഫാക്കി",
+     "ro": "vandi nirthi. light off aakki",
+     "en": "I stopped the bike. Switched off the light"
+    },
+    {
+     "who": "you",
+     "ml": "പേടി തോന്നിയില്ലേ?",
+     "ro": "pedi thonniyille?",
+     "en": "Weren't you scared?",
+     "wrong": [
+      "32.8",
+      "32.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പേടിയോ? ഞാനോ?",
+     "ro": "pediyo? njaano?",
+     "en": "Scared? Me?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ, ബാക്കി പറ അങ്കിൾ",
+     "ro": "aa, baakki para uncle",
+     "en": "Mm-hm, go on, uncle",
+     "wrong": [
+      "32.2",
+      "32.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആന എന്നെ നോക്കി. പിന്നെ പോയി",
+     "ro": "aana enne nokki. pinne poyi",
+     "en": "The elephant looked at me. Then it left"
+    },
+    {
+     "who": "you",
+     "ml": "ഭാഗ്യം! അന്ന് ഇവിടെ എങ്ങനായിരുന്നു?",
+     "ro": "bhaagyam! annu ivide enganaayirunnu?",
+     "en": "Lucky! What was it like here back then?",
+     "wrong": [
+      "32.4",
+      "32.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "മുഴുവൻ കാടായിരുന്നു. നല്ല രസമായിരുന്നു",
+     "ro": "muzhuvan kaadaayirunnu. nalla rasamaayirunnu",
+     "en": "It was all forest. It was great fun"
+    }
+   ],
+   "situations": [
+    {
+     "q": "Uncle says \"I once worked on a ship.\"",
+     "right": [
+      "32.1",
+      "32.3",
+      "32.5"
+     ],
+     "wrong": [
+      "32.7",
+      "32.8"
+     ]
+    },
+    {
+     "q": "He stops to drink his tea halfway through.",
+     "right": [
+      "32.5",
+      "32.3"
+     ],
+     "wrong": [
+      "32.8",
+      "32.2"
+     ]
+    },
+    {
+     "q": "You see a black and white photo on the wall.",
+     "right": [
+      "32.2",
+      "32.1"
+     ],
+     "wrong": [
+      "32.4",
+      "32.8"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Thomas uncle, your neighbour",
+    "place": "his veranda in the evening",
+    "goal": "Get him to tell you a story from when he was young",
+    "others": "Nobody",
+    "tone": "elder",
+    "voice": "male",
+    "twists": [
+     "He once met a wild elephant",
+     "He worked on a ship",
+     "He walked to school through a river"
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "name": "Talk about feelings",
+   "can": "Say how you are, and look after a friend",
+   "pattern": "You don't need long sentences. Three small words and staying there is enough.",
+   "task": "Ask one friend \"nee okay alle?\" and wait for the answer.",
+   "lines": [
+    {
+     "id": "33.1",
+     "kind": "say",
+     "en": "I'm worn out",
+     "ml": "ക്ഷീണിച്ചു",
+     "ro": "ksheenichu",
+     "textbook": {
+      "ml": "ഞാൻ വളരെ ക്ഷീണിതനാണ്",
+      "ro": "njaan valare ksheenithanaanu"
+     },
+     "note": "After work, after a bus ride."
+    },
+    {
+     "id": "33.2",
+     "kind": "say",
+     "en": "I'm in a low mood",
+     "ml": "മൂഡ് ഓഫാ",
+     "ro": "mood off aa",
+     "textbook": {
+      "ml": "എന്റെ മനസ്സിന് സുഖമില്ല",
+      "ro": "ente manassinu sukhamilla"
+     },
+     "note": "Friends will ask why."
+    },
+    {
+     "id": "33.3",
+     "kind": "say",
+     "en": "I'm happy",
+     "ml": "ഹാപ്പിയാ",
+     "ro": "happy aa",
+     "textbook": {
+      "ml": "എനിക്ക് സന്തോഷമുണ്ട്",
+      "ro": "enikku santhoshamundu"
+     },
+     "note": "Santhosham is happiness."
+    },
+    {
+     "id": "33.4",
+     "kind": "say",
+     "en": "You're okay, right?",
+     "ml": "നീ ഓക്കെ അല്ലേ?",
+     "ro": "nee okay alle?",
+     "textbook": {
+      "ml": "നിനക്ക് കുഴപ്പമൊന്നുമില്ലല്ലോ?",
+      "ro": "ninakku kuzhappamonnumillallo?"
+     },
+     "note": "Nee stays, because you mean them."
+    },
+    {
+     "id": "33.5",
+     "kind": "say",
+     "en": "I'm here with you",
+     "ml": "ഞാൻ ഉണ്ട് കൂടെ",
+     "ro": "njaan undu koode",
+     "textbook": {
+      "ml": "ഞാൻ നിന്റെ കൂടെയുണ്ട്",
+      "ro": "njaan ninte koodeyundu"
+     },
+     "note": "Koode means together with."
+    },
+    {
+     "id": "33.6",
+     "kind": "hear",
+     "en": "What's wrong?",
+     "ml": "എന്താ പറ്റിയേ?",
+     "ro": "enthaa pattiye?",
+     "note": "Asked softly."
+    },
+    {
+     "id": "33.7",
+     "kind": "hear",
+     "en": "It'll all be fine",
+     "ml": "ഒക്കെ ശരിയാവും",
+     "ro": "okke shariyaavum",
+     "note": "Okke is everything."
+    },
+    {
+     "id": "33.8",
+     "kind": "hear",
+     "en": "Tell me when you feel like it",
+     "ml": "പറയാൻ തോന്നുമ്പോ പറ",
+     "ro": "parayaan thonnumbo para",
+     "note": "A good friend says this."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "you",
+     "ml": "നീ ഓക്കെ അല്ലേ?",
+     "ro": "nee okay alle?",
+     "en": "You're okay, right?",
+     "wrong": [
+      "33.3",
+      "33.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "മൂഡ് ഓഫാ",
+     "ro": "mood off aa",
+     "en": "I'm in a low mood"
+    },
+    {
+     "who": "you",
+     "ml": "എന്താ പറ്റിയേ?",
+     "ro": "enthaa pattiye?",
+     "en": "What's wrong?",
+     "wrong": [
+      "33.3",
+      "33.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ജോലി മടുത്തു. വീട്ടിൽ പോണം",
+     "ro": "joli maduthu. veettil ponam",
+     "en": "I'm fed up with work. I want to go home"
+    },
+    {
+     "who": "you",
+     "ml": "മനസ്സിലായി. ഞാൻ ഉണ്ട് കൂടെ",
+     "ro": "manassilaayi. njaan undu koode",
+     "en": "I get it. I'm here with you",
+     "wrong": [
+      "33.3",
+      "33.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "താങ്ക്സ്. നീയോ?",
+     "ro": "thanks. neeyo?",
+     "en": "Thanks. What about you?"
+    },
+    {
+     "who": "you",
+     "ml": "ക്ഷീണിച്ചു, പക്ഷേ ഓക്കെ",
+     "ro": "ksheenichu, pakshe okay",
+     "en": "Worn out, but okay",
+     "wrong": [
+      "33.4",
+      "33.6"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നാളെ കാണാം?",
+     "ro": "naale kaanaam?",
+     "en": "See you tomorrow?"
+    },
+    {
+     "who": "you",
+     "ml": "ആ. ചായ കുടിച്ചാലോ?",
+     "ro": "aa. chaaya kudichaalo?",
+     "en": "Yes. How about some tea?",
+     "wrong": [
+      "33.2",
+      "33.1"
+     ]
+    }
+   ],
+   "situations": [
+    {
+     "q": "A chatty friend has been quiet all evening.",
+     "right": [
+      "33.4",
+      "33.6"
+     ],
+     "wrong": [
+      "33.3",
+      "33.1"
+     ]
+    },
+    {
+     "q": "You worked twelve hours and missed the bus.",
+     "right": [
+      "33.1",
+      "33.2"
+     ],
+     "wrong": [
+      "33.3",
+      "33.5"
+     ]
+    },
+    {
+     "q": "A friend says \"scene aanu\" and starts crying.",
+     "right": [
+      "33.5",
+      "33.7",
+      "33.8"
+     ],
+     "wrong": [
+      "33.3",
+      "33.1"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "on the phone, late evening",
+    "goal": "Find out what's wrong and make her feel a little better",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She had a bad day at work",
+     "She misses home",
+     "She had a fight with a friend"
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "name": "Tease, joke and disagree",
+   "can": "Be funny without hurting anyone",
+   "pattern": "Chummaa makes anything a joke: chummaa paranjathaa, just kidding.",
+   "task": "Tease one close friend, then say \"chummaa paranjathaa\".",
+   "lines": [
+    {
+     "id": "34.1",
+     "kind": "say",
+     "en": "Are you teasing me?",
+     "ml": "കളിയാക്കുവാണോ?",
+     "ro": "kaliyaakkuvaano?",
+     "textbook": {
+      "ml": "നീ എന്നെ കളിയാക്കുകയാണോ?",
+      "ro": "nee enne kaliyaakkukayaano?"
+     },
+     "note": "Yes, they are."
+    },
+    {
+     "id": "34.2",
+     "kind": "say",
+     "en": "Just kidding",
+     "ml": "ചുമ്മാ പറഞ്ഞതാ",
+     "ro": "chummaa paranjathaa",
+     "textbook": {
+      "ml": "ഞാൻ തമാശ പറഞ്ഞതാണ്",
+      "ro": "njaan thamaasha paranjathaanu"
+     },
+     "note": "Say it quickly."
+    },
+    {
+     "id": "34.3",
+     "kind": "say",
+     "en": "Oh, get lost",
+     "ml": "പോടാ",
+     "ro": "podaa",
+     "textbook": {
+      "ml": "നീ പോകൂ",
+      "ro": "nee pokoo"
+     },
+     "note": "Close friends only. Podaa to a guy, podi to a girl. Rude to anyone else."
+    },
+    {
+     "id": "34.4",
+     "kind": "say",
+     "en": "I don't think so",
+     "ml": "എനിക്കങ്ങനെ തോന്നുന്നില്ല",
+     "ro": "enikkangane thonnunnilla",
+     "textbook": {
+      "ml": "ഞാൻ അതിനോട് യോജിക്കുന്നില്ല",
+      "ro": "njaan athinodu yojikkunnilla"
+     },
+     "note": "Safe with anyone."
+    },
+    {
+     "id": "34.5",
+     "kind": "say",
+     "en": "You're right",
+     "ml": "നീ പറഞ്ഞത് ശരിയാ",
+     "ro": "nee paranjathu shariyaa",
+     "textbook": {
+      "ml": "നിന്റെ അഭിപ്രായം ശരിയാണ്",
+      "ro": "ninte abhipraayam shariyaanu"
+     },
+     "note": "Costs nothing."
+    },
+    {
+     "id": "34.6",
+     "kind": "hear",
+     "en": "Don't overdo it",
+     "ml": "ഓവറാക്കല്ലേ",
+     "ro": "over aakkalle",
+     "note": "You're being dramatic."
+    },
+    {
+     "id": "34.7",
+     "kind": "hear",
+     "en": "Oh, come off it",
+     "ml": "ഒന്ന് പോയേ",
+     "ro": "onnu poye",
+     "note": "They don't believe you."
+    },
+    {
+     "id": "34.8",
+     "kind": "hear",
+     "en": "Are you serious?",
+     "ml": "സീരിയസ്സാണോ?",
+     "ro": "serious aano?",
+     "note": "Pause before you answer."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ഞാൻ നന്നായി പാടും",
+     "ro": "njaan nannaayi paadum",
+     "en": "I sing really well"
+    },
+    {
+     "who": "you",
+     "ml": "സീരിയസ്സാണോ?",
+     "ro": "serious aano?",
+     "en": "Are you serious?",
+     "wrong": [
+      "34.5",
+      "34.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആ! കേൾക്കണോ?",
+     "ro": "aa! kelkkano?",
+     "en": "Yes! Want to hear?"
+    },
+    {
+     "who": "you",
+     "ml": "വേണ്ട വേണ്ട!",
+     "ro": "venda venda!",
+     "en": "No, no!",
+     "wrong": [
+      "34.5",
+      "34.1"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "കളിയാക്കുവാണോ?",
+     "ro": "kaliyaakkuvaano?",
+     "en": "Are you teasing me?"
+    },
+    {
+     "who": "you",
+     "ml": "ചുമ്മാ പറഞ്ഞതാ. പാട്",
+     "ro": "chummaa paranjathaa. paadu",
+     "en": "Just kidding. Sing",
+     "wrong": [
+      "34.1",
+      "34.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നിന്നെക്കാൾ നന്നായി പാടും",
+     "ro": "ninnekkaal nannaayi paadum",
+     "en": "I sing better than you"
+    },
+    {
+     "who": "you",
+     "ml": "എനിക്കങ്ങനെ തോന്നുന്നില്ല",
+     "ro": "enikkangane thonnunnilla",
+     "en": "I don't think so",
+     "wrong": [
+      "34.2",
+      "34.5"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "പോടാ!",
+     "ro": "podaa!",
+     "en": "Oh, get lost!"
+    }
+   ],
+   "situations": [
+    {
+     "q": "Your joke went too far and a friend looks hurt.",
+     "right": [
+      "34.2"
+     ],
+     "wrong": [
+      "34.3",
+      "34.1"
+     ]
+    },
+    {
+     "q": "An older colleague says something you don't agree with.",
+     "right": [
+      "34.4"
+     ],
+     "wrong": [
+      "34.3",
+      "34.1"
+     ]
+    },
+    {
+     "q": "You argued for ten minutes, and he was correct.",
+     "right": [
+      "34.5"
+     ],
+     "wrong": [
+      "34.1",
+      "34.3"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Vineeth, a close friend",
+    "place": "a tea shop",
+    "goal": "Tease him, disagree once, and end as friends",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "male",
+    "twists": [
+     "He says he can cook",
+     "He thinks he is a great singer",
+     "He lost a football bet"
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "name": "Life, work and the future",
+   "can": "Talk about what you want and what's next",
+   "pattern": "-anam says what you want or need: thudanganam, I want to start.",
+   "task": "Tell someone one thing you want to do next year.",
+   "lines": [
+    {
+     "id": "35.1",
+     "kind": "say",
+     "en": "What's your plan?",
+     "ml": "എന്താ പ്ലാൻ?",
+     "ro": "enthaa plan?",
+     "textbook": {
+      "ml": "നിന്റെ ഭാവി പദ്ധതി എന്താണ്?",
+      "ro": "ninte bhaavi paddhathi enthaanu?"
+     },
+     "note": "For tonight, or for life."
+    },
+    {
+     "id": "35.2",
+     "kind": "say",
+     "en": "I want to start something of my own",
+     "ml": "സ്വന്തമായിട്ട് എന്തേലും തുടങ്ങണം",
+     "ro": "swanthamaayittu enthelum thudanganam",
+     "textbook": {
+      "ml": "എനിക്ക് സ്വന്തമായി ഒരു സംരംഭം തുടങ്ങണം",
+      "ro": "enikku swanthamaayi oru samrambham thudanganam"
+     },
+     "note": "Swantham is one's own."
+    },
+    {
+     "id": "35.3",
+     "kind": "say",
+     "en": "I haven't decided",
+     "ml": "തീരുമാനിച്ചിട്ടില്ല",
+     "ro": "theerumaanichittilla",
+     "textbook": {
+      "ml": "ഞാൻ ഇതുവരെ തീരുമാനിച്ചിട്ടില്ല",
+      "ro": "njaan ithuvare theerumaanichittilla"
+     },
+     "note": "An honest answer."
+    },
+    {
+     "id": "35.4",
+     "kind": "say",
+     "en": "I like it here",
+     "ml": "ഇവിടെ ഇഷ്ടായി",
+     "ro": "ivide ishtaayi",
+     "textbook": {
+      "ml": "എനിക്ക് ഈ സ്ഥലം ഇഷ്ടപ്പെട്ടു",
+      "ro": "enikku ee sthalam ishtappettu"
+     },
+     "note": "Say it to anyone from Kerala and watch their face."
+    },
+    {
+     "id": "35.5",
+     "kind": "say",
+     "en": "Let's see how it goes",
+     "ml": "നോക്കാം, എന്താവുംന്ന്",
+     "ro": "nokkaam, enthaavumnnu",
+     "textbook": {
+      "ml": "എന്ത് സംഭവിക്കുമെന്ന് നോക്കാം",
+      "ro": "enthu sambhavikkumennu nokkaam"
+     },
+     "note": "Works for almost any big question."
+    },
+    {
+     "id": "35.6",
+     "kind": "hear",
+     "en": "Will you stay on here?",
+     "ml": "ഇവിടെ തന്നെ നിൽക്കോ?",
+     "ro": "ivide thanne nilkko?",
+     "note": "They hope you say yes."
+    },
+    {
+     "id": "35.7",
+     "kind": "hear",
+     "en": "How's the job?",
+     "ml": "ജോലി എങ്ങനുണ്ട്?",
+     "ro": "joli enganundu?",
+     "note": "Same enganundu as for films."
+    },
+    {
+     "id": "35.8",
+     "kind": "hear",
+     "en": "It'll happen",
+     "ml": "നടക്കും",
+     "ro": "nadakkum",
+     "note": "One kind word to end on."
+    }
+   ],
+   "lookUp": [],
+   "conversation": [
+    {
+     "who": "them",
+     "ml": "ജോലി എങ്ങനുണ്ട്?",
+     "ro": "joli enganundu?",
+     "en": "How's the job?"
+    },
+    {
+     "who": "you",
+     "ml": "കൊള്ളാം. പക്ഷേ സ്വന്തമായിട്ട് എന്തേലും തുടങ്ങണം",
+     "ro": "kollaam. pakshe swanthamaayittu enthelum thudanganam",
+     "en": "It's fine. But I want to start something of my own",
+     "wrong": [
+      "35.1",
+      "35.8"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ആണോ! എന്താ പ്ലാൻ?",
+     "ro": "aano! enthaa plan?",
+     "en": "Really! What's your plan?"
+    },
+    {
+     "who": "you",
+     "ml": "തീരുമാനിച്ചിട്ടില്ല. നീയോ?",
+     "ro": "theerumaanichittilla. neeyo?",
+     "en": "I haven't decided. What about you?",
+     "wrong": [
+      "35.8",
+      "35.4"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "എനിക്ക് ഒരു കഫേ തുടങ്ങണം",
+     "ro": "enikku oru cafe thudanganam",
+     "en": "I want to start a cafe"
+    },
+    {
+     "who": "you",
+     "ml": "പൊളി! എവിടെ?",
+     "ro": "poli! evide?",
+     "en": "Great! Where?",
+     "wrong": [
+      "35.3",
+      "35.6"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "ഇവിടെ തന്നെ. നീ ഇവിടെ നിൽക്കോ?",
+     "ro": "ivide thanne. nee ivide nilkko?",
+     "en": "Right here. Will you stay here?"
+    },
+    {
+     "who": "you",
+     "ml": "ഇവിടെ ഇഷ്ടായി. നോക്കാം, എന്താവുംന്ന്",
+     "ro": "ivide ishtaayi. nokkaam, enthaavumnnu",
+     "en": "I like it here. Let's see how it goes",
+     "wrong": [
+      "35.1",
+      "35.2"
+     ]
+    },
+    {
+     "who": "them",
+     "ml": "നടക്കും",
+     "ro": "nadakkum",
+     "en": "It'll happen"
+    }
+   ],
+   "situations": [
+    {
+     "q": "A colleague asks what you'll do in five years. You have no idea.",
+     "right": [
+      "35.3",
+      "35.5"
+     ],
+     "wrong": [
+      "35.4",
+      "35.1"
+     ]
+    },
+    {
+     "q": "Someone asks what you think of Kerala.",
+     "right": [
+      "35.4"
+     ],
+     "wrong": [
+      "35.3",
+      "35.1"
+     ]
+    },
+    {
+     "q": "A friend tells you about a wild idea and looks nervous.",
+     "right": [
+      "35.8",
+      "35.1"
+     ],
+     "wrong": [
+      "35.3",
+      "35.4"
+     ]
+    }
+   ],
+   "practiceCall": {
+    "person": "Anu, your friend",
+    "place": "the beach at sunset",
+    "goal": "Tell her what you want to do next and ask about her plans",
+    "others": "Nobody",
+    "tone": "friend",
+    "voice": "female",
+    "twists": [
+     "She got an offer abroad",
+     "She wants to quit and open a cafe",
+     "Her parents want her to get married"
+    ]
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "auto",
+   "name": "Auto ride",
+   "person": "Biju, a chatty auto driver",
+   "place": "an auto stand in Kochi",
+   "goal": "Reach the station for ₹120 or less",
+   "others": "Nobody",
+   "face": "auto",
+   "tone": "shop",
+   "twists": [
+    "There's a big traffic block near the station",
+    "He is about to go home for lunch",
+    "He wants to know where the learner is from",
+    "It has started to rain",
+    "He says the meter is broken"
+   ],
+   "opensAfterModule": 4,
+   "sampleTalk": {
+    "turns": [
+     {
+      "says": {
+       "ml": "എവിടെ പോണം?",
+       "ro": "evide ponam?",
+       "en": "Where do you want to go?"
+      },
+      "options": [
+       {
+        "ml": "എനിക്ക് സ്റ്റേഷനിലേക്ക് പോകണം",
+        "ro": "enikku stationilekku pokanam",
+        "en": "I need to go to the station",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "I want to go to the station",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "സ്റ്റേഷനിൽ പോണം",
+        "ro": "stationil ponam",
+        "en": "To the station",
+        "verdict": "natural"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "നൂറ്റമ്പത് രൂപയാവും",
+       "ro": "noottambathu roopayaavum",
+       "en": "It will be 150 rupees"
+      },
+      "options": [
+       {
+        "ml": "കൂടുതലാ, കുറയ്ക്കാമോ?",
+        "ro": "kooduthalaa, kuraykkaamo?",
+        "en": "Too much, can you bring it down?",
+        "verdict": "natural"
+       },
+       {
+        "ml": "ഇത് വളരെ കൂടുതലാണ്",
+        "ro": "ithu valare kooduthalaanu",
+        "en": "This is very much",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "That is too expensive",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ",
+       "ro": "shari, noottiyirupathu. kerikko",
+       "en": "Okay, 120. Get in"
+      },
+      "options": [
+       {
+        "ml": "Okay, let's go",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "ശരി, പോവാം",
+        "ro": "shari, povaam",
+        "en": "Okay, let's go",
+        "verdict": "natural"
+       },
+       {
+        "ml": "ശരി, നമുക്ക് പോകാം",
+        "ro": "shari, namukku pokaam",
+        "en": "Okay, we can go",
+        "verdict": "too_long"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "എവിടെയാ ഇറങ്ങണ്ടേ?",
+       "ro": "evideyaa irangande?",
+       "en": "Where do you want to get off?"
+      },
+      "options": [
+       {
+        "ml": "ഇവിടെ നിർത്തിയാ മതി",
+        "ro": "ivide nirthiyaa mathi",
+        "en": "Stopping here is fine",
+        "verdict": "natural"
+       },
+       {
+        "ml": "Please stop here",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "ദയവായി ഇവിടെ നിർത്തൂ",
+        "ro": "dayavaayi ivide nirthoo",
+        "en": "Kindly stop here",
+        "verdict": "textbook"
+       }
+      ]
+     }
+    ],
+    "goodbye": {
+     "ml": "ശരി, നൂറ്റിയിരുപത് രൂപ",
+     "ro": "shari, noottiyirupathu roopa",
+     "en": "Okay, 120 rupees"
+    },
+    "switchesToEnglish": "Okay sir, main gate. I'll stop there."
+   }
+  },
+  {
+   "id": "chai",
+   "name": "Chai shop",
+   "person": "Rajan, who runs a small tea stall",
+   "place": "a tea stall in Kochi",
+   "goal": "Get two teas, one without sugar",
+   "others": "Your friend Anu",
+   "face": "chai",
+   "tone": "shop",
+   "twists": [
+    "Milk is running out, only a few teas are left",
+    "It's raining and the stall is crowded",
+    "A cricket match is on and he keeps checking the score",
+    "He has fresh pazham pori and is proud of it",
+    "He has no change today"
+   ],
+   "opensAfterModule": 5,
+   "sampleTalk": {
+    "turns": [
+     {
+      "says": {
+       "ml": "എന്താ വേണ്ടേ?",
+       "ro": "enthaa vende?",
+       "en": "What would you like?"
+      },
+      "options": [
+       {
+        "ml": "ഞങ്ങൾക്ക് രണ്ട് ചായ വേണം",
+        "ro": "njangalkku randu chaaya venam",
+        "en": "We want two teas",
+        "verdict": "too_long"
+       },
+       {
+        "ml": "രണ്ട് ചായ",
+        "ro": "rendu chaaya",
+        "en": "Two teas",
+        "verdict": "natural"
+       },
+       {
+        "ml": "We would like two teas",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "മധുരം വേണോ?",
+       "ro": "madhuram veno?",
+       "en": "Do you want sugar?"
+      },
+      "options": [
+       {
+        "ml": "ഒന്ന് വിത്തൗട്ട്",
+        "ro": "onnu without",
+        "en": "One without sugar",
+        "verdict": "natural"
+       },
+       {
+        "ml": "One without sugar please",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "ഒരു ചായ പഞ്ചസാര ഇല്ലാതെ വേണം",
+        "ro": "oru chaaya panchasaara illaathe venam",
+        "en": "I want one tea without sugar",
+        "verdict": "textbook"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "ആർക്കാ വിത്തൗട്ട്?",
+       "ro": "aarkkaa without?",
+       "en": "Who is the one without sugar for?"
+      },
+      "options": [
+       {
+        "ml": "വേണം",
+        "ro": "venam",
+        "en": "Want it",
+        "verdict": "too_short"
+       },
+       {
+        "ml": "അനുവിന്",
+        "ro": "Anuvinu",
+        "en": "For Anu",
+        "verdict": "natural"
+       },
+       {
+        "ml": "It is for my friend",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "കടി വല്ലതും വേണോ?",
+       "ro": "kadi vallathum veno?",
+       "en": "Any snacks?"
+      },
+      "options": [
+       {
+        "ml": "വേണ്ട, ആകെ എത്ര രൂപയായി?",
+        "ro": "venda, aake ethra roopayaayi?",
+        "en": "No, how much in total?",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "No thanks, how much?",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "വേണ്ട, എത്രയായി?",
+        "ro": "venda, ethrayaayi?",
+        "en": "No. How much?",
+        "verdict": "natural"
+       }
+      ]
+     }
+    ],
+    "goodbye": {
+     "ml": "ഇരുപത്തിനാല് രൂപ",
+     "ro": "irupathinaalu roopa",
+     "en": "24 rupees"
+    },
+    "switchesToEnglish": "Okay, okay. Two teas, one without sugar. 24 rupees."
+   }
+  },
+  {
+   "id": "market",
+   "name": "Vegetable market",
+   "person": "Shaila, who sells vegetables",
+   "place": "a vegetable market",
+   "goal": "Buy half a kilo of good tomatoes",
+   "others": "Another customer",
+   "face": "market",
+   "tone": "shop",
+   "twists": [
+    "Tomatoes went up this week",
+    "Half the tomatoes are soft today",
+    "She is closing in ten minutes",
+    "She pushes her fresh beans",
+    "Another customer is in a hurry"
+   ],
+   "opensAfterModule": 10,
+   "sampleTalk": {
+    "turns": [
+     {
+      "says": {
+       "ml": "എന്താ എടുക്കണ്ടേ?",
+       "ro": "enthaa edukkande?",
+       "en": "What shall I get you?"
+      },
+      "options": [
+       {
+        "ml": "തക്കാളി എത്രയാ?",
+        "ro": "thakkaali ethrayaa?",
+        "en": "How much are the tomatoes?",
+        "verdict": "natural"
+       },
+       {
+        "ml": "ഒരു കിലോ തക്കാളിക്ക് എത്ര രൂപയാണ്?",
+        "ro": "oru kilo thakkaalikku ethra roopayaanu?",
+        "en": "How many rupees is one kilo of tomatoes?",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "How much are the tomatoes?",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "കിലോ നാല്പത്",
+       "ro": "kilo naalpathu",
+       "en": "40 a kilo"
+      },
+      "options": [
+       {
+        "ml": "Half a kilo please",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "എനിക്ക് അര കിലോ വേണം",
+        "ro": "enikku ara kilo venam",
+        "en": "I want half a kilo",
+        "verdict": "too_long"
+       },
+       {
+        "ml": "അര കിലോ",
+        "ro": "ara kilo",
+        "en": "Half a kilo",
+        "verdict": "natural"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "ഇത് മതിയോ?",
+       "ro": "ithu mathiyo?",
+       "en": "Will these do?"
+      },
+      "options": [
+       {
+        "ml": "എനിക്ക് നല്ലത് നോക്കി തരൂ",
+        "ro": "enikku nallathu nokki tharoo",
+        "en": "Please select good ones for me",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "അതല്ല, ഇത്",
+        "ro": "athalla, ithu",
+        "en": "Not that, this one",
+        "verdict": "natural"
+       },
+       {
+        "ml": "No, I want better ones",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "വേറെ വല്ലതും?",
+       "ro": "vere vallathum?",
+       "en": "Anything else?"
+      },
+      "options": [
+       {
+        "ml": "ഇത്രേം മതി",
+        "ro": "ithrem mathi",
+        "en": "That's all",
+        "verdict": "natural"
+       },
+       {
+        "ml": "That's all",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "ഇത്ര മാത്രം മതി",
+        "ro": "ithra maathram mathi",
+        "en": "Only this much is sufficient",
+        "verdict": "textbook"
+       }
+      ]
+     }
+    ],
+    "goodbye": {
+     "ml": "ഇരുപത് രൂപ",
+     "ro": "irupathu roopa",
+     "en": "20 rupees"
+    },
+    "switchesToEnglish": "Tomatoes, half a kilo. 20 rupees, okay?"
+   }
+  },
+  {
+   "id": "plan",
+   "name": "Weekend plan",
+   "tone": "friend",
+   "twists": [
+    "She has no money till Monday",
+    "She wants to bring her cousin",
+    "Her parents want her home by eight",
+    "She has an exam on Monday and is ignoring it",
+    "It might rain"
+   ],
+   "person": "Anu, your friend",
+   "place": "home, on the phone",
+   "goal": "Fix where and when to meet on Saturday",
+   "others": "Nobody",
+   "face": "anu",
+   "opensAfterModule": 25
+  },
+  {
+   "id": "aunty",
+   "name": "Friend's house",
+   "tone": "elder",
+   "twists": [
+    "She thinks the learner is too thin",
+    "A neighbour drops in",
+    "She wants to know what the learner is studying",
+    "The friend is still asleep",
+    "She has made too much food"
+   ],
+   "person": "Latha aunty, your friend's mother",
+   "place": "her living room",
+   "goal": "Be polite and accept some tea",
+   "others": "Nobody",
+   "face": "market",
+   "opensAfterModule": 28,
+   "sampleTalk": {
+    "turns": [
+     {
+      "says": {
+       "ml": "വാ, ഇരിക്ക്",
+       "ro": "vaa, irikku",
+       "en": "Come, sit"
+      },
+      "options": [
+       {
+        "ml": "നന്ദി",
+        "ro": "nandi",
+        "en": "Thank you",
+        "verdict": "textbook"
+       },
+       {
+        "ml": "താങ്ക്സ് ആന്റി",
+        "ro": "thanks aunty",
+        "en": "Thanks, aunty",
+        "verdict": "natural"
+       },
+       {
+        "ml": "Thank you very much",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "ചായ എടുക്കട്ടേ?",
+       "ro": "chaaya edukkatte?",
+       "en": "Shall I get you tea?"
+      },
+      "options": [
+       {
+        "ml": "ആ, കുറച്ച് മതി",
+        "ro": "aa, kurachu mathi",
+        "en": "Yes, just a little",
+        "verdict": "natural"
+       },
+       {
+        "ml": "എനിക്ക് കുറച്ച് ചായ മതി",
+        "ro": "enikku kurachu chaaya mathi",
+        "en": "A little tea is enough for me",
+        "verdict": "too_long"
+       },
+       {
+        "ml": "Yes, a little please",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       }
+      ]
+     },
+     {
+      "says": {
+       "ml": "കഴിച്ചോ?",
+       "ro": "kazhicho?",
+       "en": "Have you eaten?"
+      },
+      "options": [
+       {
+        "ml": "I have already eaten",
+        "ro": "",
+        "en": "",
+        "verdict": "english"
+       },
+       {
+        "ml": "ഞാൻ കഴിച്ചു",
+        "ro": "njaan kazhichu",
+        "en": "I have eaten",
+        "verdict": "too_long"
+       },
+       {
+        "ml": "കഴിച്ചു",
+        "ro": "kazhichu",
+        "en": "I ate",
+        "verdict": "natural"
+       }
+      ]
+     }
+    ],
+    "goodbye": {
+     "ml": "ഇനിയും വരണേ",
+     "ro": "iniyum varane",
+     "en": "Do come again"
+    },
+    "switchesToEnglish": "Don't worry, we can speak in English."
+   }
+  }
+ ]
+}

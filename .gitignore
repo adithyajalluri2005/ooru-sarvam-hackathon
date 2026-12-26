@@ -1,11 +1,23 @@
-__pycache__/
-.env
-.ooru/
-node_modules/
+node_modules
+.next
+next-env.d.ts
+.vercel
+.DS_Store
+__pycache__
 
-# Agent workbench runtime output
-init_report.json
+# keys
+.env
+.env.*
+!.env.example
+
+# test recordings and voice samples, never real people's voices
+voices
+recordings
+
+# the old Tamil prototype's saved progress
+.ooru
+
+# leftovers of the first workbench
 feedback_record.jsonl
-outputs/verification/
-outputs/handoff/
-outputs/rule_report.json
+init_report.json
+outputs
