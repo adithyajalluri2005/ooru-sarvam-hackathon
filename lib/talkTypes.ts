@@ -19,7 +19,8 @@ export type TalkRequest = {
 };
 export type TalkAnswer =
   | { isBlocked: true }
-  | { isBlocked: false; verdict: Verdict; better: Line | null; reply: Line; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
+  /** The verdict is "none" when the learner asked for help. `hardWord` is the word the reply explains then. `words` explains the reply word by word. */
+  | { isBlocked: false; verdict: Verdict; isConfused: boolean; hardWord: Line | null; better: Line | null; reply: Line; words: Line[]; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
 export type SceneAnswer = { isBlocked: true } | { isBlocked: false; scene: OwnScene };
 export type ReportLine = { isLearner: boolean; text: string; verdict: Moment | null; better: string };
 export type ReportRequest = { reportId: string; scene: SceneChoice; isGoalReached: boolean; lines: ReportLine[] };

@@ -8,7 +8,7 @@ import { assignments, isAssignmentOpen, moduleById, sceneById } from '@/lib/cour
 import { useProgress } from '@/lib/progress';
 import { CallFlow } from './CallFlow';
 
-/** Practice calls are never locked. An assignment opens after its module. */
+/** Calls at the end of a stage are never locked. An assignment opens after its module. */
 export function CallGate({ sceneId }: { sceneId: string }) {
   const router = useRouter();
   const { progress, isReady } = useProgress();

@@ -27,9 +27,15 @@ Header: `x-goog-api-key`
 
 ```json
 {
+  "language": "malayalam | mixed | english | none",
+  "book_words": "",
+  "confused": false,
+  "hard_word": "",
+  "hard_word_meaning": "",
   "verdict": "natural | too_long | too_short | textbook | unclear | english | none",
   "better":   { "ml": "", "ro": "", "en": "" },
   "reply":    { "ml": "", "ro": "", "en": "" },
+  "words": [{ "ml": "", "ro": "", "en": "" }],
   "new_word": { "ml": "", "ro": "", "en": "" },
   "suggestions": [{ "ml": "", "ro": "", "en": "" }],
   "done": false,
@@ -37,7 +43,7 @@ Header: `x-goog-api-key`
 }
 ```
 
-`ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning.
+`ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning. `words` explains the reply word by word, for "I'm stuck". When `confused` is true, `hard_word` is the word the reply explains, and the verdict doesn't count.
 
 **Filling the blanks in `prompts/ooru-prompt.md`.** A call sends the VOICE and CALL parts. A typed situation sends only SCENE. `reference/prompt.js` does all of this already.
 
@@ -49,7 +55,8 @@ Header: `x-goog-api-key`
 | `{tone}` | From the scene's `tone`, see below |
 | `{style_lines}` | Up to ten lines (`ml`) from the related modules |
 | `{stiff_lines}` | Up to five `textbook` lines from the same modules |
-| `{known_words}` | Lines the learner has finished (`ro`) |
+| `{known_words}` | Lines the learner has finished, and in a stage call every line of that stage (`ml`), up to 80 |
+| `{last_line}` `{new_words}` | Only in FILLINGS: what the AI said before the learner got lost, and the untaught words in a reply |
 | `{missed_words}` | Up to three from My words |
 | `{already_said}` | What the AI has said in this call, up to twenty lines |
 | `{last_openings}` | The AI's first line in the last three calls |
@@ -89,13 +96,13 @@ The text is in `transcript`. There's a `keyterms` field, but never put the expec
 Header: `api-subscription-key`
 
 ```json
-{ "text": "കഴിച്ചോ?", "language_code": "ml-IN", "model": "bulbul:v4-flash", "speaker": "ritu_hi_customer", "pace": 1, "output_audio_codec": "mp3" }
+{ "text": "കഴിച്ചോ?", "language_code": "ml-IN", "model": "bulbul:v4-flash", "speaker": "anagha_ml_companion", "pace": 1, "output_audio_codec": "mp3" }
 ```
 
 - The sound is in `audios`, a list of base64 strings. Decode and join them.
 - Send Malayalam script, not English letters.
 - Use `pace` 0.75 for the slow speaker.
-- **Watch out:** v4 has no voices made for Malayalam. One Sarvam page says any v4 voice can speak it, another says to use `bulbul:v3`. Try both in task 2. For v3, try `shubh`, `priya` and `ishita`.
+- **v4 Flash has four voices made for Malayalam:** `anagha_ml_companion`, `nimisha_ml_companion`, `midhun_ml_companion` and `sreejith_ml_customer`. Aakash picked anagha and sreejith by ear on 26 December. They also speak the English line at the end of a failed call. A v3 speaker name doesn't work on v4.
 - Docs: https://docs.sarvam.ai/api-reference/text-to-speech/convert
 
 ## Mic tips
@@ -135,4 +142,5 @@ Real results go here, newest first. A measured result beats anything above it.
 | 26 Dec | Aakash | Sarvam chat, about 6 requests a second | Answers 429. Normal use is far below that |
 | 26 Dec | Aakash | Saaras modes, 18 lines spoken by Bulbul | `verbatim` keeps textbook words and writes English in Malayalam letters. `codemix` writes English in English, but heard "set" as "Sec." We use `verbatim` |
 | 26 Dec | Aakash | Both AIs, letters | Both sometimes put Chinese or Russian letters inside a Malayalam word. The server refuses those lines |
-| 26 Dec | Aakash | Bulbul | `bulbul:v3` with `target_language_code`, `pace` and `output_audio_codec: mp3` works. This is what the app sends |
+| 26 Dec | Aakash | Bulbul | `bulbul:v4-flash` with `target_language_code`, `pace` and `output_audio_codec: mp3` works, and about 0.75 s per line. This is what the app sends |
+| 26 Dec | Aakash | Sarvam 105B with a JSON shape | If a field may be blank, make it plain text. With an object there, 5 or 6 of 16 answers got stuck writing blank space. After the change, 1 of 32 |

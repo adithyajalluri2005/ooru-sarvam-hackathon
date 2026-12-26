@@ -3,7 +3,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react
 import { FaceArt } from '@/components/FaceArt';
 import { Icon, type IconName } from '@/components/Icon';
 import { LineText } from '@/components/LineText';
-import type { CallSession, CallState } from '@/lib/callSession';
+import type { CallSession, CallState, SpokenLine } from '@/lib/callSession';
 import { firstName } from '@/lib/course';
 import { verdictNames } from '@/lib/patience';
 
@@ -26,7 +26,8 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
   const theirs = lines.filter((line) => !line.isLearner).at(-1);
   const mine = lines.filter((line) => line.isLearner).at(-1);
   const isListening = phase === 'listening';
-  const showsLines = isListening && (!hasMic || isHintShown);
+  const showsHelp = isHintShown && theirs !== undefined && (isListening || phase === 'talking');
+  const showsLines = showsHelp || (isListening && !hasMic);
   const showsMine = phase === 'thinking' && lines.at(-1)?.isLearner;
 
   return (
@@ -42,7 +43,7 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
         <h1>{name}</h1>
         <p className="stt" role="status">{statusOf(state)}</p>
         <div className="cap" aria-live="polite">
-          {showsMine && mine ? <><LineText line={mine.line} size="big" /><p>You</p></> : theirs && isTextShown ? <><LineText line={theirs.line} size="big" />{isHelpOn ? <p>{theirs.line.en}</p> : null}</> : null}
+          {showsHelp ? null : showsMine && mine ? <><LineText line={mine.line} size="big" /><p>You</p></> : theirs && isTextShown ? <><LineText line={theirs.line} size="big" />{isHelpOn ? <p>{theirs.line.en}</p> : null}</> : null}
         </div>
         {notice && phase !== 'thinking' ? <p className="nud">{notice}</p> : null}
         {isHelpOn && mine?.better && mine.verdict && phase !== 'thinking' ? (
@@ -51,20 +52,39 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
       </div>
       <div className="stack">
         {problem?.canRetry ? <button className="btn center" onClick={session.retry}>Try again</button> : null}
+        {showsHelp ? <Help spoken={theirs} isListening={isListening} session={session} /> : null}
         {showsLines ? (
           <div className="lines">
-            {suggestions.map((line) => <button key={line.ml} onClick={() => session.tapLine(line)}><LineText line={line} />{isHelpOn ? line.en : ''}</button>)}
+            {suggestions.map((line) => <button key={line.ml} disabled={!isListening} onClick={() => session.tapLine(line)}><LineText line={line} />{isHelpOn || showsHelp ? line.en : ''}</button>)}
           </div>
         ) : null}
         <div className="ctl">
           <Control icon="mic" look={`m ${isListening && hasMic && !isMuted ? 'on' : ''}`} isPressed={isMuted} isDisabled={!hasMic} onClick={session.toggleMute}>{isMuted ? 'Unmute' : 'Mute'}</Control>
           <Control icon="play" isDisabled={!isListening} onClick={session.sayAgain}>Say again</Control>
           <Control icon="talk" isPressed={isTextShown} onClick={session.toggleText}>Text</Control>
-          <Control icon="words" isPressed={isHintShown} isDisabled={!hasMic} onClick={session.toggleHint}>I&apos;m stuck</Control>
+          <Control icon="words" isPressed={isHintShown} onClick={session.toggleHint}>I&apos;m stuck</Control>
           <Control icon="x" look="e" onClick={() => { if (!session.hangUp()) onLeft(); }}>End</Control>
         </div>
       </div>
     </main>
+  );
+}
+
+/** What they just said, word by word, and two ways to hear it again. */
+function Help({ spoken, isListening, session }: { spoken: SpokenLine; isListening: boolean; session: CallSession }) {
+  return (
+    <section className="help" aria-label="What they said">
+      <LineText line={spoken.line} size="big" />
+      <p>{spoken.line.en}</p>
+      <div className="acts">
+        <button className="btn alt" disabled={!isListening} onClick={session.saySlower}>Slower</button>
+        <button className="btn" disabled={!isListening} onClick={session.askForHelp}>I didn&apos;t understand</button>
+      </div>
+      {spoken.words?.length ? (
+        <ul>{spoken.words.map((word, index) => <li key={index}><LineText line={word} /><span>{word.en}</span></li>)}</ul>
+      ) : null}
+      <p>Or say one of these:</p>
+    </section>
   );
 }
 

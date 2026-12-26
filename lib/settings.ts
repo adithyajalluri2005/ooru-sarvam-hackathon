@@ -8,12 +8,14 @@ export const models = {
   gemini: 'gemini-3.8-flash',
   geminiBackup: 'gemini-3.5-flash-lite',
   hearing: 'saaras:v4',
-  voice: 'bulbul:v3',
+  voice: 'bulbul:v4-flash',
 } as const;
 
-/** Bulbul speakers. After changing one, run `npm run record`. */
-export const speakers = { female: 'priya', male: 'shubh' } as const;
+/** Bulbul speakers, made for Malayalam and picked by ear. After changing one, run `npm run record`. */
+export const speakers = { female: 'anagha_ml_companion', male: 'sreejith_ml_customer' } as const;
 export const slowPace = 0.75;
+/** "Slower" in a call plays the sound we already have at this speed. */
+export const slowReplay = 0.7;
 
 export const patience = {
   start: 100,
@@ -31,6 +33,14 @@ export const call = {
   linesOfMemory: 24,
   /** The report looks at the last lines of a long call. */
   linesInReport: 60,
+} as const;
+
+/** What the server allows in a reply. */
+export const talkRules = {
+  /** More untaught words than this in one line, and the AI is asked for an easier one. */
+  mostNewWords: 1,
+  /** The longest stage has 72 lines. */
+  mostKnownLines: 80,
 } as const;
 
 export const mic = {

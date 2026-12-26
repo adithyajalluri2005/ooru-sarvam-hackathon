@@ -97,7 +97,7 @@ If hands-free isn't reliable by tonight, add a "tap to talk" button and move on.
 ### Day 3: 28 December
 
 #### Task 7. Practice calls and assignments
-Call setup, all 35 practice calls, and the five assignments with their unlock rules. Pick one `twist` at random per call. Add help on and off, and the patience meter using the PRD's numbers.
+Call setup, the five calls at the end of a stage, and the five assignments with their unlock rules. Pick one `twist` at random per call. Add help on and off, and the patience meter using the PRD's numbers.
 
 **Check:** play the auto ride twice and it goes differently. Speak only English with help off, and the driver switches to English.
 

@@ -2,6 +2,13 @@
 
 Newest first. Keep the last five. The shape of an entry is in `AGENTS.md` section 4.
 
+### 26 Dec, 10:30 PM · tasks 5, 6 and 7, after Aakash's own calls
+Done:      asking for help in a call works: the person explains one word in English and asks again, at no cost. "I'm stuck" shows the last line word by word, with "Slower" and "I didn't understand". Calls only at the end of a stage. The server limits untaught words there. New voices, picked by ear: anagha and sreejith on `bulbul:v4-flash`, and all lesson lines recorded again. Manglish in calls is spelled by our code, because the AI wrote things like "ponno"
+Checked:   `npm run check` with 42 tests. The help on nine scenes with two ways of asking: 18 of 18 answered with a real word from the talk, and nonsense or English still judged as before. In a real browser with a made-up voice: a stage call to its goodbye, the auto ride with help off, a blocked mic, no internet, a double tap, phone and laptop size, and a full lesson with the new sounds
+Failed:    the AI first copied the example from the prompt and told someone "sugar" for a word that wasn't sugar. The server now checks that the explained word was really said. A JSON field that may be blank must be plain text, see `docs/API.md`
+Careful:   replies take about 1.0 s now, 0.7 s before, because each one carries its word meanings and some are asked for twice. About a fifth of the words in stage calls are still new, a third before. The word meanings come from the AI and no native speaker has checked them. DECISIONS 10 to 12 need Adithya's yes. `next dev` adds its own text to `AGENTS.md`: don't commit that
+Next:      Aakash gets lost on purpose in a call with a real voice
+
 ### 26 Dec, 9:55 PM · task 11, first corrections
 Done:      Aakash's wording: "sheri" instead of "set", "nandi" instead of "thanks", "irikkuka" for sit. 27 lines changed in Malayalam, in lessons, conversations and sample talks, and 16 more only in Manglish ("shari" is now spelled "sheri"). The call prompt uses and accepts the same words
 Checked:   `npm run check`. 38 sounds recorded again and the old ones removed. 20 real AI replies: none said "set" or "thanks", and "nandi" was never marked textbook

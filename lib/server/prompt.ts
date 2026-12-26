@@ -45,6 +45,8 @@ export type TalkFacts = {
   styleLines: string[]; stiffLines: string[]; knownWords: string[]; missedWords: string[]; lastOpenings: string[];
   log: { isLearner: boolean; text: string }[];
   stage: CallStage; turnsLeft: number; level: 'easy' | 'normal' | 'quick';
+  /** True when the learner clearly asked for help. */
+  isLost: boolean;
   /** Null when the AI opens the call. */
   learnerLine: string | null;
 };
@@ -71,14 +73,16 @@ export function talkPrompt(facts: TalkFacts): Question {
   const system = (part('VOICE') + part('CALL')).replace(/\{(\w+)\}/g, (whole, name: string) => blanks[name] ?? whole);
   const past = facts.log.slice(-call.linesOfMemory).map((line) => `${line.isLearner ? 'Learner' : 'You'}: ${plain(line.text, 200)}`).join('\n');
   const said = learnerLine === null ? '' : `THE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>\n\n`;
-  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${stage}`)}` };
+  const lastLine = facts.log.findLast((line) => !line.isLearner)?.text;
+  const ask = facts.isLost && lastLine && stage !== 'last' ? filling('ask_lost').replace('{last_line}', plain(lastLine, 200)) : filling(`ask_${stage}`);
+  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${ask}` };
 }
 
-export type AgainReason = 'dead_end' | 'repeat' | 'no_goodbye';
+export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_meaning' | 'no_goodbye';
 /** The same question, plus a note on why the last reply didn't pass. */
-export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string): Question => ({
+export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string, newWords: string[] = []): Question => ({
   ...question,
-  user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120))}`,
+  user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120)).replace('{new_words}', plain(newWords.join(', '), 200))}`,
 });
 
 export const scenePrompt = (situation: string): Question => ({ system: part('SCENE'), user: `<situation>${plain(situation, 400)}</situation>` });

@@ -4,10 +4,11 @@ import { POST as hearRoute } from '../app/api/hear/route.ts';
 import { POST as reportRoute } from '../app/api/report/route.ts';
 import { POST as speakRoute } from '../app/api/speak/route.ts';
 import { POST as talkRoute } from '../app/api/talk/route.ts';
+import { sceneById, stageCalls } from '../lib/course.ts';
 import { makeScene, readTalk } from '../lib/server/talk.ts';
 
 const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
-const goodReply = { language: 'malayalam', book_words: '', verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
+const goodReply = { language: 'malayalam', book_words: '', confused: false, hard_word: '', hard_word_meaning: '', verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), words: [line('ചായ', 'chaaya', 'tea'), line('', '')], new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
 const request = {
   turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
   level: 'normal', knownLines: ['1.1'], missedWords: [], lastOpenings: [],
@@ -110,6 +111,66 @@ test('a reply with nothing to answer is asked again, and the first verdict stays
   assert.equal(calls.sarvam, 2);
 });
 
+test('asking for help is never judged, and an English answer always is', () => {
+  const lost = readTalk({ ...goodReply, confused: true, language: 'english', verdict: 'english', better: line('വേണ്ട') });
+  assert.ok(lost && !lost.isBlocked);
+  assert.deepEqual([lost.verdict, lost.isConfused, lost.better, lost.words.length], ['none', true, null, 1]);
+  const english = readTalk({ ...goodReply, language: 'english' });
+  assert.ok(english && !english.isBlocked && english.verdict === 'english');
+});
+
+test('an explanation needs a word that was really said and its English, or it is asked for once more', async () => {
+  const log = [{ isLearner: false, text: 'ചായ എടുക്കട്ടെ?' }];
+  const good = { ...goodReply, confused: true, hard_word: 'ചായ', hard_word_meaning: 'tea', reply: line('ചായ, tea. വേണോ?') };
+  const copied = { ...good, hard_word: 'പഞ്ചസാര', hard_word_meaning: 'sugar', reply: line('പഞ്ചസാര, sugar. വേണോ?') };
+  for (const bad of [{ ...goodReply, confused: true }, copied, { ...good, reply: line('ചായ വേണോ?') }]) {
+    calls.sarvam = 0;
+    answerWith(bad, good);
+    const answer = await (await sendTalk({ log })).json();
+    assert.equal(answer.reply.ml, 'ചായ, tea. വേണോ?');
+    assert.deepEqual([answer.verdict, calls.sarvam], ['none', 2]);
+  }
+});
+
+test('a meaning the AI named but forgot to say is put in front of its question', async () => {
+  answerWith({ ...goodReply, confused: true, hard_word: 'എടുക്കട്ടെ?', hard_word_meaning: 'shall I take?', reply: line('ചായ വേണോ?') });
+  const answer = await (await sendTalk({ log: [{ isLearner: false, text: 'ചായ എടുക്കട്ടെ?' }] })).json();
+  assert.equal(answer.reply.ml, 'എടുക്കട്ടെ, shall I take. ചായ വേണോ?');
+  assert.equal(calls.sarvam, 2);
+});
+
+test('"I did not understand" is a call for help even when the AI misses it', async () => {
+  answerWith({ ...goodReply, verdict: 'english', language: 'english' });
+  for (const learnerLine of ['മനസ്സിലായില്ല', "Sorry, I don't understand"]) {
+    const answer = await (await sendTalk({ learnerLine })).json();
+    assert.deepEqual([answer.verdict, answer.isConfused], ['none', true]);
+  }
+  const story = await (await sendTalk({ learnerLine: 'ആദ്യം വന്നപ്പോൾ എനിക്ക് ഇവിടെ ഒരു വാക്കും മനസ്സിലായില്ല' })).json();
+  assert.equal(story.isConfused, false);
+});
+
+test('a stage call asks once more when a line has too many untaught words', async () => {
+  const hard = { ...goodReply, reply: line('പരിതസ്ഥിതി സങ്കീർണ്ണമാണോ?') };
+  answerWith(hard, goodReply);
+  const scene = { kind: 'fixed', id: '6' };
+  assert.equal((await (await sendTalk({ scene })).json()).reply.ro, 'chaaya veno?');
+  assert.equal(calls.sarvam, 2);
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  answerWith(hard);
+  assert.equal((await sendTalk({ scene })).status, 200, 'a hard line is better than no line');
+  assert.deepEqual(calls, { sarvam: 2, gemini: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  answerWith({ ...hard, confused: true, hard_word: 'പരിതസ്ഥിതി', hard_word_meaning: 'situation', reply: line('പരിതസ്ഥിതി, situation. സങ്കീർണ്ണമാണോ?') });
+  await sendTalk({ scene, log: [{ isLearner: false, text: 'പരിതസ്ഥിതി മോശമാ' }] });
+  assert.equal(calls.sarvam, 1, 'an explanation may use new words');
+});
+
+test('only the end of a stage has a call, plus the one for skipping ahead', () => {
+  const open = Array.from({ length: 35 }, (_, index) => index + 1).filter((id) => sceneById(String(id)));
+  assert.deepEqual(open, [1, ...stageCalls.keys()]);
+  assert.deepEqual([...stageCalls.keys()], [6, 13, 20, 29, 35]);
+});
+
 test('lines with letters from another script are not used', () => {
   assert.equal(readTalk({ ...goodReply, reply: line('എ几点 തുടങ്ങും?') }), null);
   const fixed = readTalk({ ...goodReply, reply: line('വേണ്ട', 'vеnda') });
@@ -137,7 +198,7 @@ const reportRequest = {
   lines: [{ isLearner: false, text: 'ചായ വേണോ?', verdict: null, better: '' }, { isLearner: true, text: 'നന്ദി', verdict: 'textbook', better: 'thanks' },
     { isLearner: true, text: 'വേണ്ട', verdict: 'natural', better: '' }, { isLearner: true, text: 'മഴ കസേര', verdict: 'unclear', better: '' }],
 };
-const goodReport = { summary: 'You kept it going.', went_well: [{ number: 2, text: 'Praise for a textbook line' }, { number: 3, text: 'You said venda.' }], work_on: ['Less നന്ദി'], try_next: 'Say "thanks".', meanings: [{ number: 1, en: 'Not theirs' }, { number: 2, en: 'Thank you' }, { number: 4, en: 'Made up' }, { number: 9, en: 'No such line' }] };
+const goodReport = { summary: 'You kept it going.', went_well: [{ number: 2, text: 'Praise for a textbook line' }, { number: 3, text: 'You said venda.' }], work_on: ['too_long', 'Less നന്ദി'], try_next: 'Say "thanks".', meanings: [{ number: 1, en: 'Not theirs' }, { number: 2, en: 'Thank you' }, { number: 4, en: 'Made up' }, { number: 9, en: 'No such line' }] };
 const sendReport = (part: object = {}) => send(reportRoute, JSON.stringify({ ...reportRequest, reportId: `report ${++turn}`, ...part }));
 
 test('a report asks the AI once, even when it is sent twice', async () => {

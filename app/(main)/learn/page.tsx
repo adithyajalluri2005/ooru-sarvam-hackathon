@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
-import { lessonKey, lessonsPerModule, moduleById, modules, nextLesson, stages, type CourseModule } from '@/lib/course';
+import { firstName, lessonKey, lessonsPerModule, moduleById, modules, nextLesson, sceneById, stages, type CourseModule } from '@/lib/course';
 import { useProgress } from '@/lib/progress';
 
 const parts = Array.from({ length: lessonsPerModule }, (_, part) => part);
 
-function ModuleCard({ module, doneLessons, isCallDone, nextPart }: { module: CourseModule; doneLessons: string[]; isCallDone: boolean; nextPart: number | null }) {
+function ModuleCard({ module, doneLessons, nextPart }: { module: CourseModule; doneLessons: string[]; nextPart: number | null }) {
   return (
     <div className={`mod ${nextPart === null ? '' : 'now'}`}>
       <div><h3><small>{module.id}</small> {module.name}</h3><p className="dim">{module.can}</p></div>
@@ -19,8 +19,20 @@ function ModuleCard({ module, doneLessons, isCallDone, nextPart }: { module: Cou
             </Link>
           );
         })}
-        <Link href={`/call/${module.id}`} className={isCallDone ? 'y' : ''} aria-label={`${module.name}, practice call${isCallDone ? ', done' : ''}`}><Icon name="mic" />Call</Link>
       </div>
+    </div>
+  );
+}
+
+/** One call at the end of each stage, when there are enough words for a real chat. */
+function StageCall({ moduleId, doneCalls }: { moduleId: number | undefined; doneCalls: number[] }) {
+  const scene = moduleId === undefined ? null : sceneById(String(moduleId));
+  if (!scene) return null;
+  const isDone = doneCalls.includes(Number(scene.id));
+  return (
+    <div className="mod stage-call">
+      <div><h3>Use it all in a call{isDone ? ' ✓' : ''}</h3><p className="dim">{scene.goal}. You&apos;ll talk to {firstName(scene.person)}.</p></div>
+      <Link className="btn" href={`/call/${scene.id}`}>{isDone ? 'Call again' : 'Call'}</Link>
     </div>
   );
 }
@@ -42,9 +54,10 @@ export default function LearnPage() {
           <div className={`stage s${index}`}><h2>{stage.name}</h2><p>{stage.can}</p></div>
           <div className="g3">
             {stage.modules.map(moduleById).filter((module) => module !== undefined).map((module) => (
-              <ModuleCard key={module.id} module={module} doneLessons={progress.doneLessons} isCallDone={progress.doneCalls.includes(module.id)} nextPart={next?.module.id === module.id ? next.part : null} />
+              <ModuleCard key={module.id} module={module} doneLessons={progress.doneLessons} nextPart={next?.module.id === module.id ? next.part : null} />
             ))}
           </div>
+          <StageCall moduleId={stage.modules.at(-1)} doneCalls={progress.doneCalls} />
         </section>
       ))}
     </div>

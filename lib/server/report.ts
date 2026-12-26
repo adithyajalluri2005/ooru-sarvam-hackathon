@@ -1,6 +1,7 @@
 // The report after a call: what went well, what to practise, and what each of the learner's lines meant.
 import { sceneById } from '../course.ts';
 import { toManglish } from '../manglish.ts';
+import { verdicts } from '../patience.ts';
 import { timeouts } from '../settings.ts';
 import type { ReportAnswer, ReportLine, ReportRequest } from '../talkTypes.ts';
 import { think } from './gemini.ts';
@@ -22,6 +23,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 const sentence = (value: unknown, longest = 300) => (typeof value === 'string' ? toManglish(value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim()).slice(0, longest) : '');
 const sentences = (value: unknown, most: number) => (Array.isArray(value) ? value.map((item) => sentence(item)).filter(Boolean).slice(0, most) : []);
 
+/** The AI sometimes lists a verdict, such as "too_long", where a tip should be. */
+const isTip = (tip: string) => !verdicts.some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
+
 export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | null {
   if (!isRecord(value)) return null;
   const summary = sentence(value.summary, 500);
@@ -37,7 +41,7 @@ export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | 
     const line = isRecord(item) && typeof item.number === 'number' ? lines[item.number - 1] : undefined;
     return isRecord(item) && line?.isLearner && line.verdict === 'natural' ? [sentence(item.text)] : [];
   });
-  return { summary, wentWell: sentences(praise, 3), workOn: sentences(value.work_on, 2), tryNext: sentence(value.try_next), meanings };
+  return { summary, wentWell: sentences(praise, 3), workOn: sentences(value.work_on, 6).filter(isTip).slice(0, 2), tryNext: sentence(value.try_next), meanings };
 }
 
 export async function writeReport({ scene: choice, isGoalReached, lines }: ReportRequest): Promise<ReportAnswer> {

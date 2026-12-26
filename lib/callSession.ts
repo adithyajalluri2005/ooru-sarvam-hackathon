@@ -1,10 +1,10 @@
 // One voice call, from ringing to the result. It knows nothing about React or the network: those come in as tools,
 // so tests can play whole calls with pretend ones.
-import type { Line, Scene, Voice } from './course.ts';
+import { askForHelp, type Line, type Scene, type Voice } from './course.ts';
 import { toManglish } from './manglish.ts';
 import { patienceAfter, type Moment } from './patience.ts';
 import type { Heard, Recording } from './recorder.ts';
-import { call, patience as patienceRules } from './settings.ts';
+import { call, patience as patienceRules, slowReplay } from './settings.ts';
 import type { HowItEnded } from './sound.ts';
 import type { ReportRequest, SceneChoice, TalkAnswer, TalkRequest } from './talkTypes.ts';
 
@@ -13,7 +13,7 @@ export type CallTools = {
   hear: (sound: Blob) => Promise<string>;
   /** Makes the sound for a line, or gives back the one we already have. */
   speak: (text: string, voice: Voice, isEnglish: boolean) => Promise<string>;
-  play: (address: string) => Promise<HowItEnded>;
+  play: (address: string, speed?: number) => Promise<HowItEnded>;
   stopPlaying: () => void;
   record: () => Recording;
   releaseMic: () => void;
@@ -34,7 +34,7 @@ export type CallSettings = {
   knownLines: string[]; missedWords: string[]; lastOpenings: string[];
 };
 
-export type SpokenLine = { isLearner: boolean; line: Line; verdict?: Moment; better?: Line; newWord?: Line };
+export type SpokenLine = { isLearner: boolean; line: Line; verdict?: Moment; better?: Line; newWord?: Line; words?: Line[] };
 export type Ending = { kind: 'goal' | 'time' | 'patience' | 'ended'; lastedMs: number };
 export type Phase = 'ringing' | 'thinking' | 'talking' | 'listening' | 'problem' | 'over';
 export type CallState = {
@@ -119,11 +119,16 @@ export class CallSession {
     void this.learnerSays(line);
   };
 
-  sayAgain = () => {
+  sayAgain = () => this.replay(1);
+  saySlower = () => this.replay(slowReplay);
+  private replay(speed: number) {
     if (this.state.phase !== 'listening') return;
     this.interrupt();
-    void this.sayLastLine(false);
-  };
+    void this.sayLastLine(false, false, speed);
+  }
+
+  /** Says "I didn't get that" for the learner, so the other person explains. */
+  askForHelp = () => this.tapLine({ ml: askForHelp.ml, ro: askForHelp.ro, en: askForHelp.en });
 
   toggleMute = () => {
     this.silences = 0;
@@ -213,13 +218,14 @@ export class CallSession {
     if (mine !== this.step) return;
     if (answer.isBlocked) return this.fail(new Error("This scene can't be played. End the call and try another one."), null);
 
-    const { verdict, better, reply, newWord, suggestions } = answer;
+    const { verdict, better, reply, words, newWord, suggestions } = answer;
     if (request.learnerLine !== null && verdict !== 'none') this.judge(verdict, better);
     if (!this.settings.isHelpOn && this.state.patience === 0) return this.switchToEnglish();
     if (request.learnerLine === null) this.events.onOpening(reply.ml);
     this.change({
-      suggestions, isGoalReached: this.state.isGoalReached || answer.isGoalReached, isHintShown: false,
-      lines: [...this.state.lines, { isLearner: false, line: reply, ...(newWord ? { newWord } : {}) }],
+      // An explanation is worth reading too, so its text shows even when the text was off.
+      suggestions, isGoalReached: this.state.isGoalReached || answer.isGoalReached, isHintShown: false, isTextShown: this.state.isTextShown || answer.isConfused,
+      lines: [...this.state.lines, { isLearner: false, line: reply, words, ...(newWord ? { newWord } : {}) }],
     });
     return this.sayLastLine(request.stage === 'last' || (request.stage === 'closing' && this.state.isGoalReached));
   }
@@ -232,7 +238,7 @@ export class CallSession {
     if (better) this.events.onMissed(better);
   }
 
-  private async sayLastLine(isGoodbye: boolean, isEnglish = false): Promise<void> {
+  private async sayLastLine(isGoodbye: boolean, isEnglish = false, speed = 1): Promise<void> {
     const mine = ++this.step;
     const spoken = this.state.lines.filter((line) => !line.isLearner).at(-1);
     if (!spoken) return;
@@ -241,7 +247,7 @@ export class CallSession {
     try {
       const address = await this.tools.speak(spoken.line.ml, this.settings.scene.voice, isEnglish);
       if (mine !== this.step) return;
-      isHeard = (await this.tools.play(address)) === 'ended';
+      isHeard = (await this.tools.play(address, speed)) === 'ended';
     } catch (error) {
       console.warn('The voice failed', error);
     }
@@ -299,7 +305,8 @@ export class CallSession {
 
   private nobodySpoke(): Promise<void> | void {
     this.silences++;
-    if (this.settings.isHelpOn) {
+    // Reading the help takes time, so it never costs patience.
+    if (this.settings.isHelpOn || this.state.isHintShown) {
       if (this.silences >= call.silencesBeforeMute) return this.change({ isMuted: true, isHintShown: true, notice: "Your mic is off for now. Tap Unmute when you're ready." });
       this.change({ isHintShown: this.silences > 1 || this.state.isHintShown });
       return this.listen();

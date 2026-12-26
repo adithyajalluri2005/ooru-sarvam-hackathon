@@ -1,13 +1,15 @@
 // Tries the real AIs by hand. It costs a few credits, so npm run check never runs it.
-//   npm run try voices          one line in six voices, saved in voices/
+//   npm run try voices          the same lines in several voices, on the page voices/index.html
 //   npm run try hear <file>     what Saaras hears in a recording, in both modes
 //   npm run try openings        the same scene started three times
 //   npm run try chat            a six-turn call in the terminal
 //   npm run try verdicts        English, mixed and Malayalam lines, and what the AI says about each
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname } from 'node:path';
+import { allLines } from '../lib/course.ts';
 import { hear, speak } from '../lib/server/sarvam.ts';
 import { talk } from '../lib/server/talk.ts';
+import { speakers } from '../lib/settings.ts';
 import type { TalkRequest } from '../lib/talkTypes.ts';
 
 const base: TalkRequest = {
@@ -20,13 +22,27 @@ async function timed<Answer>(work: () => Promise<Answer>) {
   return { answer, tookMs: Date.now() - startedAt };
 }
 
+const voiceChoices = [
+  ['Female', 'bulbul:v3', 'priya'], ['Female', 'bulbul:v4-flash', 'anagha_ml_companion'], ['Female', 'bulbul:v4-flash', 'nimisha_ml_companion'],
+  ['Male', 'bulbul:v3', 'shubh'], ['Male', 'bulbul:v4-flash', 'midhun_ml_companion'], ['Male', 'bulbul:v4-flash', 'sreejith_ml_customer'],
+] as const;
+/** The same course lines in every voice, on one page, so a person can choose by ear. */
 async function voices() {
   mkdirSync('voices', { recursive: true });
-  await Promise.all(['priya', 'ishita', 'shubh', 'ritu', 'aditya', 'rahul'].map(async (speaker) => {
-    const { answer, tookMs } = await timed(() => speak({ text: 'കഴിച്ചോ? വാ, ഒരു ചായ കുടിക്കാം.', voice: 'female', speaker }));
-    writeFileSync(`voices/${speaker}.mp3`, answer);
-    console.log(`voices/${speaker}.mp3 in ${tookMs} ms`);
+  const said = [...new Map(allLines.filter((line) => /ശരി|നന്ദി|ഇരിക്ക|മനസ്സിലായില്ല|വഴി|പഴ/.test(line.ml)).map((line) => [line.ml, line])).values()];
+  const isAbout = (word: string) => said.find((line) => line.ml.includes(word));
+  const lines = ['ശരി', 'നന്ദി', 'ഇരിക്ക', 'മനസ്സിലായില്ല', 'വഴി', 'പഴ'].map(isAbout).filter((line) => line !== undefined);
+  const rows = await Promise.all(lines.map(async (line, row) => {
+    const cells = await Promise.all(voiceChoices.map(async ([, model, speaker]) => {
+      const file = `${speaker}-${row}.mp3`;
+      writeFileSync(`voices/${file}`, await speak({ text: line.ml, voice: 'female', speaker, model }));
+      return `<td><audio controls preload="none" src="${file}"></audio></td>`;
+    }));
+    return `<tr><th>${line.ro}<br>${line.ml}<br><small>${line.en}</small></th>${cells.join('')}</tr>`;
   }));
+  const heads = voiceChoices.map(([kind, model, speaker]) => `<th>${kind}<br>${speaker.split('_')[0]}<br><small>${`${model}${Object.values<string>(speakers).includes(speaker) ? ', in the app now' : ''}`}</small></th>`);
+  writeFileSync('voices/index.html', `<!doctype html><meta charset="utf-8"><title>Choose a voice</title><style>body{font:18px system-ui;margin:24px}td,th{padding:10px;text-align:left}audio{width:190px}</style><h1>Choose one female and one male voice</h1><table><tr><th></th>${heads.join('')}</tr>${rows.join('')}</table>`);
+  console.log(`${lines.length} lines in ${voiceChoices.length} voices. Open voices/index.html`);
 }
 
 async function hearFile(file: string) {

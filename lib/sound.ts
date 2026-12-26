@@ -20,7 +20,7 @@ export function unlockSound() {
   player.play().catch((error: unknown) => console.warn('Sound is still blocked', error));
 }
 
-export function playSound(url: string): Promise<HowItEnded> {
+export function playSound(url: string, speed = 1): Promise<HowItEnded> {
   stopSound();
   const audio = (player ??= new Audio());
   return new Promise((resolve) => {
@@ -33,7 +33,10 @@ export function playSound(url: string): Promise<HowItEnded> {
     finish = done;
     audio.onended = () => done('ended');
     audio.onerror = () => done('failed');
+    // Loading a new sound goes back to the default speed, so both are set.
+    audio.defaultPlaybackRate = speed;
     audio.src = url;
+    audio.playbackRate = speed;
     audio.play().catch(() => done('failed'));
   });
 }

@@ -8,13 +8,13 @@ import type { TalkAnswer, TalkRequest } from '../lib/talkTypes.ts';
 const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
 const line = (ml: string): Line => ({ ml, ro: `${ml} ro`, en: `${ml} en` });
 const answer = (part: Partial<Extract<TalkAnswer, { isBlocked: false }>> = {}): TalkAnswer => ({
-  isBlocked: false, verdict: 'natural', better: null, reply: line('ചായ വേണോ?'), newWord: null, suggestions: [line('ആ'), line('വേണ്ട'), line('എന്താ?')], isGoalReached: false, ...part,
+  isBlocked: false, verdict: 'natural', better: null, isConfused: false, hardWord: null, reply: line('ചായ വേണോ?'), words: [], newWord: null, suggestions: [line('ആ'), line('വേണ്ട'), line('എന്താ?')], isGoalReached: false, ...part,
 });
 
 function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null } = {}) {
   const scene = sceneById('auto');
   assert.ok(scene);
-  const used = { talk: [] as TalkRequest[], hear: 0, speak: 0, missed: [] as Line[], endings: 0, now: 0 };
+  const used = { talk: [] as TalkRequest[], hear: 0, speak: 0, missed: [] as Line[], speeds: [] as number[], endings: 0, now: 0 };
   let say: (heard: Heard) => void = () => {};
   const made = new Set<string>();
   const tools: CallTools = {
@@ -37,7 +37,7 @@ function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) =
       made.add(text);
       return text;
     },
-    play: async () => 'ended', stopPlaying() {}, releaseMic() {},
+    play: async (_address, speed = 1) => { used.speeds.push(speed); return 'ended'; }, stopPlaying() {}, releaseMic() {},
     record: () => ({ result: new Promise<Heard>((resolve) => { say = resolve; }), stop: () => say({ kind: 'stopped' }) }),
     now: () => used.now, wait: async () => {}, newId: () => `turn ${used.talk.length}`,
   };
@@ -175,6 +175,31 @@ test('without the goal there are two more turns after three minutes', async () =
   await speakUp();
   assert.deepEqual(used.talk.slice(-3).map((request) => request.stage), ['closing', 'closing', 'last']);
   assert.equal(call.getState().ending?.kind, 'time');
+});
+
+test('asking for help costs no patience and is never a mistake, even with help off', async () => {
+  const { call, used } = await started({ talk: (request) => answer(request.learnerLine ? { verdict: 'none', isConfused: true } : {}) });
+  call.askForHelp();
+  call.askForHelp();
+  await settle();
+  const { patience, lines } = call.getState();
+  assert.equal(used.talk.length, 2);
+  assert.equal(used.talk[1]?.learnerLine, 'മനസ്സിലായില്ല');
+  assert.equal(patience, 100);
+  assert.equal(lines.find((one) => one.isLearner)?.verdict, undefined);
+  assert.equal(used.missed.length, 0);
+});
+
+test('slower plays the sound we already have, and reading the help costs no patience', async () => {
+  const { call, used, speakUp } = await started();
+  call.toggleHint();
+  call.saySlower();
+  await settle();
+  assert.deepEqual([used.talk.length, used.speak, used.hear], [1, 1, 0]);
+  assert.ok((used.speeds.at(-1) ?? 1) < 1);
+  await speakUp({ kind: 'silence' });
+  assert.equal(call.getState().patience, 100);
+  assert.equal(call.getState().isHintShown, true);
 });
 
 test('with help on, silence shows hints and then rests the mic', async () => {

@@ -46,6 +46,9 @@ export function lineById(id: string): CourseLine {
   return line;
 }
 
+/** What to say when you're lost. It's the first line of module 2. */
+export const askForHelp = lineById('2.1');
+
 export const moduleById = (id: number) => modulesById.get(id);
 export const moduleOfLine = (id: string) => Number(id.split('.')[0]);
 
@@ -84,12 +87,22 @@ export type Scene = Pick<PracticeCall, 'person' | 'place' | 'goal' | 'others' | 
 };
 const englishGoodbye = "Okay, okay. Let's just speak in English.";
 
-/** The scene behind /call/3 or /call/auto. */
+/** Each stage ends with a call. Eight lines from one module are too few for a real chat. */
+export const stageCalls = new Map(stages.flatMap((stage) => {
+  const last = stage.modules.at(-1);
+  return last === undefined ? [] : [[last, stage] as const];
+}));
+/** "Skip to a conversation" opens the scene of the first module, for people who haven't done a lesson. */
+export const tasterCall = 1;
+
+/** The scene behind /call/6 or /call/auto. Modules in the middle of a stage have no call. */
 export function sceneById(id: string): Scene | null {
   const courseModule = modulesById.get(Number(id));
   if (courseModule) {
+    const stage = stageCalls.get(courseModule.id);
+    if (!stage && courseModule.id !== tasterCall) return null;
     const { practiceCall } = courseModule;
-    return { ...practiceCall, id, name: `${courseModule.name}: practice call`, face: faceOf(practiceCall), isPractice: true, switchesToEnglish: englishGoodbye };
+    return { ...practiceCall, id, name: stage ? `${stage.name}. The call` : 'Your first conversation', face: faceOf(practiceCall), isPractice: true, switchesToEnglish: englishGoodbye };
   }
   const assignment = assignments.find((one) => one.id === id);
   if (!assignment) return null;
@@ -102,8 +115,12 @@ export const sceneFromOwn = (own: OwnScene): Scene => ({
   ...own, id: 'own', name: 'Your own situation', face: faceOf(own), isPractice: false, switchesToEnglish: englishGoodbye,
 });
 
+export const modulesUpTo = (id: number) => modules.filter((one) => one.id <= id);
+
 /** The modules a scene leans on for wording. */
 export const modulesFor = (sceneId: string) => {
+  const stage = stageCalls.get(Number(sceneId));
+  if (stage) return modules.filter((one) => stage.modules.includes(one.id));
   const isModule = modulesById.has(Number(sceneId));
   const last = isModule ? Number(sceneId) : (assignments.find((one) => one.id === sceneId)?.opensAfterModule ?? 28);
   return modules.filter((one) => one.id <= last && one.id > last - (isModule ? 1 : 2));
