@@ -1,8 +1,8 @@
-# Ooru: product requirements
+# DesiLingo: product requirements
 
 This is the only PRD. Older copies, in Claude documents or zip files, are out of date. When a decision changes, change this file and `docs/DECISIONS.md` together.
 
-Ooru is a web app that teaches people to speak an Indian language the way it's really spoken. You learn a small fixed course, then use it in voice calls with an AI local who talks differently every time. The first language is Malayalam.
+DesiLingo is a web app that teaches people to speak an Indian language the way it's really spoken. You learn a small fixed course, then use it in voice calls with an AI local who talks differently every time. The first language is Malayalam.
 
 ## The problem
 
@@ -109,7 +109,7 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 
 | Screen | What's on it |
 | --- | --- |
-| Landing | What Ooru is, language choice, start button |
+| Landing | What DesiLingo is, language choice, start button |
 | Level | Beginner or book learner |
 | Learn | Modules grouped by stage, each with lessons 1, 2, 3 and a call. A band at the top continues where you left off |
 | Lesson | One exercise at a time, a progress bar, and a Continue button. Keys 1 to 4 pick, Enter continues |
@@ -156,7 +156,7 @@ English words locals use, such as "station" or "left", cost nothing.
 - "Your own situation" is always open.
 - A missed word goes into My words, and leaves after two right answers in a row.
 
-## How Ooru sounds: young, not uncle
+## How DesiLingo sounds: young, not uncle
 
 A line can be casual and still sound like the 90s.
 

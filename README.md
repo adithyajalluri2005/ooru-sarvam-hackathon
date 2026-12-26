@@ -1,4 +1,4 @@
-# Ooru
+# DesiLingo
 
 A web app that teaches spoken, everyday Malayalam: short tap-and-choose lessons, then voice calls with an AI local.
 Built for the Sarvam Year-End Hackathon, December 2026.

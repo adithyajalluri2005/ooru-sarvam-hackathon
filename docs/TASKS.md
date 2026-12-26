@@ -1,4 +1,4 @@
-# Tasks: build Ooru one at a time
+# Tasks: build DesiLingo one at a time
 
 **Deadline:** submit before midnight IST at the end of 29 December 2026.
 

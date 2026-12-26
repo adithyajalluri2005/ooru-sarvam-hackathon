@@ -1,9 +1,9 @@
-# Ooru: rules for every coding agent
+# DesiLingo: rules for every coding agent
 
 Two people build this, each with their own coding agent. **This file is the one set of rules for all of us.**
 `CLAUDE.md` only points here. If a rule isn't in this repo, it doesn't exist: chats and laptops are not shared.
 
-Ooru is a web app that teaches spoken, everyday Malayalam through short lessons and voice calls with an AI local.
+DesiLingo is a web app that teaches spoken, everyday Malayalam through short lessons and voice calls with an AI local.
 It is a hackathon entry, due before midnight IST at the end of **29 December 2026**.
 
 | File | Answers | Read it |
