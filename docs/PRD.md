@@ -165,7 +165,7 @@ A line can be casual and still sound like the 90s.
 | --- | --- | --- |
 | I'm heading out | njaan purathu povaa | iranguvaa |
 | Where are you going? | nee evide pokunnu? | engottaa? |
-| Okay, done | shari, angane aavatte | set |
+| Okay, done | sheri, angane aavatte | sheri |
 | That's great | valare nannaayi | poli |
 
 - **Match the person.** Full Gen Z with friends. Casual but polite with a driver, a shopkeeper or a friend's mother.
