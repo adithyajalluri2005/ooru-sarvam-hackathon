@@ -3,15 +3,15 @@ import test from 'node:test';
 import { CallSession, type CallSettings, type CallTools } from '../lib/callSession.ts';
 import { sceneById, type Line } from '../lib/course.ts';
 import type { Heard } from '../lib/recorder.ts';
-import type { TalkAnswer, TalkRequest } from '../lib/talkTypes.ts';
+import type { ReplyAnswer, TalkAnswer, TalkRequest } from '../lib/talkTypes.ts';
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
 const line = (ml: string): Line => ({ ml, ro: `${ml} ro`, en: `${ml} en` });
-const answer = (part: Partial<Extract<TalkAnswer, { isBlocked: false }>> = {}): TalkAnswer => ({
-  isBlocked: false, verdict: 'natural', better: null, isConfused: false, hardWord: null, reply: line('ചായ വേണോ?'), words: [], newWord: null, suggestions: [line('ആ'), line('വേണ്ട'), line('എന്താ?')], isGoalReached: false, ...part,
+const answer = (part: Partial<ReplyAnswer> = {}): TalkAnswer => ({
+  isBlocked: false, help: null, verdict: 'natural', better: null, reply: line('ചായ വേണോ?'), words: [], newWord: null, suggestions: [line('ആ'), line('വേണ്ട'), line('എന്താ?')], isGoalReached: false, ...part,
 });
 
-function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null } = {}) {
+function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null; play?: (text: string) => Promise<void> | null } = {}) {
   const scene = sceneById('auto');
   assert.ok(scene);
   const used = { talk: [] as TalkRequest[], hear: 0, speak: 0, missed: [] as Line[], speeds: [] as number[], endings: 0, now: 0 };
@@ -37,7 +37,7 @@ function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) =
       made.add(text);
       return text;
     },
-    play: async (_address, speed = 1) => { used.speeds.push(speed); return 'ended'; }, stopPlaying() {}, releaseMic() {},
+    play: async (address, speed = 1) => { used.speeds.push(speed); await options.play?.(address); return 'ended'; }, stopPlaying() {}, releaseMic() {},
     record: () => ({ result: new Promise<Heard>((resolve) => { say = resolve; }), stop: () => say({ kind: 'stopped' }) }),
     now: () => used.now, wait: async () => {}, newId: () => `turn ${used.talk.length}`,
   };
@@ -177,17 +177,71 @@ test('without the goal there are two more turns after three minutes', async () =
   assert.equal(call.getState().ending?.kind, 'time');
 });
 
-test('asking for help costs no patience and is never a mistake, even with help off', async () => {
-  const { call, used } = await started({ talk: (request) => answer(request.learnerLine ? { verdict: 'none', isConfused: true } : {}) });
+const explained: TalkAnswer = { isBlocked: false, help: 'explain', said: line('It means "Want tea?" ചായ is tea. പോവാം?') };
+
+test('when the learner is lost the talk waits: explain, more questions, then the very same line again', async () => {
+  const heard = ['What does that mean?', 'ചായ എന്താ?', 'ശരി.', 'വേണ്ട'];
+  const { call, used, speakUp } = await started({ hear: () => heard.shift() ?? '', talk: (request) => (['What does that mean?', 'ചായ എന്താ?'].includes(request.learnerLine ?? '') ? explained : answer(request.learnerLine ? { reply: line('പാല് വേണോ?') } : { verdict: 'none' })) });
+  await speakUp();
+  assert.equal(call.getState().helpWith?.line.ml, 'ചായ വേണോ?');
+  assert.equal(call.getState().phase, 'listening');
+  await speakUp();
+  assert.deepEqual(used.talk[2]?.log, [{ isLearner: false, text: 'ചായ വേണോ?' }], 'the help never enters the talk');
+  assert.deepEqual(used.talk[2]?.helpTalk?.length, 2);
+  const before = { talk: used.talk.length, speak: used.speak };
+  await speakUp();
+  assert.deepEqual({ talk: used.talk.length, speak: used.speak }, before, 'going on asks nobody and reuses the sound');
+  assert.equal(call.getState().helpWith, null);
+  assert.equal(call.getState().lines.at(-1)?.line.ml, 'ചായ വേണോ?');
+  await speakUp();
+  assert.deepEqual(used.talk.at(-1)?.log, [{ isLearner: false, text: 'ചായ വേണോ?' }]);
+  assert.equal(used.talk.at(-1)?.helpTalk, null);
+  assert.equal(call.getState().lines.at(-1)?.line.ml, 'പാല് വേണോ?');
+});
+
+test('help costs no patience, no time, and is never a mistake, even with help off', async () => {
+  const { call, used, speakUp } = await started({ talk: (request) => (request.learnerLine === 'മനസ്സിലായില്ല' ? explained : answer()) });
   call.askForHelp();
   call.askForHelp();
   await settle();
-  const { patience, lines } = call.getState();
   assert.equal(used.talk.length, 2);
-  assert.equal(used.talk[1]?.learnerLine, 'മനസ്സിലായില്ല');
-  assert.equal(patience, 100);
-  assert.equal(lines.find((one) => one.isLearner)?.verdict, undefined);
+  await speakUp({ kind: 'silence' });
+  await speakUp({ kind: 'silence' });
+  assert.ok(call.getState().helpWith, 'reading takes time');
+  used.now = 200_000;
+  await speakUp({ kind: 'silence' });
+  assert.equal(call.getState().helpWith, null);
+  assert.equal(call.getState().lines.at(-1)?.line.ml, 'ചായ വേണോ?', 'the line comes back by itself');
+  assert.equal(call.getState().patience, 100);
+  assert.equal(call.getState().lines.find((one) => one.isLearner)?.verdict, undefined);
   assert.equal(used.missed.length, 0);
+  await speakUp();
+  assert.equal(used.talk.at(-1)?.stage, 'middle', 'time spent on help is not talking time');
+});
+
+test('a long explanation can be cut short', async () => {
+  let finish: () => void = () => {};
+  const { call } = await started({ talk: (request) => (request.learnerLine ? explained : answer()), play: (text) => (text.startsWith('It means') ? new Promise<void>((resolve) => { finish = resolve; }) : null) });
+  call.askForHelp();
+  await settle();
+  assert.equal(call.getState().phase, 'talking');
+  call.goOn();
+  call.goOn();
+  await settle();
+  assert.equal(call.getState().phase, 'listening');
+  assert.equal(call.getState().lines.at(-1)?.line.ml, 'ചായ വേണോ?');
+  finish();
+  await settle();
+  assert.equal(call.getState().lines.length, 4, 'the old explanation changes nothing when it ends');
+});
+
+test('answering the line in the middle of the help carries on with the talk', async () => {
+  const { call, speakUp } = await started({ hear: () => 'വേണ്ട', talk: (request) => (request.learnerLine === 'മനസ്സിലായില്ല' ? explained : answer(request.learnerLine ? { reply: line('പാല് വേണോ?') } : {})) });
+  call.askForHelp();
+  await settle();
+  await speakUp();
+  assert.equal(call.getState().helpWith, null);
+  assert.equal(call.getState().lines.at(-1)?.line.ml, 'പാല് വേണോ?');
 });
 
 test('slower plays the sound we already have, and reading the help costs no patience', async () => {

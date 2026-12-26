@@ -13,7 +13,7 @@ import { speakers } from '../lib/settings.ts';
 import type { TalkRequest } from '../lib/talkTypes.ts';
 
 const base: TalkRequest = {
-  turnId: 'try', scene: { kind: 'fixed', id: '1' }, twist: 'The tea is too hot', log: [], learnerLine: null, stage: 'opening',
+  turnId: 'try', scene: { kind: 'fixed', id: '1' }, twist: 'The tea is too hot', log: [], learnerLine: null, lastMeaning: '', couldSay: [], helpTalk: null, stage: 'opening',
   turnsLeft: 8, level: 'normal', knownLines: [], missedWords: [], lastOpenings: [],
 };
 async function timed<Answer>(work: () => Promise<Answer>) {
@@ -57,7 +57,7 @@ async function openings() {
   const lastOpenings: string[] = [];
   for (const twist of ['She made too many snacks', 'She is watching a film', 'The tea is too hot']) {
     const answer = await talk({ ...base, twist, lastOpenings: [...lastOpenings] });
-    if (answer.isBlocked) throw new Error('blocked');
+    if (answer.isBlocked || answer.help) throw new Error('blocked, or it thought you were lost');
     lastOpenings.push(answer.reply.ml);
     console.log(`${answer.reply.ro} · ${answer.reply.ml} (${answer.reply.en})`);
   }
@@ -68,7 +68,7 @@ async function chat() {
   for (const learnerLine of [null, 'ആ, ചായ വേണം', 'പഞ്ചസാര വേണ്ട', 'ബിസ്ക്കറ്റ് വേണ്ട', 'ഓഫീസിൽ നിന്ന് വന്നതാ', 'ദയവായി വെള്ളം തരുമോ', 'പിന്നെ കാണാം']) {
     const stage = learnerLine === null ? 'opening' : learnerLine === 'പിന്നെ കാണാം' ? 'last' : 'middle';
     const { answer, tookMs } = await timed(() => talk({ ...base, log: [...log], learnerLine, stage }));
-    if (answer.isBlocked) throw new Error('blocked');
+    if (answer.isBlocked || answer.help) throw new Error('blocked, or it thought you were lost');
     if (learnerLine) {
       log.push({ isLearner: true, text: learnerLine });
       console.log(`  you: ${learnerLine} [${answer.verdict}${answer.better ? `, better: ${answer.better.ro}` : ''}]`);
@@ -87,7 +87,7 @@ async function verdictsOf() {
   ];
   const results = await Promise.all(cases.map(async ([learnerLine, expected]) => {
     const answer = await talk({ ...base, scene: { kind: 'fixed', id: 'auto' }, twist: '', log, learnerLine, stage: 'middle' });
-    return { learnerLine, expected, got: answer.isBlocked ? 'blocked' : answer.verdict };
+    return { learnerLine, expected, got: answer.isBlocked ? 'blocked' : answer.help ? 'lost' : answer.verdict };
   }));
   results.forEach((one) => console.log(`${one.got === one.expected ? 'ok  ' : 'DIFF'} ${one.got.padEnd(9)} (${one.expected}) ${one.learnerLine}`));
 }

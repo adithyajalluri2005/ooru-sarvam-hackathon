@@ -48,6 +48,14 @@ export function lineById(id: string): CourseLine {
 
 /** What to say when you're lost. It's the first line of module 2. */
 export const askForHelp = lineById('2.1');
+/** Asked at the end of every explanation: "Shall we go?" */
+export const shallWeGo: Line = { ml: 'പോവാം?', ro: 'povaam?', en: 'Shall we go?' };
+/** "Okay", "yes" or "got it" after an explanation, the way speech recognition writes them. This never judges anyone's Malayalam. */
+const goingOnWords = new Set('ശരി ആ ആഹ് ആം അതെ ഓക്കെ ഓകെ ഓക്കേ ഓക്കെയ് യെസ് യാ യെ ഷെരി ഷെറി ഷേരി ചെറി മനസ്സിലായി പോകാം പോവാം നമുക്ക് ഇനി ok okay yes yeah yep sure sheri shari sherry cherry aa ah'.split(' '));
+export function isGoingOn(text: string) {
+  const said = text.toLowerCase().split(/[\s.,!?]+/).filter(Boolean);
+  return said.length > 0 && said.length <= 4 && said.every((word) => goingOnWords.has(word));
+}
 
 export const moduleById = (id: number) => modulesById.get(id);
 export const moduleOfLine = (id: string) => Number(id.split('.')[0]);

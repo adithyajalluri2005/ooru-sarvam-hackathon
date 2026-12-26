@@ -8,13 +8,13 @@ const consonants: Record<string, string> = {
   ത: 'th', ഥ: 'th', ദ: 'd', ധ: 'dh', ന: 'n', പ: 'p', ഫ: 'f', ബ: 'b', ഭ: 'bh', മ: 'm', യ: 'y', ര: 'r', റ: 'r', ല: 'l', ള: 'l', ഴ: 'zh', വ: 'v', ശ: 'sh', ഷ: 'sh', സ: 's', ഹ: 'h',
 };
 const finals: Record<string, string> = { ൺ: 'n', ൻ: 'n', ർ: 'r', ൽ: 'l', ൾ: 'l', ൿ: 'k', 'ം': 'm', 'ഃ': 'h' };
-const pairs: [string, string][] = [['ട്ട', 'tt'], ['ണ്ട', 'nd'], ['മ്പ', 'mb'], ['ണ്ഡ', 'nd'], ['ങ്ങ', 'ng'], ['ഞ്ഞ', 'nj'], ['റ്റ', 'tt'], ['ന്റ', 'nt'], ['ൻറ', 'nt'], ['ച്ച', 'ch'], ['ത്ത', 'th'], ['സ്റ്റ', 'st'], ['ന്ത', 'nth'], ['ങ്ക', 'nk'], ['ഞ്ച', 'nch'], ['ക്ഷ', 'ksh'], ['ള്ള', 'll']];
+const pairs: [string, string][] = [['സ്റ്റേഷന്റ', 'stationt'], ['സ്റ്റേഷന', 'station'], ['ട്ട', 'tt'], ['ണ്ട', 'nd'], ['മ്പ', 'mb'], ['ണ്ഡ', 'nd'], ['ങ്ങ', 'ng'], ['ഞ്ഞ', 'nj'], ['റ്റ', 'tt'], ['ന്റ', 'nt'], ['ൻറ', 'nt'], ['ച്ച', 'ch'], ['ത്ത', 'th'], ['സ്റ്റ', 'st'], ['ന്ത', 'nth'], ['ങ്ക', 'nk'], ['ഞ്ച', 'nch'], ['ക്ഷ', 'ksh'], ['ള്ള', 'll']];
 const virama = '്';
 
 export const isMalayalamScript = (text: string) => /[\u0d00-\u0d7f]/.test(text);
 
 /** Words the course already writes in both scripts, so "സ്റ്റേഷനിൽ" comes out as "stationil". */
-const courseWords = new Map([['സെറ്റ്', 'set'], ['താങ്ക്സ്', 'thanks']]); // Not taught, but learners still say them.
+const courseWords = new Map([['സ്റ്റേഷൻ', 'station'], ['സെറ്റ്', 'set'], ['താങ്ക്സ്', 'thanks']]); // Not taught, but learners still say them.
 const bare = (word: string) => word.replace(/[.,?!"“”\u200b-\u200d]/g, '');
 for (const { ml, ro } of modules.flatMap((one) => [...one.lines, ...one.conversation, ...one.lookUp])) {
   const [scriptWords, manglishWords] = [ml.split(' ').map(bare), ro.split(' ').map(bare)];

@@ -45,8 +45,6 @@ export type TalkFacts = {
   styleLines: string[]; stiffLines: string[]; knownWords: string[]; missedWords: string[]; lastOpenings: string[];
   log: { isLearner: boolean; text: string }[];
   stage: CallStage; turnsLeft: number; level: 'easy' | 'normal' | 'quick';
-  /** True when the learner clearly asked for help. */
-  isLost: boolean;
   /** Null when the AI opens the call. */
   learnerLine: string | null;
 };
@@ -73,17 +71,24 @@ export function talkPrompt(facts: TalkFacts): Question {
   const system = (part('VOICE') + part('CALL')).replace(/\{(\w+)\}/g, (whole, name: string) => blanks[name] ?? whole);
   const past = facts.log.slice(-call.linesOfMemory).map((line) => `${line.isLearner ? 'Learner' : 'You'}: ${plain(line.text, 200)}`).join('\n');
   const said = learnerLine === null ? '' : `THE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>\n\n`;
-  const lastLine = facts.log.findLast((line) => !line.isLearner)?.text;
-  const ask = facts.isLost && lastLine && stage !== 'last' ? filling('ask_lost').replace('{last_line}', plain(lastLine, 200)) : filling(`ask_${stage}`);
-  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${ask}` };
+  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${stage}`)}` };
 }
 
-export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_meaning' | 'no_goodbye';
+export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_goodbye';
 /** The same question, plus a note on why the last reply didn't pass. */
 export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string, newWords: string[] = []): Question => ({
   ...question,
   user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120)).replace('{new_words}', plain(newWords.join(', '), 200))}`,
 });
+
+/** The learner is lost: the line they didn't follow, and the help so far. */
+export function explainPrompt({ line, meaning, before, couldSay, help, learnerLine }: { line: string; meaning: string; before: string[]; couldSay: { ml: string; en: string }[]; help: TalkFacts['log']; learnerLine: string }): Question {
+  const soFar = help.map((one) => `${one.isLearner ? 'Learner' : 'You'}: ${plain(one.text, 600)}`).join('\n');
+  return {
+    system: part('EXPLAIN'),
+    user: `THE TALK JUST BEFORE IT\n${before.map((one) => plain(one, 200)).join('\n') || '(nothing)'}\n\nTHE LINE THEY DIDN'T FOLLOW\n${plain(line, 200)}\n${meaning ? `It means: ${plain(meaning, 300)}\n` : ''}\nREPLIES THAT FIT IT\n${couldSay.map((one) => `${plain(one.ml, 200)}: ${plain(one.en, 200)}`).join('\n') || '(none listed)'}\n\nYOUR HELP SO FAR\n${soFar || '(nothing yet, so this is the first time)'}\n\nTHE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>`,
+  };
+}
 
 export const scenePrompt = (situation: string): Question => ({ system: part('SCENE'), user: `<situation>${plain(situation, 400)}</situation>` });
 

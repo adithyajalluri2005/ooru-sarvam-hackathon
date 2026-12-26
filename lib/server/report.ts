@@ -23,12 +23,14 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 const sentence = (value: unknown, longest = 300) => (typeof value === 'string' ? toManglish(value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim()).slice(0, longest) : '');
 const sentences = (value: unknown, most: number) => (Array.isArray(value) ? value.map((item) => sentence(item)).filter(Boolean).slice(0, most) : []);
 
-/** The AI sometimes lists a verdict, such as "too_long", where a tip should be. */
-const isTip = (tip: string) => !verdicts.some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
+/** Asking for help is always fine, so no tip may put anyone off it. The AI also sometimes lists a verdict, such as "too_long", where a tip should be. */
+const isAboutAskingForHelp = (tip: string) => /\bask(ing|ed)?\b.*\b(help|repeat|explain|meaning|means)\b/i.test(tip);
+const isTip = (tip: string) => !isAboutAskingForHelp(tip) && !verdicts.some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
 
 export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | null {
   if (!isRecord(value)) return null;
   const summary = sentence(value.summary, 500);
+  const wasJudged = lines.some((line) => line.isLearner && line.verdict);
   if (!summary) return null;
   const meanings = (Array.isArray(value.meanings) ? value.meanings : []).flatMap((item: unknown) => {
     if (!isRecord(item) || typeof item.number !== 'number') return [];
@@ -41,7 +43,7 @@ export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | 
     const line = isRecord(item) && typeof item.number === 'number' ? lines[item.number - 1] : undefined;
     return isRecord(item) && line?.isLearner && line.verdict === 'natural' ? [sentence(item.text)] : [];
   });
-  return { summary, wentWell: sentences(praise, 3), workOn: sentences(value.work_on, 6).filter(isTip).slice(0, 2), tryNext: sentence(value.try_next), meanings };
+  return { summary, wentWell: sentences(praise, 3), workOn: wasJudged ? sentences(value.work_on, 6).filter(isTip).slice(0, 2) : [], tryNext: [sentence(value.try_next)].find(isTip) ?? '', meanings };
 }
 
 export async function writeReport({ scene: choice, isGoalReached, lines }: ReportRequest): Promise<ReportAnswer> {

@@ -1,6 +1,7 @@
 // How the browser talks to our own server. Keys and outside services stay on the server.
 import type { Voice } from './course.ts';
 import { timeouts } from './settings.ts';
+import { isTalkAnswer } from './talkTypes.ts';
 import type { CheckAnswer, ReportAnswer, ReportRequest, SceneAnswer, TalkAnswer, TalkRequest } from './talkTypes.ts';
 
 /** A request that failed. The message is written for the learner. */
@@ -34,7 +35,7 @@ async function ask<Answer>(path: string, body: Blob | object, isGood: (answer: P
   throw new RequestFailed('The answer got lost on the way.');
 }
 
-export const askTalk = (request: TalkRequest) => ask<TalkAnswer>('talk', request, (answer) => answer.isBlocked === true || ('reply' in answer && typeof answer.reply?.ml === 'string'));
+export const askTalk = (request: TalkRequest) => ask<TalkAnswer>('talk', request, isTalkAnswer);
 export const askScene = (situation: string) => ask<SceneAnswer>('scene', { situation }, (answer) => answer.isBlocked === true || ('scene' in answer && typeof answer.scene?.person === 'string'));
 export const askCheck = (lineId: string, heard: string) => ask<CheckAnswer>('check', { lineId, heard }, (answer) => typeof answer.works === 'boolean');
 export const askReport = (request: ReportRequest) => ask<ReportAnswer>('report', request, (answer) => typeof answer.summary === 'string' && [answer.wentWell, answer.workOn, answer.meanings].every(Array.isArray));

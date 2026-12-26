@@ -30,8 +30,6 @@ Header: `x-goog-api-key`
   "language": "malayalam | mixed | english | none",
   "book_words": "",
   "confused": false,
-  "hard_word": "",
-  "hard_word_meaning": "",
   "verdict": "natural | too_long | too_short | textbook | unclear | english | none",
   "better":   { "ml": "", "ro": "", "en": "" },
   "reply":    { "ml": "", "ro": "", "en": "" },
@@ -43,7 +41,7 @@ Header: `x-goog-api-key`
 }
 ```
 
-`ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning. `words` explains the reply word by word, for "I'm stuck". When `confused` is true, `hard_word` is the word the reply explains, and the verdict doesn't count.
+`ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning. `words` explains the reply word by word, for "I'm stuck". When `confused` is true the reply is dropped and EXPLAIN is asked instead: `they_said`, `to_whom` (you, the line), `wants` (explain, go_on, replied) and `say`. A clear call for help, and everything said during the help, goes to EXPLAIN first. It answers in about 0.3 to 0.6 s.
 
 **Filling the blanks in `prompts/ooru-prompt.md`.** A call sends the VOICE and CALL parts. A typed situation sends only SCENE. `reference/prompt.js` does all of this already.
 
@@ -56,7 +54,7 @@ Header: `x-goog-api-key`
 | `{style_lines}` | Up to ten lines (`ml`) from the related modules |
 | `{stiff_lines}` | Up to five `textbook` lines from the same modules |
 | `{known_words}` | Lines the learner has finished, and in a stage call every line of that stage (`ml`), up to 80 |
-| `{last_line}` `{new_words}` | Only in FILLINGS: what the AI said before the learner got lost, and the untaught words in a reply |
+| `{new_words}` | Only in FILLINGS: the untaught words in a reply |
 | `{missed_words}` | Up to three from My words |
 | `{already_said}` | What the AI has said in this call, up to twenty lines |
 | `{last_openings}` | The AI's first line in the last three calls |
@@ -102,7 +100,7 @@ Header: `api-subscription-key`
 - The sound is in `audios`, a list of base64 strings. Decode and join them.
 - Send Malayalam script, not English letters.
 - Use `pace` 0.75 for the slow speaker.
-- **v4 Flash has four voices made for Malayalam:** `anagha_ml_companion`, `nimisha_ml_companion`, `midhun_ml_companion` and `sreejith_ml_customer`. Aakash picked anagha and sreejith by ear on 26 December. They also speak the English line at the end of a failed call. A v3 speaker name doesn't work on v4.
+- **v4 Flash has four voices made for Malayalam:** `anagha_ml_companion`, `nimisha_ml_companion`, `midhun_ml_companion` and `sreejith_ml_customer`. Aakash picked anagha and sreejith by ear on 26 December. They also speak the English line at the end of a failed call and the English explanations. For English with Malayalam words in it, send `en-IN`: Saaras heard those words back better than with `ml-IN`. A v3 speaker name doesn't work on v4.
 - Docs: https://docs.sarvam.ai/api-reference/text-to-speech/convert
 
 ## Mic tips

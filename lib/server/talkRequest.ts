@@ -23,17 +23,23 @@ function oneOf<const Options extends readonly string[]>(value: unknown, options:
 }
 
 export function readTalkRequest(body: Record<string, unknown>): TalkRequest {
-  if (!Array.isArray(body.log) || body.log.length > 120) throw new BadRequest('The call so far is not in the right shape.');
   const { turnsLeft } = body;
   if (typeof turnsLeft !== 'number' || !Number.isInteger(turnsLeft) || turnsLeft < 0 || turnsLeft > 12) throw new BadRequest('Turns left is not in the right shape.');
+  const readTalkLines = (value: unknown, longest: number) => {
+    if (!Array.isArray(value) || value.length > 120) throw new BadRequest('The call so far is not in the right shape.');
+    return value.map((line: unknown) => {
+      if (!isRecord(line) || typeof line.isLearner !== 'boolean') throw new BadRequest('The call so far is not in the right shape.');
+      return { isLearner: line.isLearner, text: readText(line.text, 'A line', longest) };
+    });
+  };
   return {
     turnId: readText(body.turnId, 'The turn id', 60),
     scene: readChoice(body.scene),
     twist: typeof body.twist === 'string' ? body.twist.slice(0, 160) : '',
-    log: body.log.map((line: unknown) => {
-      if (!isRecord(line) || typeof line.isLearner !== 'boolean') throw new BadRequest('The call so far is not in the right shape.');
-      return { isLearner: line.isLearner, text: readText(line.text, 'A line', inputLimits.spokenCharacters) };
-    }),
+    log: readTalkLines(body.log, inputLimits.spokenCharacters),
+    lastMeaning: typeof body.lastMeaning === 'string' ? body.lastMeaning.slice(0, 300) : '',
+    couldSay: (Array.isArray(body.couldSay) ? body.couldSay : []).slice(0, 3).flatMap((line: unknown) => (isRecord(line) && typeof line.ml === 'string' && typeof line.en === 'string' ? [{ ml: line.ml.slice(0, 200), en: line.en.slice(0, 200) }] : [])),
+    helpTalk: body.helpTalk === null || body.helpTalk === undefined ? null : readTalkLines(body.helpTalk, inputLimits.explainedCharacters),
     learnerLine: body.learnerLine === null ? null : readText(body.learnerLine, 'Your line', inputLimits.spokenCharacters),
     stage: oneOf(body.stage, ['opening', 'middle', 'closing', 'last'], 'The stage'),
     turnsLeft,

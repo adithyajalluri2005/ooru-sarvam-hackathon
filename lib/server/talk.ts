@@ -1,12 +1,12 @@
 // The brain: one turn of a call, a typed situation turned into a scene, and the lesson mic check.
-import { lineById, modulesFor, modulesUpTo, sceneById, stageCalls, sceneFromOwn, type CourseLine, type Line, type OwnScene } from '../course.ts';
+import { lineById, modulesFor, modulesUpTo, sceneById, shallWeGo, stageCalls, sceneFromOwn, type CourseLine, type Line, type OwnScene } from '../course.ts';
 import { isMalayalamScript, toManglish } from '../manglish.ts';
 import { verdicts } from '../patience.ts';
 import { likeness } from '../similar.ts';
-import type { CheckAnswer, SceneAnswer, TalkAnswer, TalkRequest } from '../talkTypes.ts';
+import type { CheckAnswer, HelpAnswer, ReplyAnswer, SceneAnswer, TalkAnswer, TalkRequest } from '../talkTypes.ts';
 import { talkRules } from '../settings.ts';
-import { newAllowance, think } from './gemini.ts';
-import { askAgain, checkPrompt, scenePrompt, talkPrompt, type AgainReason, type Question } from './prompt.ts';
+import { newAllowance, think, type Allowance } from './gemini.ts';
+import { askAgain, checkPrompt, explainPrompt, scenePrompt, talkPrompt, type AgainReason, type Question } from './prompt.ts';
 
 const text = { type: 'string' };
 const shapeOf = (properties: Record<string, object>) => ({ type: 'object', properties, required: Object.keys(properties) });
@@ -14,8 +14,6 @@ const lineShape = shapeOf({ ml: text, ro: text, en: text });
 export const talkShape = shapeOf({
   // These two come first on purpose: naming them makes the AI look at the learner's line before it judges.
   language: { type: 'string', enum: ['malayalam', 'mixed', 'english', 'none'] }, book_words: text, confused: { type: 'boolean' }, 
-  // Two plain texts, not a line: with an object here Sarvam got stuck writing blank space whenever nobody was lost.
-  hard_word: text, hard_word_meaning: text,
   verdict: { type: 'string', enum: verdicts }, better: lineShape, reply: lineShape, words: { type: 'array', items: lineShape }, new_word: lineShape,
   suggestions: { type: 'array', items: lineShape }, done: { type: 'boolean' }, blocked: { type: 'boolean' },
 });
@@ -51,7 +49,10 @@ function readLine(value: unknown): Line | null {
   return { ml, ro: manglishOf(ml, words(value.ro, 260)), en: words(value.en, 260) };
 }
 
-export function readTalk(value: unknown): TalkAnswer | null {
+/** What the AI answered, plus whether it thinks the learner is lost. */
+type Judged = { isBlocked: true } | (ReplyAnswer & { isConfused: boolean });
+
+export function readTalk(value: unknown): Judged | null {
   if (!isRecord(value)) return null;
   if (value.blocked === true) return { isBlocked: true };
   const reply = readLine(value.reply);
@@ -65,42 +66,54 @@ export function readTalk(value: unknown): TalkAnswer | null {
   if (!reply || !verdict || !Array.isArray(value.suggestions)) return null;
   const suggestions = value.suggestions.map(readLine).filter((line): line is Line => line !== null).slice(0, 3);
   const replyWords = (Array.isArray(value.words) ? value.words : []).map(readLine).filter((line): line is Line => line !== null && line.en !== '').slice(0, 20);
-  return { isBlocked: false, verdict, isConfused, better: isNatural ? null : readLine(value.better), reply, words: replyWords, hardWord: isConfused ? readLine({ ml: value.hard_word, en: value.hard_word_meaning }) : null, newWord: newWord && newWord.ml.split(' ').length < 3 ? newWord : null, suggestions, isGoalReached: value.done === true };
+  return { isBlocked: false, help: null, verdict, isConfused, better: isNatural ? null : readLine(value.better), reply, words: replyWords, newWord: newWord && newWord.ml.split(' ').length < 3 ? newWord : null, suggestions, isGoalReached: value.done === true };
 }
 
 const nearlyTheSame = 0.85;
 const firstSentence = (line: string) => line.split(/[?.!,]/)[0] ?? line;
 
 /** Clear ways to ask for help. The AI notices the others itself. A long line may only be telling a story about it. */
-const helpWords = /മനസ്സ?ിലായില്ല|ഒന്നൂടെ പറ|പതുക്കെ പറ|എന്താ പറഞ്ഞ|എന്ന് പറഞ്ഞാൽ എന്താ|എന്ന് വെച്ചാൽ എന്താ|അണ്ടർസ്റ്റാൻഡ്|(don.?t|didn.?t) (understand|get|catch)|\bmean(ing)?\b/iu;
-const isAskingForHelp = (line: string) => helpWords.test(line) && line.trim().split(/\s+/).length <= 6;
+const helpWords = /ഒന്നൂടെ പറ|പതുക്കെ പറ|എന്താ പറഞ്ഞ|എന്ന് പറഞ്ഞാൽ എന്താ|എന്ന് വെച്ചാൽ എന്താ|അണ്ടർസ്റ്റാൻഡ്|വാട്ട് ഡസ്|(don.?t|didn.?t) (understand|get|catch)|\bmean(ing)?\b/iu;
+const isAskingForHelp = (line: string) => helpWords.test(line) || (/മനസ്സ?ിലായില്ല/.test(line) && line.trim().split(/\s+/).length <= 6);
 
-type Reply = Extract<TalkAnswer, { isBlocked: false }>;
-/** The explained word must be a Malayalam one that was really said, so a wrong meaning is never taught. */
-function isWordFromTheTalk({ hardWord }: Reply, { log, learnerLine }: TalkRequest): boolean {
-  if (!hardWord) return false;
-  const lastLine = log.findLast((line) => !line.isLearner)?.text ?? '';
-  const wasSaid = scriptWords(`${lastLine} ${learnerLine ?? ''}`).some((word) => scriptWords(hardWord.ml).some((one) => word.slice(0, 3) === one.slice(0, 3)))
-    || (learnerLine ?? '').toLowerCase().includes(hardWord.ro.toLowerCase());
-  return wasSaid && !hardWord.en.split(' ').some((word) => likeness(toManglish(hardWord.ml), word) > 0.6);
-}
-const saysMeaning = ({ hardWord, reply }: Reply) => (hardWord?.en.toLowerCase().match(/[a-z]{2,}/g) ?? []).some((word) => reply.ml.toLowerCase().includes(word));
-const isExplained = (answer: Reply, request: TalkRequest) => isWordFromTheTalk(answer, request) && saysMeaning(answer);
-
-/** The AI named the word and its meaning but forgot to say them, so we put them in front of its question. */
-function withMeaning(answer: Reply, request: TalkRequest): Reply {
-  const { hardWord, reply } = answer;
-  if (!hardWord || saysMeaning(answer) || !isWordFromTheTalk(answer, request)) return answer;
-  const lastSentence = (text: string) => text.match(/[^.?!]+[.?!]*\s*$/)?.[0].trim() ?? text;
-  const meaning = hardWord.en.replace(/[.?!]+$/, '');
-  const start = (word: string) => `${word.replace(/[.?!]+$/, '')}, ${meaning}. `;
-  return { ...answer, reply: { ml: start(hardWord.ml) + lastSentence(reply.ml), ro: start(hardWord.ro) + lastSentence(reply.ro), en: start(hardWord.ro) + lastSentence(reply.en) } };
+// The first two only make the AI think before it chooses.
+const helpShape = shapeOf({ they_said: text, to_whom: { type: 'string', enum: ['you', 'the line'] }, wants: { type: 'string', enum: ['explain', 'go_on', 'replied'] }, say: text });
+type Help = { wants: 'explain'; say: string } | { wants: 'go_on' | 'replied' };
+function readHelp(value: unknown): Help | null {
+  if (!isRecord(value)) return null;
+  if (value.wants === 'go_on' || value.wants === 'replied') return { wants: value.wants };
+  // We add "shall we go?" ourselves, so one from the AI would be said twice.
+  const say = words(value.say, 600).replace(/(\s*(നമുക്ക് )?(പോവാം|പോകാം)[?.!]*)+$/u, '');
+  return value.wants === 'explain' && /[a-z]{2}/i.test(say) && !hasForeignLetters(say) ? { wants: 'explain', say } : null;
 }
 
-function whatIsWrong(answer: TalkAnswer, request: TalkRequest): AgainReason | null {
+const everydayAnswers = ['ആ', 'ഇല്ല', 'വേണം', 'വേണ്ട', 'അതെ', 'ശരി'];
+/** The AI once "explained" a word nobody had said. Any part of an explanation with such a word is left out. */
+function onlyRealWords(say: string, said: string[]): string {
+  const real = [...said, ...everydayAnswers].flatMap(scriptWords);
+  const isReal = (word: string) => real.some((one) => one === word || (word.length > 2 && one.slice(0, 3) === word.slice(0, 3)));
+  return say.split(/(?<=[.,?!])\s+/).filter((part) => scriptWords(part).every(isReal)).join(' ').replace(/,$/, '.');
+}
+
+const goOn: HelpAnswer = { isBlocked: false, help: 'go_on' };
+/** Explains the last line of the talk. Null when the learner isn't asking anything and simply replied to that line. */
+async function explain(request: TalkRequest, allowance: Allowance): Promise<HelpAnswer | null> {
+  const { log, learnerLine, lastMeaning, helpTalk } = request;
+  const index = log.findLastIndex((line) => !line.isLearner);
+  const line = log[index];
+  if (!line || learnerLine === null) return null;
+  const before = log.slice(Math.max(0, index - 3), index).map((one) => `${one.isLearner ? 'Learner' : 'You'}: ${one.text}`);
+  const question = explainPrompt({ line: line.text, meaning: lastMeaning, before, couldSay: request.couldSay, help: helpTalk ?? [], learnerLine });
+  const answer = await think({ name: 'explain', ...question, shape: helpShape, temperature: 0.3 }, readHelp, allowance);
+  if (answer.wants !== 'explain') return answer.wants === 'go_on' ? goOn : null;
+  const real = onlyRealWords(answer.say, [...log.map((one) => one.text), learnerLine, ...(helpTalk ?? []).filter((one) => one.isLearner).map((one) => one.text), ...request.couldSay.map((one) => one.ml)]);
+  const said = `${/[a-z]{2}/i.test(real) || !lastMeaning ? real || answer.say : `It means: ${lastMeaning}`} ${shallWeGo.ml}`;
+  return { isBlocked: false, help: 'explain', said: { ml: said, ro: toManglish(said), en: '' } };
+}
+
+function whatIsWrong(answer: Judged, request: TalkRequest): AgainReason | null {
   if (answer.isBlocked) return null;
   const { ml } = answer.reply;
-  if (answer.isConfused && request.stage !== 'last' && !isExplained(answer, request)) return 'no_meaning';
   if (request.log.some((line) => !line.isLearner && likeness(line.text, ml) > nearlyTheSame)) return 'repeat';
   if (request.stage === 'opening' && request.lastOpenings.some((line) => likeness(firstSentence(line), firstSentence(ml)) > nearlyTheSame)) return 'repeat';
   const isQuestion = ml.includes('?');
@@ -116,8 +129,8 @@ const isSameWord = (one: string, other: string) => one === other || (Math.min(on
 const isEnglishWord = (word: string, meanings: Line[]) => meanings.some((one) => one.ml.includes(word) && likeness(toManglish(word), one.en) > 0.6);
 
 /** The words of a reply that no lesson up to this stage has taught. Only calls at the end of a stage are counted. */
-export function newWordsIn(answer: TalkAnswer, { scene, log, learnerLine }: TalkRequest): string[] {
-  if (answer.isBlocked || answer.isConfused || scene.kind !== 'fixed' || !stageCalls.has(Number(scene.id))) return [];
+export function newWordsIn(answer: { isBlocked: true } | ReplyAnswer, { scene, log, learnerLine }: TalkRequest): string[] {
+  if (answer.isBlocked || scene.kind !== 'fixed' || !stageCalls.has(Number(scene.id))) return [];
   const taught = modulesUpTo(Number(scene.id)).flatMap((one) => [...one.lines, ...one.lookUp, ...one.conversation]).map((line) => line.ml);
   const learnerSaid = [learnerLine ?? '', ...log.filter((line) => line.isLearner).map((line) => line.text)];
   const known = [...new Set([...taught, ...learnerSaid].flatMap(scriptWords))];
@@ -132,9 +145,8 @@ function courseLine(lines: CourseLine[], request: TalkRequest): Line | null {
 }
 
 /** Two slips the AI makes: one English word such as "thanks" is how people talk, and a line that was spoken always has a verdict. */
-function fairVerdict(answer: TalkAnswer, learnerLine: string | null): TalkAnswer {
+function fairVerdict(answer: Judged, learnerLine: string | null): Judged {
   if (answer.isBlocked || answer.isConfused || learnerLine === null) return answer;
-  if (isAskingForHelp(learnerLine)) return { ...answer, verdict: 'none', isConfused: true, better: null };
   if (answer.verdict === 'none') return { ...answer, verdict: 'unclear' };
   const isOneWord = learnerLine.trim().split(/\s+/).length === 1;
   return answer.verdict === 'english' && isOneWord ? { ...answer, verdict: 'natural', better: null } : answer;
@@ -149,7 +161,6 @@ export function questionFor(request: TalkRequest): { question: Question; lines: 
   const styleStep = Math.max(1, Math.floor(lines.length / 10));
   const question = talkPrompt({
     ...scene, twist: request.twist, log: request.log, learnerLine: request.learnerLine,
-    isLost: request.learnerLine !== null && isAskingForHelp(request.learnerLine),
     stage: request.stage, turnsLeft: request.turnsLeft, level: request.level,
     styleLines: lines.filter((_, index) => index % styleStep === 0).map((line) => line.ml),
     stiffLines: lines.flatMap((line) => (line.textbook && line.textbook.ml !== line.ml ? [line.textbook.ml] : [])),
@@ -160,11 +171,25 @@ export function questionFor(request: TalkRequest): { question: Question; lines: 
 }
 
 export async function talk(request: TalkRequest): Promise<TalkAnswer> {
-  const { question, lines } = questionFor(request);
   const allowance = newAllowance();
+  if (request.learnerLine !== null && (request.helpTalk || isAskingForHelp(request.learnerLine))) {
+    const help = await explain(request, allowance);
+    if (help) return help;
+    // They replied to the line itself, so the talk goes on. That is one more question for the AI.
+    if (allowance.extraCalls < 1) return goOn;
+    allowance.extraCalls--;
+  }
+  const { question, lines } = questionFor(request);
   const ask = (which: Question) => think({ name: 'talk', ...which, shape: talkShape, temperature: 0.6 }, readTalk, allowance);
 
   const first = fairVerdict(await ask(question), request.learnerLine);
+  if (!first.isBlocked && first.isConfused) {
+    if (allowance.extraCalls < 1) return goOn;
+    allowance.extraCalls--;
+    return (await explain(request, allowance)) ?? goOn;
+  }
+  // In the middle of the help, only a real answer may move the talk on. Anything else brings the same line back.
+  if (request.helpTalk && !first.isBlocked && (first.verdict === 'english' || first.verdict === 'unclear')) return goOn;
   const problem = whatIsWrong(first, request);
   if (first.isBlocked || !problem) return first;
   let answer = first;
@@ -173,14 +198,13 @@ export async function talk(request: TalkRequest): Promise<TalkAnswer> {
     try {
       const second = await ask(askAgain(question, problem, first.reply.ml, newWordsIn(first, request)));
       // The first look at the learner's line is the fair one: the second question is about the reply.
-      if (!second.isBlocked) answer = { ...second, verdict: first.verdict, isConfused: first.isConfused, better: first.better, isGoalReached: first.isGoalReached || second.isGoalReached };
+      const isEasier = problem !== 'new_words' || newWordsIn(second, request).length < newWordsIn(first, request).length;
+      if (!second.isBlocked && isEasier) answer = { ...second, verdict: first.verdict, better: first.better, isGoalReached: first.isGoalReached || second.isGoalReached };
     } catch (error) {
       console.warn(`talk: the second try failed, so the first reply stays: ${error instanceof Error ? error.message : 'unknown'}`);
     }
   }
-  // Saying it again is fine for someone who is lost. A new course line would lose them more.
   if (answer.isBlocked) return answer;
-  if (answer.isConfused) return withMeaning(answer, request);
   if (whatIsWrong(answer, request) !== 'repeat') return answer;
   const fromCourse = request.stage === 'last' ? null : courseLine(lines, request);
   return fromCourse ? { ...answer, reply: fromCourse, words: [], newWord: null } : answer;

@@ -61,7 +61,7 @@ export function CompareScreen() {
               const answer = result?.state === 'ready' ? result.answer : null;
               return (
                 <div key={thinker} className={`opt ${votes[index] === thinker ? 'ok' : ''}`}>
-                  {!result ? <span>{compareThinkers[thinker]}</span> : result.state === 'waiting' ? <span>Thinking...</span> : result.state === 'failed' || !answer ? <span>No usable answer</span> : answer.isBlocked ? <span>Refused</span> : (
+                  {!result ? <span>{compareThinkers[thinker]}</span> : result.state === 'waiting' ? <span>Thinking...</span> : result.state === 'failed' || !answer ? <span>No usable answer</span> : answer.isBlocked ? <span>Refused</span> : answer.help ? <span>Thought the learner was lost</span> : (
                     <div className="stack">
                       <div><LineText line={answer.reply} /><span>{answer.reply.en}</span></div>
                       <span>Judged: {answer.verdict} · {(result.tookMs / 1000).toFixed(1)} s</span>

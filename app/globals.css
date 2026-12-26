@@ -294,3 +294,4 @@ a.card:hover{border-color:var(--pink)}
   .help li{padding:4px 10px;font-size:14px}
   .help li b{font-size:15px}
 }
+.help .explained{font-size:15px;border-top:2px solid var(--soft);padding-top:8px;max-width:60ch}

@@ -10,6 +10,12 @@ export type TalkRequest = {
   twist: string;
   log: { isLearner: boolean; text: string }[];
   learnerLine: string | null;
+  /** What the other person's last line means, so the help and the screen say the same. */
+  lastMeaning: string;
+  /** The replies the screen offers for that line, for "how do I answer?". */
+  couldSay: { ml: string; en: string }[];
+  /** The help so far about that line, or null when the learner isn't being helped. It's never part of `log`. */
+  helpTalk: { isLearner: boolean; text: string }[] | null;
   stage: 'opening' | 'middle' | 'closing' | 'last';
   turnsLeft: number;
   level: 'easy' | 'normal' | 'quick';
@@ -17,10 +23,20 @@ export type TalkRequest = {
   missedWords: string[];
   lastOpenings: string[];
 };
-export type TalkAnswer =
-  | { isBlocked: true }
-  /** The verdict is "none" when the learner asked for help. `hardWord` is the word the reply explains then. `words` explains the reply word by word. */
-  | { isBlocked: false; verdict: Verdict; isConfused: boolean; hardWord: Line | null; better: Line | null; reply: Line; words: Line[]; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
+/** `words` explains the reply word by word. */
+export type ReplyAnswer = {
+  isBlocked: false; help: null; verdict: Verdict; better: Line | null; reply: Line; words: Line[]; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean;
+};
+/** The learner is lost. "explain" brings what to say about the line, and "go_on" means: say that same line again. */
+export type HelpAnswer = { isBlocked: false; help: 'explain'; said: Line } | { isBlocked: false; help: 'go_on' };
+export type TalkAnswer = { isBlocked: true } | ReplyAnswer | HelpAnswer;
+/** The browser's check that an answer arrived whole. The server tests use it too, so the two can't drift apart. */
+export function isTalkAnswer(answer: Partial<TalkAnswer>): boolean {
+  if (answer.isBlocked !== false) return answer.isBlocked === true;
+  if ('said' in answer) return answer.help === 'explain' && typeof answer.said?.ml === 'string';
+  if ('reply' in answer) return typeof answer.reply?.ml === 'string';
+  return 'help' in answer && answer.help === 'go_on';
+}
 export type SceneAnswer = { isBlocked: true } | { isBlocked: false; scene: OwnScene };
 export type ReportLine = { isLearner: boolean; text: string; verdict: Moment | null; better: string };
 export type ReportRequest = { reportId: string; scene: SceneChoice; isGoalReached: boolean; lines: ReportLine[] };

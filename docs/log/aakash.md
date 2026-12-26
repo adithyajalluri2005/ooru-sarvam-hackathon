@@ -2,6 +2,13 @@
 
 Newest first. Keep the last five. The shape of an entry is in `AGENTS.md` section 4.
 
+### 26 Dec, 10:55 PM · task 6, the help Aakash designed
+Done:      when the learner is lost the talk stops. They ask in any language, the person explains the whole line in English, answers more questions, asks "povaam?", and after "sheri" says the very same line again. The code holds that line. It replaces the one-word help from 10:30 PM
+Checked:   `npm run check` with 47 tests. 14 follow-ups twice each with the real AI, and five whole help talks. In a real browser by voice, at laptop size and at phone size with help off: lost in English and in Malayalam, a word question, "how do I answer?", "sheri", the same line, then a real answer. Patience stayed at 100
+Failed:    the browser refused the new kind of answer while every test passed. Browser and server now share one check, `isTalkAnswer`. Once the AI explained "chatha", a word nobody had said, so the server now leaves such words out
+Careful:   the explanations are the AI's own words and no native speaker has checked them. "povaam?" needs that check too. DECISIONS 11 needs Adithya's yes. Many calls at once hit Sarvam's limit per minute
+Next:      Aakash tries it with a real voice
+
 ### 26 Dec, 10:30 PM · tasks 5, 6 and 7, after Aakash's own calls
 Done:      asking for help in a call works: the person explains one word in English and asks again, at no cost. "I'm stuck" shows the last line word by word, with "Slower" and "I didn't understand". Calls only at the end of a stage. The server limits untaught words there. New voices, picked by ear: anagha and sreejith on `bulbul:v4-flash`, and all lesson lines recorded again. Manglish in calls is spelled by our code, because the AI wrote things like "ponno"
 Checked:   `npm run check` with 42 tests. The help on nine scenes with two ways of asking: 18 of 18 answered with a real word from the talk, and nonsense or English still judged as before. In a real browser with a made-up voice: a stage call to its goodbye, the auto ride with help off, a blocked mic, no internet, a double tap, phone and laptop size, and a full lesson with the new sounds
@@ -29,10 +36,3 @@ Checked:   `npm run check` passes with 32 tests. In a real browser with a made-u
 Failed:    Sarvam judged English lines as natural until the prompt made it name the language first. Port 4190 doesn't open in browsers, use 4200
 Careful:   not live yet, so task 1's own check is open. No person has tried the mic. Task 2's voice picks and ten recordings are open. The limits per visitor are soft: each server copy counts alone. One branch holds all ten tasks. The lesson mic and three-minute calls differ from `AGENTS.md` section 5 and `docs/RULES.md` section 2, which still need both people's yes (DECISIONS 7 and 8)
 Next:      Aakash tries it, picks the AI and voices, then push and go live
-
-### 26 Dec, 7:39 PM · task 0
-Done:      kit copied in word for word, Tamil app in `legacy/`, first workbench removed, app renamed to DesiLingo
-Checked:   `node scripts/check.mjs`: all repo rules hold. `cd legacy && npm test`: 5 pass, 0 fail. `.env` is ignored. No key found in the git history
-Failed:    nothing
-Careful:   Adithya still has to answer `docs/DECISIONS.md` 1 to 8. Aakash chose to start building before that. These PRD features are in no task: landing and level screens, six-question check, share card, progress page, "Check the wording" list. Suggested: the first three in task 4, the rest in task 8. The prototype loads fonts from Google, but `npm run check` must work offline, so the font files go in the repo
-Next:      task 1

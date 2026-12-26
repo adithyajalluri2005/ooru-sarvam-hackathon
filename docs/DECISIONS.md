@@ -34,7 +34,7 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 | 8 | How long is a call? | at least three minutes, then a goodbye, instead of 5 or 10 turns. **Aakash: yes** | short calls didn't feel like a conversation. Changes "The call" in the PRD |
 | 9 | Does the AI write a report after each call? | yes: one extra AI request when a call ends, with no score. **Aakash: yes** | learners want to see what they said and what to work on. Adds a row to the call budget in `docs/RULES.md` section 2 |
 | 10 | Is there a call after every module? | no: one at the end of each of the five stages, plus the five set conversations and your own situation. **Aakash: yes** | in calls after a single module most words had never been taught. Changes L5 in the PRD |
-| 11 | What happens when the learner is lost in a call? | the person explains one word in English and asks again, and it never costs patience. **Aakash: yes** | before, the talk just carried on |
+| 11 | What happens when the learner is lost in a call? | the talk stops, the person explains the whole line in English, answers any more questions, asks "povaam?", and then says the same line again. It never costs patience. **Aakash: this is Aakash's own design** | before, the talk just carried on. Explaining one word and rewording the line wasn't enough |
 | 12 | Which voices? | `bulbul:v4-flash` with anagha and sreejith, both made for Malayalam. **Aakash: yes, by ear** | the v3 voices didn't pronounce Malayalam well |
 
 ## What we kept from the Tamil prototype

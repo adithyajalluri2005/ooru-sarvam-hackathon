@@ -57,6 +57,8 @@ export const inputLimits = {
   soundBytes: 2_000_000,
   jsonBytes: 40_000,
   spokenCharacters: 300,
+  /** An explanation is longer than a line of talk. */
+  explainedCharacters: 700,
   situationCharacters: 400,
 } as const;
 

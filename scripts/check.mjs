@@ -76,10 +76,10 @@ function checkCourse() {
 }
 
 function checkPrompt() {
-  const known = new Set(['time', 'about_to_say', 'new_words', 'last_line', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
+  const known = new Set(['time', 'about_to_say', 'new_words', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
     'missed_words', 'already_said', 'last_openings', 'turns_left', 'stage', 'level']);
   const [sent] = read('prompts/ooru-prompt.md').split('=== NOTES ===');
-  for (const part of ['VOICE', 'CALL', 'SCENE', 'CHECK', 'REPORT', 'FILLINGS']) if (!sent.includes(`=== ${part} ===`)) fail('Prompt', `the ${part} part is missing`);
+  for (const part of ['VOICE', 'CALL', 'SCENE', 'CHECK', 'REPORT', 'EXPLAIN', 'FILLINGS']) if (!sent.includes(`=== ${part} ===`)) fail('Prompt', `the ${part} part is missing`);
   const used = new Set([...sent.matchAll(/\{(\w+)\}/g)].map((match) => match[1]));
   for (const blank of used) if (!known.has(blank)) fail('Prompt', `{${blank}} is a blank nothing fills`);
   for (const blank of known) if (!used.has(blank)) fail('Prompt', `{${blank}} is filled but no longer used`);
