@@ -1,0 +1,110 @@
+import courseFile from '../course/malayalam.json' with { type: 'json' };
+
+/** One line of Malayalam: script, Manglish and meaning. */
+export type Line = { ml: string; ro: string; en: string };
+export type LineKind = 'say' | 'hear';
+export type CourseLine = Line & { id: string; kind: LineKind; note: string; textbook?: { ml: string; ro: string } };
+export type Situation = {
+  q: string;
+  why?: string;
+  right?: string[];
+  wrong?: string[];
+  options?: { ml: string; ro: string }[];
+  answer?: number;
+};
+export type ConversationTurn = Line & { who: 'them' | 'you'; wrong?: string[] };
+export type Tone = 'friend' | 'shop' | 'elder';
+export type Voice = 'male' | 'female';
+export type Face = 'auto' | 'chai' | 'market' | 'anu';
+export type PracticeCall = {
+  person: string; place: string; goal: string; others: string; tone: Tone; voice: Voice; twists: string[];
+};
+export type CourseModule = {
+  id: number; name: string; can: string; pattern: string; task: string;
+  lines: CourseLine[]; lookUp: Line[]; conversation: ConversationTurn[]; situations: Situation[]; practiceCall: PracticeCall;
+};
+export type Assignment = {
+  id: string; name: string; person: string; place: string; goal: string; others: string; tone: Tone; face: Face;
+  twists: string[]; opensAfterModule: number; sampleTalk?: { switchesToEnglish?: string };
+};
+type Stage = { name: string; can: string; modules: number[] };
+type Course = { stages: Stage[]; modules: CourseModule[]; scenes: Assignment[] };
+
+// scripts/check.mjs checks what is inside the file, so the shape can be trusted here.
+const course = courseFile as Course;
+
+export const { stages, modules, scenes: assignments } = course;
+export const lessonsPerModule = 3;
+export const allLines = modules.flatMap((module) => module.lines);
+
+const linesById = new Map(allLines.map((line) => [line.id, line]));
+const modulesById = new Map(modules.map((module) => [module.id, module]));
+
+export function lineById(id: string): CourseLine {
+  const line = linesById.get(id);
+  if (!line) throw new Error(`The course has no line ${id}`);
+  return line;
+}
+
+export const moduleById = (id: number) => modulesById.get(id);
+export const moduleOfLine = (id: string) => Number(id.split('.')[0]);
+
+export const lessonKey = (moduleId: number, part: number) => `${moduleId}-${part}`;
+
+export function isModuleDone(doneLessons: readonly string[], moduleId: number) {
+  return Array.from({ length: lessonsPerModule }, (_, part) => part).every((part) => doneLessons.includes(lessonKey(moduleId, part)));
+}
+
+export function nextLesson(doneLessons: readonly string[], fromModule = 1) {
+  for (const courseModule of modules) {
+    if (courseModule.id < fromModule) continue;
+    for (let part = 0; part < lessonsPerModule; part++) {
+      if (!doneLessons.includes(lessonKey(courseModule.id, part))) return { module: courseModule, part };
+    }
+  }
+  return null;
+}
+
+export const isAssignmentOpen = (assignment: Assignment, doneLessons: readonly string[], isEverythingOpen: boolean) =>
+  isEverythingOpen || isModuleDone(doneLessons, assignment.opensAfterModule);
+
+export const firstName = (person: string) => person.split(',')[0] ?? person;
+
+export function faceOf(practice: PracticeCall): Face {
+  if (practice.voice === 'male') return /auto|driver|conductor/.test(practice.person) ? 'auto' : 'chai';
+  return practice.tone === 'friend' ? 'anu' : 'market';
+}
+
+export const voiceOfFace = (face: Face): Voice => (face === 'auto' || face === 'chai' ? 'male' : 'female');
+
+/** What a call needs to know about who the learner meets. */
+export type Scene = Pick<PracticeCall, 'person' | 'place' | 'goal' | 'others' | 'tone' | 'twists'> & {
+  /** A module number, an assignment id, or "own". */
+  id: string; name: string; face: Face; voice: Voice; isPractice: boolean; switchesToEnglish: string;
+};
+const englishGoodbye = "Okay, okay. Let's just speak in English.";
+
+/** The scene behind /call/3 or /call/auto. */
+export function sceneById(id: string): Scene | null {
+  const courseModule = modulesById.get(Number(id));
+  if (courseModule) {
+    const { practiceCall } = courseModule;
+    return { ...practiceCall, id, name: `${courseModule.name}: practice call`, face: faceOf(practiceCall), isPractice: true, switchesToEnglish: englishGoodbye };
+  }
+  const assignment = assignments.find((one) => one.id === id);
+  if (!assignment) return null;
+  const { name, person, place, goal, others, tone, twists, face } = assignment;
+  return { id, name, person, place, goal, others, tone, twists, face, voice: voiceOfFace(face), isPractice: false, switchesToEnglish: assignment.sampleTalk?.switchesToEnglish ?? englishGoodbye };
+}
+
+export type OwnScene = Pick<PracticeCall, 'person' | 'place' | 'goal' | 'others' | 'tone' | 'voice' | 'twists'>;
+export const sceneFromOwn = (own: OwnScene): Scene => ({
+  ...own, id: 'own', name: 'Your own situation', face: faceOf(own), isPractice: false, switchesToEnglish: englishGoodbye,
+});
+
+/** The modules a scene leans on for wording. */
+export const modulesFor = (sceneId: string) => {
+  const isModule = modulesById.has(Number(sceneId));
+  const last = isModule ? Number(sceneId) : (assignments.find((one) => one.id === sceneId)?.opensAfterModule ?? 28);
+  return modules.filter((one) => one.id <= last && one.id > last - (isModule ? 1 : 2));
+};

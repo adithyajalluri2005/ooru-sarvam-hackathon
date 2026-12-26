@@ -1,0 +1,52 @@
+// How the browser talks to our own server. Keys and outside services stay on the server.
+import type { Voice } from './course.ts';
+import { timeouts } from './settings.ts';
+import type { CheckAnswer, SceneAnswer, TalkAnswer, TalkRequest } from './talkTypes.ts';
+
+/** A request that failed. The message is written for the learner. */
+export class RequestFailed extends Error {}
+
+async function send(path: string, body: Blob | object): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/${path}`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(timeouts.browserMs),
+      headers: { 'Content-Type': body instanceof Blob ? body.type : 'application/json' },
+      body: body instanceof Blob ? body : JSON.stringify(body),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'TimeoutError') throw new RequestFailed('That took too long.');
+    throw new RequestFailed(navigator.onLine ? "I can't reach DesiLingo right now." : "You're offline.");
+  }
+  if (response.ok) return response;
+  throw new RequestFailed(response.status === 429 ? 'Too many requests just now. Wait a minute, then try again.' : 'The line dropped for a moment.');
+}
+
+async function ask<Answer>(path: string, body: Blob | object, isGood: (answer: Partial<Answer>) => boolean): Promise<Answer> {
+  const response = await send(path, body);
+  try {
+    const answer = (await response.json()) as Partial<Answer>;
+    if (isGood(answer)) return answer as Answer;
+  } catch (error) {
+    console.warn(`${path}: the answer was not JSON`, error);
+  }
+  throw new RequestFailed('The answer got lost on the way.');
+}
+
+export const askTalk = (request: TalkRequest) => ask<TalkAnswer>('talk', request, (answer) => answer.isBlocked === true || ('reply' in answer && typeof answer.reply?.ml === 'string'));
+export const askScene = (situation: string) => ask<SceneAnswer>('scene', { situation }, (answer) => answer.isBlocked === true || ('scene' in answer && typeof answer.scene?.person === 'string'));
+export const askCheck = (lineId: string, heard: string) => ask<CheckAnswer>('check', { lineId, heard }, (answer) => typeof answer.works === 'boolean');
+export const askHear = async (sound: Blob) => (await ask<{ text: string }>('hear', sound, (answer) => typeof answer.text === 'string')).text;
+
+/** Returns an address the player can use. A line we already made is reused. */
+const made = new Map<string, Promise<string>>();
+export function askSpeak(text: string, voice: Voice, isEnglish = false): Promise<string> {
+  const name = JSON.stringify([text, voice, isEnglish]);
+  const before = made.get(name);
+  if (before) return before;
+  const address = send('speak', { text, voice, isEnglish }).then(async (response) => URL.createObjectURL(await response.blob()));
+  made.set(name, address);
+  address.catch(() => made.delete(name));
+  return address;
+}

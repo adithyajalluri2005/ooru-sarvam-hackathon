@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { assignments, isAssignmentOpen, isModuleDone, modules, nextLesson, stages } from '../lib/course.ts';
+import { freshProgress, readProgress, withMissedWord, withRightAnswer } from '../lib/progress.ts';
+
+const word = { ml: 'വേണ്ട', ro: 'venda', en: "I don't want it" };
+
+test('the course has 35 modules in five stages', () => {
+  assert.equal(modules.length, 35);
+  assert.equal(stages.length, 5);
+  assert.equal(stages.flatMap((stage) => stage.modules).length, 35);
+});
+
+test('a module is done after its three lessons, and opens its assignment', () => {
+  const auto = assignments.find((scene) => scene.id === 'auto');
+  assert.ok(auto);
+  assert.equal(isModuleDone(['4-0', '4-1'], 4), false);
+  assert.equal(isAssignmentOpen(auto, ['4-0', '4-1'], false), false);
+  assert.equal(isAssignmentOpen(auto, ['4-0', '4-1', '4-2'], false), true);
+  assert.equal(isAssignmentOpen(auto, [], true), true);
+  assert.deepEqual([nextLesson(['1-0'])?.module.id, nextLesson(['1-0'])?.part], [1, 1]);
+});
+
+test('a missed word leaves after two right answers in a row, and a miss starts the count again', () => {
+  let progress = withMissedWord(freshProgress, word, 'missed');
+  progress = withRightAnswer(progress, word.ml);
+  assert.equal(progress.words.length, 1);
+  progress = withMissedWord(progress, word, 'missed again');
+  progress = withRightAnswer(progress, word.ml);
+  assert.equal(progress.words.length, 1);
+  assert.equal(withRightAnswer(progress, word.ml).words.length, 0);
+});
+
+test('saved progress survives a reload, and broken parts are dropped', () => {
+  const progress = { ...withMissedWord(freshProgress, word, 'missed'), doneLessons: ['2-0'], longestTalkMs: 90_000 };
+  assert.deepEqual(readProgress(JSON.stringify(progress)), progress);
+  assert.deepEqual(readProgress(null), freshProgress);
+  assert.deepEqual(readProgress('{"doneLessons":[1,"2-0"],"words":[{"ml":3}],"longestTalkMs":"x"}'), { ...freshProgress, doneLessons: ['2-0'] });
+  assert.throws(() => readProgress('{broken'));
+});

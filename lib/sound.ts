@@ -1,0 +1,42 @@
+// The one place that plays sound. One player, so two lines never talk over each other.
+import type { Voice } from './course.ts';
+import { soundFileName, type Speed } from './soundFiles.ts';
+
+export type HowItEnded = 'ended' | 'stopped' | 'failed';
+const silentSound = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let player: HTMLAudioElement | null = null;
+let finish: ((how: HowItEnded) => void) | null = null;
+
+export function stopSound() {
+  finish?.('stopped');
+  player?.pause();
+}
+
+/** Phones keep sound blocked until a tap starts it once. Call this inside a click. */
+export function unlockSound() {
+  stopSound();
+  player ??= new Audio();
+  player.src = silentSound;
+  player.play().catch((error: unknown) => console.warn('Sound is still blocked', error));
+}
+
+export function playSound(url: string): Promise<HowItEnded> {
+  stopSound();
+  const audio = (player ??= new Audio());
+  return new Promise((resolve) => {
+    const done = (how: HowItEnded) => {
+      if (finish !== done) return;
+      finish = null;
+      audio.onended = audio.onerror = null;
+      resolve(how);
+    };
+    finish = done;
+    audio.onended = () => done('ended');
+    audio.onerror = () => done('failed');
+    audio.src = url;
+    audio.play().catch(() => done('failed'));
+  });
+}
+
+/** Plays a recorded course line. */
+export const playLine = (ml: string, voice: Voice = 'female', speed: Speed = 'normal') => playSound(`/sound/${soundFileName({ ml, voice }, speed)}`);

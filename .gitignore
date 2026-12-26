@@ -21,3 +21,6 @@ recordings
 feedback_record.jsonl
 init_report.json
 outputs
+
+# TypeScript cache
+*.tsbuildinfo
