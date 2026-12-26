@@ -88,6 +88,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | T3 | Your own situation: type it, check the scene the AI made, start |
 | T5 | Help off: a patience meter. At zero the local switches to English and the call ends |
 | R1 | Result page: goal reached or not, how long you lasted, up to three better lines |
+| R4 | A short AI report after each call: what went well, what to practise, what to try next, and the full talk in Manglish, Malayalam and English |
 | R3 | My words: missed and saved words as quiz cards, and used in the next call |
 | E1 | "Skip to a conversation" button, so judges can reach a call in one click |
 
@@ -117,7 +118,7 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 | Talk | The assignments and "your own situation" |
 | Call setup | Who you'll meet, your goal, who else is there, help on or off |
 | Call | The person's face, who is talking, patience, and five buttons: mute, say again, text, I'm stuck, end |
-| Result | Time, better lines, new words to save, try again |
+| Result | Time, better lines, new words to save, try again, the report and the full talk |
 | My words | Cards to practise |
 | Me | Progress and settings |
 
@@ -128,7 +129,7 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 - It feels like a phone call. **No chat window and no text box.**
 - The AI speaks first. The learner just talks, and it hears when they stop.
 - "Text" shows what the person just said. "I'm stuck" shows three lines the learner could say.
-- Corrections never interrupt the talk. With help on, a small note shows the better line. The full talk waits on the result page.
+- Corrections never interrupt the talk. With help on, a small note shows the better line. The report and the full talk wait on the result page.
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
 - If the mic doesn't work, the learner taps the line they'd say.
 - A call lasts at least three minutes, even if the goal is reached early. Then there are up to two more turns to reach the goal, and a goodbye.

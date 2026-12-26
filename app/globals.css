@@ -275,3 +275,6 @@ a.card:hover{border-color:var(--pink)}
   .lines button{padding:6px 16px}
 }
 .call:has(.lines) .av{width:clamp(72px,11vh,130px)}
+.said-note{font-size:15px;margin-top:6px}
+.pg .bub{max-width:760px}
+.pg .bub.me{justify-self:end}

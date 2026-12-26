@@ -29,6 +29,8 @@ export const call = {
   /** With help on, the mic switches itself off after this many silences in a row. */
   silencesBeforeMute: 3,
   linesOfMemory: 24,
+  /** The report looks at the last lines of a long call. */
+  linesInReport: 60,
 } as const;
 
 export const mic = {
@@ -39,7 +41,7 @@ export const mic = {
   silenceMs: 8_000,
 } as const;
 
-export const timeouts = { hearMs: 12_000, thinkMs: 9_000, speakMs: 12_000, turnMs: 20_000, browserMs: 28_000 } as const;
+export const timeouts = { hearMs: 12_000, thinkMs: 9_000, speakMs: 12_000, turnMs: 20_000, reportMs: 15_000, browserMs: 28_000 } as const;
 
 export const inputLimits = {
   soundBytes: 2_000_000,

@@ -1,6 +1,6 @@
 // What the browser and the server say to each other. Both sides import these.
 import type { Line, OwnScene } from './course.ts';
-import type { Verdict } from './patience.ts';
+import type { Moment, Verdict } from './patience.ts';
 
 export type SceneChoice = { kind: 'fixed'; id: string } | { kind: 'own'; scene: OwnScene };
 export type TalkRequest = {
@@ -21,4 +21,8 @@ export type TalkAnswer =
   | { isBlocked: true }
   | { isBlocked: false; verdict: Verdict; better: Line | null; reply: Line; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
 export type SceneAnswer = { isBlocked: true } | { isBlocked: false; scene: OwnScene };
+export type ReportLine = { isLearner: boolean; text: string; verdict: Moment | null; better: string };
+export type ReportRequest = { reportId: string; scene: SceneChoice; isGoalReached: boolean; lines: ReportLine[] };
+/** `meanings` holds the English for the learner's lines, by their place in the call. */
+export type ReportAnswer = { summary: string; wentWell: string[]; workOn: string[]; tryNext: string; meanings: { index: number; en: string }[] };
 export type CheckAnswer = { works: boolean; meaning: string; ro: string };

@@ -9,6 +9,7 @@ import { askSpeak, RequestFailed } from '@/lib/api';
 import type { CallSession, Ending } from '@/lib/callSession';
 import { firstName, type Line } from '@/lib/course';
 import { verdictNames } from '@/lib/patience';
+import { CallReport } from './CallReport';
 import { changeProgress, useProgress, withMissedWord } from '@/lib/progress';
 import { playSound } from '@/lib/sound';
 
@@ -71,18 +72,13 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
               </div>
             </>
           ) : null}
-          <details className="tr">
-            <summary>What you both said</summary>
-            {lines.map(({ isLearner, line }, index) => (
-              <p key={index}><b>{isLearner ? 'You' : name}:</b> {line.ro || line.ml}{line.ro && line.ro !== line.ml ? <span className="dim"> · <span lang="ml">{line.ml}</span></span> : null}{line.en ? <span className="dim">, {line.en}</span> : null}</p>
-            ))}
-          </details>
           <div className="acts">
             <button className="btn" onClick={onAgain}>Try again</button>
             {progress.words.length ? <Link className="btn alt" href="/words">Practise my words</Link> : null}
           </div>
         </div>
       </div>
+      <CallReport session={session} />
     </div>
   );
 }

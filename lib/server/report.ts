@@ -1,0 +1,51 @@
+// The report after a call: what went well, what to practise, and what each of the learner's lines meant.
+import { sceneById } from '../course.ts';
+import { toManglish } from '../manglish.ts';
+import { timeouts } from '../settings.ts';
+import type { ReportAnswer, ReportLine, ReportRequest } from '../talkTypes.ts';
+import { think } from './gemini.ts';
+import { reportPrompt } from './prompt.ts';
+
+const text = { type: 'string' };
+const texts = { type: 'array', items: text };
+const reportShape = {
+  type: 'object',
+  properties: {
+    summary: text, went_well: { type: 'array', items: { type: 'object', properties: { number: { type: 'integer' }, text }, required: ['number', 'text'] } }, work_on: texts, try_next: text,
+    meanings: { type: 'array', items: { type: 'object', properties: { number: { type: 'integer' }, en: text }, required: ['number', 'en'] } },
+  },
+  required: ['summary', 'went_well', 'work_on', 'try_next', 'meanings'],
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+/** The report is in English and Manglish. Most learners can't read the script, so any that slips in is spelled out. */
+const sentence = (value: unknown, longest = 300) => (typeof value === 'string' ? toManglish(value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim()).slice(0, longest) : '');
+const sentences = (value: unknown, most: number) => (Array.isArray(value) ? value.map((item) => sentence(item)).filter(Boolean).slice(0, most) : []);
+
+export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | null {
+  if (!isRecord(value)) return null;
+  const summary = sentence(value.summary, 500);
+  if (!summary) return null;
+  const meanings = (Array.isArray(value.meanings) ? value.meanings : []).flatMap((item: unknown) => {
+    if (!isRecord(item) || typeof item.number !== 'number') return [];
+    const [index, en] = [item.number - 1, sentence(item.en)];
+    const line = lines[index];
+    return line?.isLearner && line.verdict !== 'unclear' && en ? [{ index, en }] : [];
+  });
+  // Praise only counts when it points at a line that really was natural.
+  const praise = (Array.isArray(value.went_well) ? value.went_well : []).flatMap((item: unknown) => {
+    const line = isRecord(item) && typeof item.number === 'number' ? lines[item.number - 1] : undefined;
+    return isRecord(item) && line?.isLearner && line.verdict === 'natural' ? [sentence(item.text)] : [];
+  });
+  return { summary, wentWell: sentences(praise, 3), workOn: sentences(value.work_on, 2), tryNext: sentence(value.try_next), meanings };
+}
+
+export async function writeReport({ scene: choice, isGoalReached, lines }: ReportRequest): Promise<ReportAnswer> {
+  const scene = choice.kind === 'fixed' ? sceneById(choice.id) : choice.scene;
+  if (!scene) throw new Error('There is no such scene');
+  return think(
+    { name: 'report', ...reportPrompt(scene, isGoalReached, lines), shape: reportShape, temperature: 0.3, timeoutMs: timeouts.reportMs },
+    (value) => readReport(value, lines),
+    { extraCalls: 1, endsAt: Date.now() + 25_000 },
+  );
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, test } from 'node:test';
 import { POST as hearRoute } from '../app/api/hear/route.ts';
+import { POST as reportRoute } from '../app/api/report/route.ts';
 import { POST as speakRoute } from '../app/api/speak/route.ts';
 import { POST as talkRoute } from '../app/api/talk/route.ts';
 import { makeScene, readTalk } from '../lib/server/talk.ts';
@@ -129,6 +130,33 @@ test('a typed situation asks the AI once', async () => {
   const answer = await makeScene('rent');
   assert.equal(answer.isBlocked, false);
   assert.equal(calls.sarvam, 1);
+});
+
+const reportRequest = {
+  scene: { kind: 'fixed', id: '1' }, isGoalReached: true,
+  lines: [{ isLearner: false, text: 'ചായ വേണോ?', verdict: null, better: '' }, { isLearner: true, text: 'നന്ദി', verdict: 'textbook', better: 'thanks' },
+    { isLearner: true, text: 'വേണ്ട', verdict: 'natural', better: '' }, { isLearner: true, text: 'മഴ കസേര', verdict: 'unclear', better: '' }],
+};
+const goodReport = { summary: 'You kept it going.', went_well: [{ number: 2, text: 'Praise for a textbook line' }, { number: 3, text: 'You said venda.' }], work_on: ['Less നന്ദി'], try_next: 'Say "thanks".', meanings: [{ number: 1, en: 'Not theirs' }, { number: 2, en: 'Thank you' }, { number: 4, en: 'Made up' }, { number: 9, en: 'No such line' }] };
+const sendReport = (part: object = {}) => send(reportRoute, JSON.stringify({ ...reportRequest, reportId: `report ${++turn}`, ...part }));
+
+test('a report asks the AI once, even when it is sent twice', async () => {
+  answerWith(goodReport);
+  const [first] = await Promise.all([sendReport({ reportId: 'same' }), sendReport({ reportId: 'same' })]);
+  const report = await first.json();
+  assert.equal(calls.sarvam, 1);
+  assert.deepEqual(report.meanings, [{ index: 1, en: 'Thank you' }], 'only real learner lines get a meaning');
+  assert.deepEqual(report.wentWell, ['You said venda.'], 'praise needs a natural line');
+  assert.deepEqual(report.workOn, ['Less nandi'], 'script is spelled out');
+});
+
+test('a report that fails says so, and a call without the learner costs nothing', async () => {
+  answerWith(503);
+  assert.equal((await sendReport()).status, 502);
+  assert.deepEqual(calls, { sarvam: 1, gemini: 1 });
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  assert.equal((await sendReport({ lines: reportRequest.lines.slice(0, 1) })).status, 400);
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
 });
 
 test('bad input is refused before it costs anything', async () => {

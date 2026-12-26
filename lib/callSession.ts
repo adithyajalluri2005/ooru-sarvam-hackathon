@@ -6,7 +6,7 @@ import { patienceAfter, type Moment } from './patience.ts';
 import type { Heard, Recording } from './recorder.ts';
 import { call, patience as patienceRules } from './settings.ts';
 import type { HowItEnded } from './sound.ts';
-import type { SceneChoice, TalkAnswer, TalkRequest } from './talkTypes.ts';
+import type { ReportRequest, SceneChoice, TalkAnswer, TalkRequest } from './talkTypes.ts';
 
 export type CallTools = {
   talk: (request: TalkRequest) => Promise<TalkAnswer>;
@@ -91,6 +91,19 @@ export class CallSession {
     this.listeners.forEach((tell) => tell());
   }
 
+  private get sceneChoice(): SceneChoice {
+    const { scene } = this.settings;
+    return scene.id === 'own' ? { kind: 'own', scene } : { kind: 'fixed', id: scene.id };
+  }
+
+  /** Everything the report needs, or null when the learner never spoke. `firstLine` is where a long call was cut. */
+  makeReportRequest(): { request: ReportRequest; firstLine: number } | null {
+    const firstLine = Math.max(0, this.state.lines.length - call.linesInReport);
+    const lines = this.state.lines.slice(firstLine).map(({ isLearner, line, verdict, better }) => ({ isLearner, text: line.ml, verdict: verdict ?? null, better: better?.ro ?? '' }));
+    if (!lines.some((line) => line.isLearner)) return null;
+    return { request: { reportId: this.tools.newId(), scene: this.sceneChoice, isGoalReached: this.state.isGoalReached, lines }, firstLine };
+  }
+
   private get learnerTurns() {
     return this.state.lines.filter((line) => line.isLearner).length;
   }
@@ -159,14 +172,12 @@ export class CallSession {
 
   private makeRequest(learnerLine: string | null): TalkRequest {
     const { settings, state } = this;
-    const { scene } = settings;
     const verdictsSoFar = state.lines.flatMap((line) => (line.verdict ? [line.verdict === 'natural'] : []));
     const lastTwoWeak = verdictsSoFar.length > 1 && verdictsSoFar.slice(-2).every((isGood) => !isGood);
     const lastThreeGood = verdictsSoFar.length > 2 && verdictsSoFar.slice(-3).every(Boolean);
     const past = learnerLine === null ? state.lines : state.lines.slice(0, -1);
-    const choice: SceneChoice = scene.id === 'own' ? { kind: 'own', scene } : { kind: 'fixed', id: scene.id };
     return {
-      turnId: this.tools.newId(), scene: choice, twist: settings.twist, learnerLine,
+      turnId: this.tools.newId(), scene: this.sceneChoice, twist: settings.twist, learnerLine,
       log: past.map(({ isLearner, line }) => ({ isLearner, text: line.ml })).slice(-100),
       level: lastTwoWeak ? 'easy' : lastThreeGood ? 'quick' : 'normal',
       knownLines: settings.knownLines, missedWords: settings.missedWords, lastOpenings: settings.lastOpenings,

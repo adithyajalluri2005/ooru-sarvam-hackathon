@@ -32,6 +32,7 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 | 6 | Is the app called Ooru or DesiLingo? | pick one before task 1, because it is on every screen. **Aakash: DesiLingo** | |
 | 7 | When someone says a line aloud in a lesson and it means something else, may the app say so? | yes: say what was heard and what it means, and never block the learner. **Aakash: yes** | "Everyone says it a bit differently" for a wrong word felt broken when Aakash tried it. Changes `AGENTS.md` section 5 and the PRD's three rules |
 | 8 | How long is a call? | at least three minutes, then a goodbye, instead of 5 or 10 turns. **Aakash: yes** | short calls didn't feel like a conversation. Changes "The call" in the PRD |
+| 9 | Does the AI write a report after each call? | yes: one extra AI request when a call ends, with no score. **Aakash: yes** | learners want to see what they said and what to work on. Adds a row to the call budget in `docs/RULES.md` section 2 |
 
 ## What we kept from the Tamil prototype
 

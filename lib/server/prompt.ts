@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Tone } from '../course.ts';
+import type { ReportLine } from '../talkTypes.ts';
 import { call } from '../settings.ts';
 
 export const promptFile = readFileSync(join(process.cwd(), 'prompts/ooru-prompt.md'), 'utf8');
@@ -86,3 +87,12 @@ export const checkPrompt = (line: { ml: string; en: string }, heard: string): Qu
   system: part('CHECK'),
   user: `The line: ${line.ml}\nIt means: ${line.en}\n<heard>${plain(heard, 300)}</heard>`,
 });
+
+export function reportPrompt(scene: { person: string; goal: string }, isGoalReached: boolean, lines: ReportLine[]): Question {
+  const talk = lines.map((line, index) => {
+    const notes = line.isLearner && line.verdict ? ` [${line.verdict}${line.better ? `, better: ${plain(line.better, 200)}` : ''}]` : '';
+    return `${index + 1}. ${line.isLearner ? 'Learner' : 'Local'}: ${plain(line.text, 300)}${notes}`;
+  });
+  const facts = `They talked to: ${plain(scene.person, 120)}\nTheir goal: ${plain(scene.goal, 200)}\nGoal reached: ${isGoalReached ? 'yes' : 'no'}`;
+  return { system: part('REPORT'), user: `${facts}\n<call>\n${talk.join('\n')}\n</call>` };
+}

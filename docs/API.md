@@ -67,6 +67,8 @@ Header: `x-goog-api-key`
 
 Put the learner's words inside `<learner>` tags, and remove any `<` or `>` from them first.
 
+**What `/api/report` must get back:** `summary`, `went_well` (line number and text), `work_on`, `try_next`, `meanings` (line number and English). The server drops praise for a line that wasn't natural and meanings for an unclear line. A test on 26 December took about 0.9 s.
+
 **What `/api/scene` must get back:** `person`, `place`, `goal`, `others`, `tone` (friend, elder, shop), `voice` (male, female), `twists` (three), `blocked`. The learner's text goes inside `<situation>` tags.
 
 ## Sarvam Saaras: hearing

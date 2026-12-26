@@ -46,7 +46,7 @@ export async function think<Answer>(ask: Ask, read: (answer: unknown) => Answer 
   const attempt = async (thinker: Thinker) => {
     const timeLeftMs = allowance.endsAt - Date.now();
     if (timeLeftMs < 500) throw new Error('No time left for another try');
-    const text = await thinker(ask, Math.min(timeouts.thinkMs, timeLeftMs));
+    const text = await thinker(ask, Math.min(ask.timeoutMs ?? timeouts.thinkMs, timeLeftMs));
     try {
       const answer = read(JSON.parse(text));
       if (answer !== null) return answer;

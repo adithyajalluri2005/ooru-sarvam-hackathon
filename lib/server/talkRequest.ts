@@ -1,7 +1,8 @@
 // Checks everything the browser sends for one turn of a call.
 import { allLines, sceneById } from '../course.ts';
-import { inputLimits } from '../settings.ts';
-import type { SceneChoice, TalkRequest } from '../talkTypes.ts';
+import { verdictNames, type Moment } from '../patience.ts';
+import { call, inputLimits } from '../settings.ts';
+import type { ReportRequest, SceneChoice, TalkRequest } from '../talkTypes.ts';
 import { BadRequest, readText, readTexts } from './route.ts';
 import { readOwnScene } from './talk.ts';
 
@@ -41,6 +42,18 @@ export function readTalkRequest(body: Record<string, unknown>): TalkRequest {
     missedWords: readTexts(body.missedWords, 'Missed words', 3, 260),
     lastOpenings: readTexts(body.lastOpenings, 'Last openings', 3, 260),
   };
+}
+
+export function readReportRequest(body: Record<string, unknown>): ReportRequest {
+  const shape = 'The call is not in the right shape.';
+  if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length > call.linesInReport || typeof body.isGoalReached !== 'boolean') throw new BadRequest(shape);
+  const lines = body.lines.map((line: unknown) => {
+    if (!isRecord(line) || typeof line.isLearner !== 'boolean') throw new BadRequest(shape);
+    const verdict = line.verdict === null ? null : oneOf(line.verdict, Object.keys(verdictNames) as Moment[], 'A verdict');
+    return { isLearner: line.isLearner, verdict, text: readText(line.text, 'A line', inputLimits.spokenCharacters), better: typeof line.better === 'string' ? line.better.slice(0, 200) : '' };
+  });
+  if (!lines.some((line) => line.isLearner)) throw new BadRequest('There is nothing to report on.');
+  return { reportId: readText(body.reportId, 'The report id', 60), scene: readChoice(body.scene), isGoalReached: body.isGoalReached, lines };
 }
 
 /** Remembers recent turns, so one that is sent twice is answered from here and counts once. */

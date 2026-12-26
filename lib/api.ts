@@ -1,7 +1,7 @@
 // How the browser talks to our own server. Keys and outside services stay on the server.
 import type { Voice } from './course.ts';
 import { timeouts } from './settings.ts';
-import type { CheckAnswer, SceneAnswer, TalkAnswer, TalkRequest } from './talkTypes.ts';
+import type { CheckAnswer, ReportAnswer, ReportRequest, SceneAnswer, TalkAnswer, TalkRequest } from './talkTypes.ts';
 
 /** A request that failed. The message is written for the learner. */
 export class RequestFailed extends Error {}
@@ -37,6 +37,7 @@ async function ask<Answer>(path: string, body: Blob | object, isGood: (answer: P
 export const askTalk = (request: TalkRequest) => ask<TalkAnswer>('talk', request, (answer) => answer.isBlocked === true || ('reply' in answer && typeof answer.reply?.ml === 'string'));
 export const askScene = (situation: string) => ask<SceneAnswer>('scene', { situation }, (answer) => answer.isBlocked === true || ('scene' in answer && typeof answer.scene?.person === 'string'));
 export const askCheck = (lineId: string, heard: string) => ask<CheckAnswer>('check', { lineId, heard }, (answer) => typeof answer.works === 'boolean');
+export const askReport = (request: ReportRequest) => ask<ReportAnswer>('report', request, (answer) => typeof answer.summary === 'string' && [answer.wentWell, answer.workOn, answer.meanings].every(Array.isArray));
 export const askHear = async (sound: Blob) => (await ask<{ text: string }>('hear', sound, (answer) => typeof answer.text === 'string')).text;
 
 /** Returns an address the player can use. A line we already made is reused. */

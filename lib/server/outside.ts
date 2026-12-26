@@ -14,4 +14,4 @@ export class OutsideError extends Error {
 }
 
 /** One question for an AI: a prompt, and the shape the JSON answer must have. */
-export type Ask = { name: string; system: string; user: string; shape: object; temperature: number };
+export type Ask = { name: string; system: string; user: string; shape: object; temperature: number; timeoutMs?: number };
