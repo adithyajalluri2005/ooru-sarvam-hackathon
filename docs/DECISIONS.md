@@ -24,12 +24,14 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 
 | # | Question | Suggestion | Why |
 | --- | --- | --- | --- |
-| 1 | Does Malayalam replace the Chennai Tamil prototype? | yes, and keep Tamil runnable in `legacy/` until we submit | one language done well |
-| 2 | Next.js, or the plain Node server in this repo? | Next.js, as the PRD says, reusing the ideas below | it goes live on Vercel easily |
-| 3 | Do these rules replace the Python workbench? | yes | see below |
-| 4 | Who takes which tasks? | the split in `docs/TASKS.md` | fewer collisions |
-| 5 | Stay with Gemini, or move the talk to Sarvam 105B? | start with Gemini. Compare both in task 2 with the same ten lines | judges may score how central Sarvam is. The model sits behind one function, so switching is cheap |
-| 6 | Is the app called Ooru or DesiLingo? | pick one before task 1, because it is on every screen | |
+| 1 | Does Malayalam replace the Chennai Tamil prototype? | yes, and keep Tamil runnable in `legacy/` until we submit. **Aakash: yes** | one language done well |
+| 2 | Next.js, or the plain Node server in this repo? | Next.js, as the PRD says, reusing the ideas below. **Aakash: yes** | it goes live on Vercel easily |
+| 3 | Do these rules replace the Python workbench? | yes. **Aakash: yes** | see below |
+| 4 | Who takes which tasks? | the split in `docs/TASKS.md`. **Aakash: no fixed split. Whoever is free takes the next task** | fewer collisions |
+| 5 | Stay with Gemini, or move the talk to Sarvam 105B? | start with Gemini. Compare both in task 2 with the same ten lines. **Aakash: compare both, then choose** | judges may score how central Sarvam is. The model sits behind one function, so switching is cheap |
+| 6 | Is the app called Ooru or DesiLingo? | pick one before task 1, because it is on every screen. **Aakash: DesiLingo** | |
+| 7 | When someone says a line aloud in a lesson and it means something else, may the app say so? | yes: say what was heard and what it means, and never block the learner. **Aakash: yes** | "Everyone says it a bit differently" for a wrong word felt broken when Aakash tried it. Changes `AGENTS.md` section 5 and the PRD's three rules |
+| 8 | How long is a call? | at least three minutes, then a goodbye, instead of 5 or 10 turns. **Aakash: yes** | short calls didn't feel like a conversation. Changes "The call" in the PRD |
 
 ## What we kept from the Tamil prototype
 

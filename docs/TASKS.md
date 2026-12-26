@@ -8,7 +8,7 @@
 
 | Task | What | Owner | Status |
 | --- | --- | --- | --- |
-| 0 | Set up the shared rules | Aakash | doing |
+| 0 | Set up the shared rules | Aakash | try |
 | 1 | Set up and go live | - | todo |
 | 2 | Prove the three APIs work | - | todo |
 | 3 | The lessons | - | todo |
