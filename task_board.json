@@ -8,5 +8,17 @@
       "node --check public/app.js"
     ],
     "status": "done"
+  },
+  {
+    "id": "T-002",
+    "goal": "Add .env.example and a git-ignored local .env covering the server's environment settings.",
+    "owner": "builder",
+    "acceptance": [
+      "node --env-file=.env.example --check server.mjs",
+      "node --env-file=.env --check server.mjs",
+      "git check-ignore .env",
+      "node --test test/ooru.test.mjs"
+    ],
+    "status": "done"
   }
 ]

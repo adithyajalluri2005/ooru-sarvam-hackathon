@@ -1,8 +1,14 @@
 {
   "schema_version": 1,
   "active_task_id": null,
-  "touched_files": ["game.mjs","server.mjs","public/index.html","public/app.js","public/style.css","chennai.png","test/ooru.test.mjs","package.json","task_board.json","outputs/scope/closed/T-001.json","scripts/init_agent.py","README.md"],
+  "touched_files": [
+    ".env.example",
+    ".env",
+    "task_board.json",
+    "agent_state.json",
+    "outputs/scope/closed/T-002.json"
+  ],
   "assumptions": [],
   "blockers": [],
-  "next_action": "Test three live Sarvam audio missions and collect native wording and audio approvals before publication."
+  "next_action": "Add SARVAM_API_KEY to .env and restart. Test three live Sarvam audio missions and collect native wording and audio approvals before publication."
 }
