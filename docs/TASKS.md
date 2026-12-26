@@ -9,16 +9,16 @@
 | Task | What | Owner | Status |
 | --- | --- | --- | --- |
 | 0 | Set up the shared rules | Aakash | try |
-| 1 | Set up and go live | Aakash | doing |
-| 2 | Prove the three APIs work | - | todo |
-| 3 | The lessons | - | todo |
-| 4 | Sound, mic practice and progress | - | todo |
-| 5 | The brain | - | todo |
-| 6 | The voice call | - | todo |
-| 7 | Practice calls and assignments | - | todo |
-| 8 | Result page and My words | - | todo |
-| 9 | Your own situation | - | todo |
-| 10 | Make it safe and hard to break | - | todo |
+| 1 | Set up and go live | Aakash | try |
+| 2 | Prove the three APIs work | Aakash | try |
+| 3 | The lessons | Aakash | try |
+| 4 | Sound, mic practice and progress | Aakash | try |
+| 5 | The brain | Aakash | try |
+| 6 | The voice call | Aakash | try |
+| 7 | Practice calls and assignments | Aakash | try |
+| 8 | Result page and My words | Aakash | try |
+| 9 | Your own situation | Aakash | try |
+| 10 | Make it safe and hard to break | Aakash | try |
 | 11 | Fix the wording | - | todo |
 | 12 | Submit | - | todo |
 

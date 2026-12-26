@@ -19,6 +19,9 @@ function isFromOurPage(request: Request) {
   return URL.canParse(origin) && new URL(origin).host === request.headers.get('host');
 }
 
+/** True only when the app runs on this laptop and is opened from it. */
+export const isOwnLaptop = (host: string | null) => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host ?? '');
+
 const visitorOf = (request: Request) => request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
 
 export const post = (work: (request: Request) => Promise<Response>) => async (request: Request) => {

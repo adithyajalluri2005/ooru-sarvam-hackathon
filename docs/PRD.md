@@ -28,7 +28,7 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 ## How it works
 
 1. **Learn.** Short tap-and-choose lessons: hear a line, pick the meaning, match pairs, pick a reply that fits.
-2. **Practice call.** Each module ends with a one-minute call that uses its words.
+2. **Practice call.** Each module ends with a call of about three minutes that uses its words.
 3. **Assignments.** Fixed scenes such as an auto ride, a chai shop and a vegetable market. The scene stays the same, the talk is new every time.
 4. **Your own situation.** Type what you need to say in real life. The AI plays the other person.
 
@@ -68,7 +68,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 
 ### Three rules for every exercise
 1. **There's never one perfect sentence.** Everyone speaks their own way. If two options work, both are right, and the app says so.
-2. **Speaking is never marked wrong in a lesson.** If the mic hears something different, say "Everyone says it a bit differently" and carry on.
+2. **Speaking never blocks the learner in a lesson.** The app says what it heard and what that means. If it means something else, it says so, and the learner can try again or carry on. The AI judges the meaning, never the exact words.
 3. **Always show both scripts.** Every Malayalam line appears in Manglish (Malayalam in English letters) first, then in Malayalam script. Most learners can't read Malayalam. This includes calls, results, saved words and what the learner just said.
 
 ## Features
@@ -79,7 +79,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | --- | --- |
 | S1 | Landing page, then "complete beginner" or "I learnt it from books". No sign-up |
 | L1 | New line card in Manglish and Malayalam, with the book version in small, and a speaker at normal and slow speed |
-| L2 | "Say it, if you like": optional mic practice, never marked wrong |
+| L2 | "Say it, if you like": optional mic practice. It says what it heard, and never blocks |
 | L3 | The tap exercises in the table above. A missed one comes back at the end of the lesson |
 | L4 | "What would you say?" and "Which reply fits?", where more than one answer can be right |
 | L5 | A practice call at the end of each module |
@@ -131,7 +131,7 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 - Corrections never interrupt the talk. With help on, a small note shows the better line. The full talk waits on the result page.
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
 - If the mic doesn't work, the learner taps the line they'd say.
-- A call lasts at most ten learner turns, or five in a practice call.
+- A call lasts at least three minutes, even if the goal is reached early. Then there are up to two more turns to reach the goal, and a goodbye.
 
 ### Patience
 
@@ -176,7 +176,7 @@ A line can be casual and still sound like the 90s.
 | Job | Tool |
 | --- | --- |
 | Web app and server | Next.js on Vercel |
-| Runs the conversation | Gemini, using `prompts/ooru-prompt.md` |
+| Runs the conversation | Sarvam 105B, using `prompts/ooru-prompt.md`. Gemini is the backup. One setting in `lib/settings.ts` swaps them |
 | Hears the learner | Sarvam Saaras |
 | Speaks | Sarvam Bulbul |
 | Progress | Saved in the browser |

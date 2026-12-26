@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import { afterEach, beforeEach, test } from 'node:test';
+import { POST as hearRoute } from '../app/api/hear/route.ts';
+import { POST as speakRoute } from '../app/api/speak/route.ts';
+import { POST as talkRoute } from '../app/api/talk/route.ts';
+import { makeScene, readTalk } from '../lib/server/talk.ts';
+
+const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
+const goodReply = { language: 'malayalam', book_words: '', verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
+const request = {
+  turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
+  level: 'normal', knownLines: ['1.1'], missedWords: [], lastOpenings: [],
+};
+type Answer = object | number | 'slow' | 'nonsense';
+const calls: { sarvam: number; gemini: number } = { sarvam: 0, gemini: 0 };
+const madeUp = 'pretend-only';
+const realFetch = globalThis.fetch;
+const realWarn = console.warn;
+const realError = console.error;
+let printed: string[] = [];
+
+/** A pretend internet. Each AI question gets the next answer; the last one repeats. */
+function answerWith(...answers: Answer[]) {
+  let index = 0;
+  globalThis.fetch = async (address, options) => {
+    const isGemini = String(address).includes('google');
+    calls[isGemini ? 'gemini' : 'sarvam']++;
+    if (String(address).endsWith('speech-to-text')) return Response.json({ transcript: 'വേണ്ട' });
+    if (String(address).endsWith('text-to-speech')) return Response.json({ audios: [Buffer.from('sound').toString('base64')] });
+    const answer = answers[Math.min(index++, answers.length - 1)];
+    if (typeof answer === 'number') return new Response('down', { status: answer });
+    if (answer === 'slow') throw new DOMException('Too slow', 'TimeoutError');
+    assert.ok(options?.signal, 'every outside call has a time limit');
+    const text = answer === 'nonsense' ? 'I think...' : JSON.stringify(answer);
+    return Response.json(isGemini ? { candidates: [{ content: { parts: [{ text }] } }] } : { choices: [{ message: { content: text } }] });
+  };
+}
+const send = (route: (request: Request) => Promise<Response>, body: BodyInit, headers: Record<string, string> = {}) =>
+  route(new Request('http://localhost/api/x', { method: 'POST', body, headers: { host: 'localhost', ...headers } }));
+let turn = 0;
+const sendTalk = (part: object = {}) => send(talkRoute, JSON.stringify({ ...request, turnId: `turn ${++turn}`, ...part }));
+
+beforeEach(() => {
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  process.env.SARVAM_API_KEY = madeUp;
+  process.env.GEMINI_API_KEY = madeUp;
+  printed = [];
+  console.warn = console.error = (...words: unknown[]) => { printed.push(words.join(' ')); };
+});
+afterEach(() => {
+  globalThis.fetch = realFetch;
+  console.warn = realWarn;
+  console.error = realError;
+});
+
+test('a good turn asks the AI once', async () => {
+  answerWith(goodReply);
+  const response = await sendTalk();
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).reply.ro, 'chaaya veno?');
+  assert.deepEqual(calls, { sarvam: 1, gemini: 0 });
+});
+
+test('a turn sent twice counts once', async () => {
+  answerWith(goodReply);
+  await Promise.all([sendTalk({ turnId: 'same' }), sendTalk({ turnId: 'same' })]);
+  assert.equal(calls.sarvam, 1);
+});
+
+test('a broken answer is asked again, then goes to the backup, and never beyond two extra calls', async () => {
+  answerWith('nonsense', goodReply);
+  assert.equal((await sendTalk()).status, 200);
+  assert.deepEqual(calls, { sarvam: 2, gemini: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  answerWith('nonsense');
+  assert.equal((await sendTalk()).status, 502);
+  assert.deepEqual(calls, { sarvam: 2, gemini: 1 });
+});
+
+test('when the main AI is down or slow, the backup answers', async () => {
+  for (const trouble of [503, 'slow'] as const) {
+    Object.assign(calls, { sarvam: 0, gemini: 0 });
+    answerWith(trouble, goodReply);
+    assert.equal((await sendTalk()).status, 200);
+    assert.deepEqual(calls, { sarvam: 1, gemini: 1 });
+  }
+});
+
+test('a failed turn can be tried again with the same id', async () => {
+  answerWith(503);
+  assert.equal((await sendTalk({ turnId: 'again' })).status, 502);
+  answerWith(goodReply);
+  assert.equal((await sendTalk({ turnId: 'again' })).status, 200);
+});
+
+test('a repeated line is asked for once more, then a course line is used', async () => {
+  answerWith(goodReply);
+  const response = await sendTalk({ log: [{ isLearner: false, text: 'ചായ വേണോ?' }] });
+  const { reply } = await response.json();
+  assert.notEqual(reply.ml, 'ചായ വേണോ?');
+  assert.ok(calls.sarvam <= 3);
+});
+
+test('a reply with nothing to answer is asked again, and the first verdict stays', async () => {
+  answerWith({ ...goodReply, verdict: 'textbook', better: line('വേണ്ട', 'venda', 'No'), reply: line('ശരി', 'shari', 'Okay') }, goodReply);
+  const answer = await (await sendTalk()).json();
+  assert.equal(answer.verdict, 'textbook');
+  assert.equal(answer.reply.ro, 'chaaya veno?');
+  assert.equal(calls.sarvam, 2);
+});
+
+test('lines with letters from another script are not used', () => {
+  assert.equal(readTalk({ ...goodReply, reply: line('എ几点 തുടങ്ങും?') }), null);
+  const fixed = readTalk({ ...goodReply, reply: line('വേണ്ട', 'vеnda') });
+  assert.ok(fixed && !fixed.isBlocked && fixed.reply.ro === 'venda');
+});
+
+test('hearing and speaking are one call each', async () => {
+  answerWith();
+  const heard = await send(hearRoute, new Blob(['sound']), { 'content-type': 'audio/webm;codecs=opus' });
+  assert.deepEqual(await heard.json(), { text: 'വേണ്ട' });
+  const spoken = await send(speakRoute, JSON.stringify({ text: 'വേണ്ട', voice: 'female' }));
+  assert.equal(spoken.headers.get('content-type'), 'audio/mpeg');
+  assert.equal(calls.sarvam, 2);
+});
+
+test('a typed situation asks the AI once', async () => {
+  answerWith({ person: 'Rajan, your landlord', place: 'home', goal: 'Get a week', others: 'Nobody', tone: 'shop', voice: 'male', twists: ['He is late'], blocked: false });
+  const answer = await makeScene('rent');
+  assert.equal(answer.isBlocked, false);
+  assert.equal(calls.sarvam, 1);
+});
+
+test('bad input is refused before it costs anything', async () => {
+  answerWith(goodReply);
+  assert.equal((await send(talkRoute, 'not json')).status, 400);
+  assert.equal((await sendTalk({ learnerLine: 'x'.repeat(301) })).status, 400);
+  assert.equal((await sendTalk({ scene: { kind: 'fixed', id: '99' } })).status, 400);
+  assert.equal((await sendTalk({ turnsLeft: 'many' })).status, 400);
+  assert.equal((await send(talkRoute, 'x'.repeat(50_000))).status, 413);
+  assert.equal((await send(hearRoute, 'x', { 'content-type': 'text/plain' })).status, 415);
+  assert.equal((await send(hearRoute, new Uint8Array(2_000_001), { 'content-type': 'audio/webm' })).status, 413);
+  assert.equal((await send(hearRoute, '', { 'content-type': 'audio/webm' })).status, 400);
+  assert.equal((await send(speakRoute, JSON.stringify({ text: 'x', voice: 'robot' }))).status, 400);
+  assert.equal((await send(talkRoute, JSON.stringify(request), { origin: 'https://elsewhere.example' })).status, 403);
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
+});
+
+test('failures never print a key or what the learner said', async () => {
+  answerWith(503);
+  const response = await sendTalk({ learnerLine: 'രഹസ്യം' });
+  const everything = printed.join('\n') + (await response.text());
+  assert.ok(printed.length > 0);
+  assert.doesNotMatch(everything, /pretend-|രഹസ്യം/);
+});

@@ -49,4 +49,4 @@ export const inputLimits = {
 } as const;
 
 /** Soft limits: each copy of the server counts on its own. See lib/server/limits.ts. */
-export const requestLimits = { perVisitorPerMinute: 60, perVisitorPerDay: 1_500, everyonePerDay: 12_000 } as const;
+export const requestLimits = { perVisitorPerMinute: 120, perVisitorPerDay: 1_500, everyonePerDay: 12_000 } as const;

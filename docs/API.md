@@ -45,15 +45,17 @@ Header: `x-goog-api-key`
 | --- | --- |
 | `{person}` `{place}` `{goal}` `{others}` | The scene, or the module's `practiceCall`, in the JSON |
 | `{twist}` | One of the scene's twists, picked at random. "nothing special" if it has none |
-| `{practice}` | In practice calls: "- This is a one-minute call for a beginner. Stay inside the words they've learnt, and let them get there in three or four turns." Otherwise empty |
+| `{practice}` | In practice calls, the `practice` line in FILLINGS. Otherwise empty |
 | `{tone}` | From the scene's `tone`, see below |
 | `{style_lines}` | Up to ten lines (`ml`) from the related modules |
 | `{stiff_lines}` | Up to five `textbook` lines from the same modules |
 | `{known_words}` | Lines the learner has finished (`ro`) |
 | `{missed_words}` | Up to three from My words |
-| `{already_said}` | What the AI has said in this call, up to twelve lines |
+| `{already_said}` | What the AI has said in this call, up to twenty lines |
 | `{last_openings}` | The AI's first line in the last three calls |
-| `{turns_left}` | Turns allowed minus turns used |
+| `{turns_left}` | 8 until three minutes have passed, then 2, 1, 0 |
+| `{time}` | From FILLINGS: plenty of time, or nearly up |
+| `{about_to_say}` | The reply that didn't pass, when the code asks once more |
 | `{stage}` | `opening` before the first line, `closing` when 2 turns or fewer are left, otherwise `middle` |
 | `{level}` | Starts at `normal`. Two weak lines in a row make it `easy`, three natural lines in a row make it `quick` |
 
@@ -125,3 +127,10 @@ Real results go here, newest first. A measured result beats anything above it.
 
 | Date | Who | What was tested | Result |
 | --- | --- | --- | --- |
+| 26 Dec | Aakash | Same ten moments, one try each (`/compare`) | Sarvam 105B: 10 of 10, usually 0.6 s. Gemini 3.5 Flash-Lite: 10 of 10, usually 2.5 s. Gemini 3.8 Flash: 0 of 10 (overloaded or too slow) |
+| 26 Dec | Aakash | Full turn in a real browser with a made-up voice | The reply appears about 1 s after the recording ends, and the voice starts about half a second later. The quiet that ends a turn adds 0.9 s |
+| 26 Dec | Aakash | 95 lines judged by Sarvam 105B | 42 of 43 good lines were natural. Textbook lines were caught 12 of 40 times, so it's gentle. English is caught only because the AI names the language first |
+| 26 Dec | Aakash | Sarvam chat, about 6 requests a second | Answers 429. Normal use is far below that |
+| 26 Dec | Aakash | Saaras modes, 18 lines spoken by Bulbul | `verbatim` keeps textbook words and writes English in Malayalam letters. `codemix` writes English in English, but heard "set" as "Sec." We use `verbatim` |
+| 26 Dec | Aakash | Both AIs, letters | Both sometimes put Chinese or Russian letters inside a Malayalam word. The server refuses those lines |
+| 26 Dec | Aakash | Bulbul | `bulbul:v3` with `target_language_code`, `pace` and `output_audio_codec: mp3` works. This is what the app sends |

@@ -25,13 +25,16 @@ const checkShape = shapeOf({ works: { type: 'boolean' }, meaning: text, ro: text
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const words = (value: unknown, longest: number) => (typeof value === 'string' ? value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, longest) : '');
 
+/** The AI sometimes slips letters of another script, such as Chinese, into the middle of a word. */
+const hasForeignLetters = (line: string) => /[^\p{Script=Malayalam}\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(line);
+
 /** A line the AI wrote. It must be Malayalam script. If its Manglish is missing or mixed, we spell it ourselves. */
 function readLine(value: unknown): Line | null {
   if (!isRecord(value)) return null;
   const ml = words(value.ml, 200);
-  if (!isMalayalamScript(ml)) return null;
+  if (!isMalayalamScript(ml) || hasForeignLetters(ml)) return null;
   const ro = words(value.ro, 260);
-  return { ml, ro: ro && !isMalayalamScript(ro) ? ro : toManglish(ml), en: words(value.en, 260) };
+  return { ml, ro: ro && !isMalayalamScript(ro) && !hasForeignLetters(ro) ? ro : toManglish(ml), en: words(value.en, 260) };
 }
 
 export function readTalk(value: unknown): TalkAnswer | null {
@@ -71,7 +74,8 @@ function fairVerdict(answer: TalkAnswer, learnerLine: string | null): TalkAnswer
   return !answer.isBlocked && answer.verdict === 'english' && isOneWord ? { ...answer, verdict: 'natural', better: null } : answer;
 }
 
-export async function talk(request: TalkRequest): Promise<TalkAnswer> {
+/** Everything the AI needs to know for this turn, and the course lines the scene leans on. */
+export function questionFor(request: TalkRequest): { question: Question; lines: CourseLine[] } {
   const scene = request.scene.kind === 'fixed' ? sceneById(request.scene.id) : sceneFromOwn(request.scene.scene);
   if (!scene) throw new Error('There is no such scene');
   const lines = modulesFor(scene.id).flatMap((one) => one.lines);
@@ -84,6 +88,11 @@ export async function talk(request: TalkRequest): Promise<TalkAnswer> {
     knownWords: [...new Set(known.map((line) => line.ro))].slice(-60),
     missedWords: request.missedWords, lastOpenings: request.lastOpenings,
   });
+  return { question, lines };
+}
+
+export async function talk(request: TalkRequest): Promise<TalkAnswer> {
+  const { question, lines } = questionFor(request);
   const allowance = newAllowance();
   const ask = (which: Question) => think({ name: 'talk', ...which, shape: talkShape, temperature: 0.6 }, readTalk, allowance);
 
