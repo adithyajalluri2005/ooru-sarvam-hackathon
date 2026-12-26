@@ -9,7 +9,7 @@
 | Task | What | Owner | Status |
 | --- | --- | --- | --- |
 | 0 | Set up the shared rules | Aakash | try |
-| 1 | Set up and go live | - | todo |
+| 1 | Set up and go live | Aakash | doing |
 | 2 | Prove the three APIs work | - | todo |
 | 3 | The lessons | - | todo |
 | 4 | Sound, mic practice and progress | - | todo |
