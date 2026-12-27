@@ -19,7 +19,7 @@ export type TalkRequest = {
 };
 export type TalkAnswer =
   | { isBlocked: true }
-  | { isBlocked: false; verdict: Verdict; better: Line | null; reply: Line; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
+  | { isBlocked: false; verdict: Verdict; better: Line | null; reply: Line; cue?: string; newWord: Line | null; suggestions: Line[]; isGoalReached: boolean };
 export type SceneAnswer = { isBlocked: true } | { isBlocked: false; scene: OwnScene };
 export type ReportLine = { isLearner: boolean; text: string; verdict: Moment | null; better: string };
 export type ReportRequest = { reportId: string; scene: SceneChoice; isGoalReached: boolean; lines: ReportLine[] };

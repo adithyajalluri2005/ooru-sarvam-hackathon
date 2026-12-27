@@ -28,7 +28,7 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 ## How it works
 
 1. **Learn.** Short tap-and-choose lessons: hear a line, pick the meaning, match pairs, pick a reply that fits.
-2. **Practice call.** Each module ends with a call of about three minutes that uses its words.
+2. **Practice call.** Each practice call uses its own module's phrases and sample dialogue. Hints appear on each turn.
 3. **Assignments.** Fixed scenes such as an auto ride, a chai shop and a vegetable market. The scene stays the same, the talk is new every time.
 4. **Your own situation.** Type what you need to say in real life. The AI plays the other person.
 
@@ -128,11 +128,12 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 
 - It feels like a phone call. **No chat window and no text box.**
 - The AI speaks first. The learner just talks, and it hears when they stop.
-- "Text" shows what the person just said. "I'm stuck" shows three lines the learner could say.
+- "Text" shows what the person just said. "I'm stuck" shows up to three replies the learner could use.
 - Corrections never interrupt the talk. With help on, a small note shows the better line. The report and the full talk wait on the result page.
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
 - If the mic doesn't work, the learner taps the line they'd say.
-- A call lasts at least three minutes, even if the goal is reached early. Then there are up to two more turns to reach the goal, and a goodbye.
+- Practice gives the learner a chance to use the speaking cards and hear the listening lines from one module. Talk assignments bring back as many relevant earlier learned phrases as fit the same goal. The auto ride continues after agreeing on a fare through directions, stopping and, when learned, payment.
+- Fixed calls finish when the goal and practice exchanges are complete. Custom scenes run for at least three minutes. After three minutes, unfinished calls get up to two more turns and a goodbye.
 
 ### Patience
 

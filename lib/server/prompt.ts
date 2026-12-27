@@ -10,7 +10,7 @@ export const promptFile = readFileSync(join(process.cwd(), 'prompts/ooru-prompt.
 export function promptParts(file: string): Record<string, string> {
   const parts: Record<string, string> = {};
   let current = '';
-  for (const line of file.split('\n')) {
+  for (const line of file.split(/\r?\n/)) {
     const heading = line.match(/^=== (\w+) ===$/)?.[1];
     if (heading) {
       current = heading;
@@ -53,13 +53,27 @@ export type Question = { system: string; user: string };
 const listed = (items: string[], none: string) => items.join(', ') || none;
 const bullets = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
 
-export function talkPrompt(facts: TalkFacts): Question {
+type Lesson = {
+  dialogue: string[];
+  nextPair: string[];
+  targets: string[];
+  review: string[];
+  turnsNeeded: number;
+  local: string[];
+  learner: string[];
+  counter?: 'TEA' | 'LUNCH';
+  isAuto: boolean;
+  driverExamples: string[];
+};
+
+export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
   const { stage, learnerLine } = facts;
   const hasTime = stage === 'opening' || stage === 'middle';
   const blanks: Record<string, string> = {
     person: plain(facts.person, 120), place: plain(facts.place, 120), goal: plain(facts.goal, 200),
     others: plain(facts.others, 80) || 'Nobody', twist: plain(facts.twist, 160) || 'nothing special',
-    practice: facts.isPractice ? filling('practice') : '',
+    suggestion_rule: filling(lesson ? 'lesson_hints' : 'free_hints'),
+    completion_rule: filling(lesson ? 'lesson_done' : 'free_done'),
     tone: filling(`tone_${facts.tone}`),
     style_lines: bullets(facts.styleLines.slice(0, 10)), stiff_lines: bullets(facts.stiffLines.slice(0, 5)),
     known_words: listed(facts.knownWords, 'almost nothing yet'), missed_words: listed(facts.missedWords.map((word) => plain(word, 80)), 'none so far'),
@@ -68,18 +82,49 @@ export function talkPrompt(facts: TalkFacts): Question {
     turns_left: String(facts.turnsLeft), stage: stage === 'last' ? 'closing' : stage, level: facts.level,
     time: filling(hasTime ? 'time_plenty' : 'time_nearly_up'),
   };
-  const system = (part('VOICE') + part('CALL')).replace(/\{(\w+)\}/g, (whole, name: string) => blanks[name] ?? whole);
+  const intro = lesson ? part('LESSON') : part('VOICE') + part('CALL');
+  const instructions = lesson?.counter ? part(lesson.counter) + part('ORDER') + part('JUDGE')
+    : lesson?.isAuto ? part('AUTO') + part('JUDGE') : intro + part('JUDGE') + part('ANSWER');
+  if (lesson) {
+    blanks.practice = filling(facts.isPractice ? 'practice' : 'assignment');
+    blanks.targets = bullets(lesson.targets);
+    blanks.review = bullets(lesson.review) || filling('no_review');
+    blanks.turns_needed = String(lesson.turnsNeeded);
+    blanks.dialogue = bullets(lesson.dialogue);
+    blanks.next_pair = lesson.nextPair.length ? bullets(lesson.nextPair) : filling('dialogue_end');
+    blanks.local = bullets(lesson.local);
+    blanks.learner = bullets(lesson.learner);
+    blanks.driver_examples = bullets(lesson.driverExamples);
+  }
+  const system = instructions.replace(/\{(\w+)\}/g, (whole, name: string) => blanks[name] ?? whole);
   const past = facts.log.slice(-call.linesOfMemory).map((line) => `${line.isLearner ? 'Learner' : 'You'}: ${plain(line.text, 200)}`).join('\n');
   const said = learnerLine === null ? '' : `THE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>\n\n`;
-  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${stage}`)}` };
+  let ask: string = stage;
+  if (lesson && learnerLine !== null) {
+    ask = lesson.turnsNeeded === 0 && hasTime ? 'final_answer' : 'lesson';
+    if (lesson.turnsNeeded > 0 && hasTime) ask = 'continue_lesson';
+    if (lesson.isAuto) ask = 'driver';
+    if (lesson.counter) ask = 'order';
+  }
+  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${ask}`)}` };
 }
 
-export type AgainReason = 'dead_end' | 'repeat' | 'no_goodbye';
+export type AgainReason = 'dead_end' | 'repeat' | 'no_goodbye' | 'off_course';
 /** The same question, plus a note on why the last reply didn't pass. */
 export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string): Question => ({
   ...question,
   user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120))}`,
 });
+
+export function recoverLesson(question: Question, goal: string, locals: string[], replies: string[], hasMore: boolean): Question {
+  const fields: Record<string, string> = {
+    goal: plain(goal, 200), choices_local: bullets(locals), choices_learner: bullets(replies),
+    pending: filling(hasMore ? 'more_exchanges' : 'check_finish'),
+  };
+  const system = part('RECOVER').replace(/\{(\w+)\}/g, (whole, key: string) => fields[key] ?? whole);
+  const history = question.user.slice(0, question.user.lastIndexOf('\n') + 1);
+  return { system, user: history + filling('ask_recover') };
+}
 
 export const scenePrompt = (situation: string): Question => ({ system: part('SCENE'), user: `<situation>${plain(situation, 400)}</situation>` });
 

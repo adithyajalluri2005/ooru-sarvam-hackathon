@@ -41,6 +41,7 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
         <div className="av"><FaceArt face={scene.face} /></div>
         <h1>{name}</h1>
         <p className="stt" role="status">{statusOf(state)}</p>
+        {isListening && theirs?.cue ? <p className="nud">{theirs.cue}</p> : null}
         <div className="cap" aria-live="polite">
           {showsMine && mine ? <><LineText line={mine.line} size="big" /><p>You</p></> : theirs && isTextShown ? <><LineText line={theirs.line} size="big" />{isHelpOn ? <p>{theirs.line.en}</p> : null}</> : null}
         </div>

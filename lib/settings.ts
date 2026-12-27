@@ -22,7 +22,7 @@ export const patience = {
 } as const;
 
 export const call = {
-  /** A call runs at least this long before anyone says goodbye. */
+  /** Custom situations stay open this long. Fixed calls can finish earlier. */
   leastMs: 180_000,
   /** Turns left to reach the goal once that time is up. */
   goodbyeTurns: 2,
@@ -34,6 +34,14 @@ export const call = {
 } as const;
 
 export const mic = {
+  checkEveryMs: 50,
+  quietestSpeech: 0.002,
+  noiseRatio: 2.5,
+  peakRatio: 0.12,
+  backgroundSamples: 60,
+  calibrationSamples: 8,
+  speechWindow: 5,
+  speechSamples: 3,
   /** Quiet after speech that means "I've finished". */
   quietMs: 900,
   longestMs: 15_000,

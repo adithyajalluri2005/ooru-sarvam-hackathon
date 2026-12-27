@@ -16,8 +16,9 @@ export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack }: Props) {
           <div><p className="dim">Who else is here</p><p>{scene.others}</p></div>
         </div>
         <div className="stack roomy">
-          {scene.isPractice ? <p>A three-minute chat that uses the words you just learnt. There&apos;s no patience meter, so take your time.</p> : (
+          {scene.isPractice ? <p>Try all the phrases from this module in one conversation. You&apos;ll see a hint on each turn.</p> : (
             <div className="stack">
+              {scene.id !== 'own' ? <p>Try phrases from this module and earlier lessons in the same conversation.</p> : null}
               <h3>Help</h3>
               <div className="seg" role="group" aria-label="Help">
                 <button aria-pressed={isHelpOn} onClick={() => onHelp(true)}>Help on</button>

@@ -72,14 +72,14 @@ function checkCourse() {
     }
   }
   for (const scene of course.scenes) if (!moduleIds.includes(scene.opensAfterModule)) fail('Course', `scene ${scene.id} opens after a missing module`);
-  if (!existsSync('docs/CURRICULUM.md') || read('docs/CURRICULUM.md') !== curriculumText(course)) fail('Course', 'docs/CURRICULUM.md is out of date. Run: node scripts/curriculum.mjs');
+  if (!existsSync('docs/CURRICULUM.md') || read('docs/CURRICULUM.md').replaceAll('\r\n', '\n') !== curriculumText(course)) fail('Course', 'docs/CURRICULUM.md is out of date. Run: node scripts/curriculum.mjs');
 }
 
 function checkPrompt() {
-  const known = new Set(['time', 'about_to_say', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
+  const known = new Set(['choices_local', 'choices_learner', 'pending', 'driver_examples', 'targets', 'review', 'turns_needed', 'dialogue', 'next_pair', 'local', 'learner', 'suggestion_rule', 'completion_rule', 'time', 'about_to_say', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
     'missed_words', 'already_said', 'last_openings', 'turns_left', 'stage', 'level']);
-  const [sent] = read('prompts/ooru-prompt.md').split('=== NOTES ===');
-  for (const part of ['VOICE', 'CALL', 'SCENE', 'CHECK', 'REPORT', 'FILLINGS']) if (!sent.includes(`=== ${part} ===`)) fail('Prompt', `the ${part} part is missing`);
+  const [sent] = read('prompts/ooru-prompt.md').replaceAll('\r\n', '\n').split('=== NOTES ===');
+  for (const part of ['VOICE', 'CALL', 'LESSON', 'RECOVER', 'LUNCH', 'TEA', 'ORDER', 'AUTO', 'JUDGE', 'ANSWER', 'SCENE', 'CHECK', 'REPORT', 'FILLINGS']) if (!sent.includes(`=== ${part} ===`)) fail('Prompt', `the ${part} part is missing`);
   const used = new Set([...sent.matchAll(/\{(\w+)\}/g)].map((match) => match[1]));
   for (const blank of used) if (!known.has(blank)) fail('Prompt', `{${blank}} is a blank nothing fills`);
   for (const blank of known) if (!used.has(blank)) fail('Prompt', `{${blank}} is filled but no longer used`);

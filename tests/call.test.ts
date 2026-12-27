@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CallSession, type CallSettings, type CallTools } from '../lib/callSession.ts';
-import { sceneById, type Line } from '../lib/course.ts';
+import { sceneById, sceneFromOwn, type Line } from '../lib/course.ts';
 import type { Heard } from '../lib/recorder.ts';
 import type { TalkAnswer, TalkRequest } from '../lib/talkTypes.ts';
 
@@ -11,9 +11,10 @@ const answer = (part: Partial<Extract<TalkAnswer, { isBlocked: false }>> = {}): 
   isBlocked: false, verdict: 'natural', better: null, reply: line('ചായ വേണോ?'), newWord: null, suggestions: [line('ആ'), line('വേണ്ട'), line('എന്താ?')], isGoalReached: false, ...part,
 });
 
-function makeCall(options: { isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null } = {}) {
-  const scene = sceneById('auto');
-  assert.ok(scene);
+function makeCall(options: { sceneId?: string; isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null } = {}) {
+  const fixed = sceneById(options.sceneId === 'own' ? 'auto' : options.sceneId ?? 'auto');
+  assert.ok(fixed);
+  const scene = options.sceneId === 'own' ? sceneFromOwn(fixed) : fixed;
   const used = { talk: [] as TalkRequest[], hear: 0, speak: 0, missed: [] as Line[], endings: 0, now: 0 };
   let say: (heard: Heard) => void = () => {};
   const made = new Set<string>();
@@ -154,8 +155,43 @@ test('a blocked mic leaves lines to tap', async () => {
   assert.equal(call.getState().phase, 'listening');
 });
 
-test('a call runs three minutes even when the goal is reached early, then says goodbye', async () => {
-  const { call, used, speakUp } = await started({ talk: (request) => answer({ isGoalReached: request.learnerLine !== null }) });
+test('practice shows a hint immediately, assignments wait for a tap', async () => {
+  const practice = await started({ sceneId: '4', isHelpOn: true });
+  assert.equal(practice.call.getState().isHintShown, true);
+  const assignment = await started({ sceneId: 'auto', isHelpOn: true });
+  assert.equal(assignment.call.getState().isHintShown, false);
+  assignment.call.toggleHint();
+  assert.equal(assignment.call.getState().isHintShown, true);
+});
+
+test('practice and Talk play the entire ride before ending once at the stop', async () => {
+  for (const sceneId of ['4', 'auto']) {
+    const { call, used, speakUp } = await started({
+      sceneId,
+      talk: (request) => answer({ isGoalReached: request.log.filter((item) => item.isLearner).length === 4 && request.learnerLine !== null }),
+    });
+    for (let i = 0; i < 4; i++) {
+      await speakUp();
+      assert.equal(call.getState().ending, null);
+    }
+    await speakUp();
+    assert.equal(call.getState().ending?.kind, 'goal');
+    assert.equal(used.talk.length, 6);
+    assert.equal(used.endings, 1);
+  }
+});
+
+test('a lesson can end on the learner answer without playing or logging a blank line', async () => {
+  const { call, used, speakUp } = await started({ sceneId: '1', talk: (request) => request.learnerLine === null
+    ? answer() : answer({ reply: { ml: '', ro: '', en: '' }, isGoalReached: true, suggestions: [] }) });
+  await speakUp();
+  assert.equal(call.getState().ending?.kind, 'goal');
+  assert.equal(call.getState().lines.length, 2);
+  assert.equal(used.speak, 1);
+});
+
+test('a custom situation still runs three minutes when the goal is reached early', async () => {
+  const { call, used, speakUp } = await started({ sceneId: 'own', talk: (request) => answer({ isGoalReached: request.learnerLine !== null }) });
   await speakUp();
   await speakUp();
   assert.equal(call.getState().ending, null);

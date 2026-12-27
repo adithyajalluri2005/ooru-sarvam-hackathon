@@ -39,13 +39,22 @@ Header: `x-goog-api-key`
 
 `ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning.
 
-**Filling the blanks in `prompts/ooru-prompt.md`.** A call sends the VOICE and CALL parts. A typed situation sends only SCENE. `reference/prompt.js` does all of this already.
+For Auto, the server opens with the first driver line from the course. The model returns a verdict, a destination flag (`station`), the latest passenger intent (`move`) and `blocked`. The driver's own lines track the fare, ride, stop and optional payment. The response can include an English `cue` describing the next situation. An empty closing line means skip speech and go straight to the result.
+
+For Food Practice and the tea assignment, the opening and all spoken replies come from the course. The model identifies the latest order (`item`), modification (`detail`) and action (`move`), plus `verdict` and `blocked`. The server uses the pending question to carry forward confirmed details. Lunch requires a meal and takeaway. Tea requires two teas with exactly one unsweetened. A request for the total alone completes neither order.
+
+**Call prompts.** Custom situations use VOICE and CALL. Fixed scenes normally use LESSON. Auto uses AUTO, Food Practice uses LUNCH and ORDER, and the tea stall uses TEA and ORDER. Each includes JUDGE. Only free-form replies use ANSWER. RECOVER can select a fresh course pair by number when the example ends, within the existing retry budget.
 
 | Blank | Where it comes from |
 | --- | --- |
 | `{person}` `{place}` `{goal}` `{others}` | The scene, or the module's `practiceCall`, in the JSON |
 | `{twist}` | One of the scene's twists, picked at random. "nothing special" if it has none |
-| `{practice}` | In practice calls, the `practice` line in FILLINGS. Otherwise empty |
+| `{targets}` `{review}` `{turns_needed}` | Current speaking cards, earlier taught replies and remaining opportunities to answer. |
+| `{driver_examples}` | Module 4 and applicable learned lines for the speech classifier. |
+| `{choices_local}` `{choices_learner}` `{pending}` | Numbered local and learner lines for one retry, plus whether a useful exchange is still needed. |
+| `{practice}` | Practice uses the current lesson. Assignments also allow earlier learned lines. |
+| `{dialogue}` `{next_pair}` `{local}` `{learner}` | Sample dialogue, next exchange, the local's lines and the available learner replies |
+| `{suggestion_rule}` `{completion_rule}` | Choose hints and finish by goal for fixed calls, by time for custom situations |
 | `{tone}` | From the scene's `tone`, see below |
 | `{style_lines}` | Up to ten lines (`ml`) from the related modules |
 | `{stiff_lines}` | Up to five `textbook` lines from the same modules |
@@ -53,7 +62,7 @@ Header: `x-goog-api-key`
 | `{missed_words}` | Up to three from My words |
 | `{already_said}` | What the AI has said in this call, up to twenty lines |
 | `{last_openings}` | The AI's first line in the last three calls |
-| `{turns_left}` | 8 until three minutes have passed, then 2, 1, 0 |
+| `{turns_left}` | 8 until three minutes have passed, then 2, 1, 0. Only custom prompts use this counter |
 | `{time}` | From FILLINGS: plenty of time, or nearly up |
 | `{about_to_say}` | The reply that didn't pass, when the code asks once more |
 | `{stage}` | `opening` before the first line, `closing` when 2 turns or fewer are left, otherwise `middle` |

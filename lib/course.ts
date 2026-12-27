@@ -25,7 +25,12 @@ export type CourseModule = {
 };
 export type Assignment = {
   id: string; name: string; person: string; place: string; goal: string; others: string; tone: Tone; face: Face;
-  twists: string[]; opensAfterModule: number; sampleTalk?: { switchesToEnglish?: string };
+  twists: string[]; opensAfterModule: number;
+  sampleTalk?: {
+    turns: { says: Line; options: (Line & { verdict: string })[] }[];
+    goodbye: Line;
+    switchesToEnglish?: string;
+  };
 };
 type Stage = { name: string; can: string; modules: number[] };
 type Course = { stages: Stage[]; modules: CourseModule[]; scenes: Assignment[] };

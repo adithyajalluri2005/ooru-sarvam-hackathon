@@ -34,7 +34,7 @@ export type CallSettings = {
   knownLines: string[]; missedWords: string[]; lastOpenings: string[];
 };
 
-export type SpokenLine = { isLearner: boolean; line: Line; verdict?: Moment; better?: Line; newWord?: Line };
+export type SpokenLine = { isLearner: boolean; line: Line; cue?: string; verdict?: Moment; better?: Line; newWord?: Line };
 export type Ending = { kind: 'goal' | 'time' | 'patience' | 'ended'; lastedMs: number };
 export type Phase = 'ringing' | 'thinking' | 'talking' | 'listening' | 'problem' | 'over';
 export type CallState = {
@@ -185,7 +185,7 @@ export class CallSession {
     };
   }
 
-  /** A call runs for three minutes. After that there are two more turns to reach the goal, then a goodbye. */
+  /** If the goal takes three minutes, allow two more turns and a goodbye. */
   private whereWeAre(learnerLine: string | null): Pick<TalkRequest, 'stage' | 'turnsLeft'> {
     if (learnerLine === null) return { stage: 'opening', turnsLeft: 8 };
     if (this.tools.now() - this.startedAt < call.leastMs) return { stage: 'middle', turnsLeft: 8 };
@@ -216,12 +216,18 @@ export class CallSession {
     const { verdict, better, reply, newWord, suggestions } = answer;
     if (request.learnerLine !== null && verdict !== 'none') this.judge(verdict, better);
     if (!this.settings.isHelpOn && this.state.patience === 0) return this.switchToEnglish();
+    if (request.scene.kind === 'fixed' && request.learnerLine !== null && !reply.ml) {
+      this.change({ isGoalReached: answer.isGoalReached });
+      return this.finish(answer.isGoalReached ? 'goal' : 'time');
+    }
     if (request.learnerLine === null) this.events.onOpening(reply.ml);
     this.change({
-      suggestions, isGoalReached: this.state.isGoalReached || answer.isGoalReached, isHintShown: false,
-      lines: [...this.state.lines, { isLearner: false, line: reply, ...(newWord ? { newWord } : {}) }],
+      suggestions, isGoalReached: this.state.isGoalReached || (request.learnerLine !== null && answer.isGoalReached),
+      isHintShown: this.settings.scene.isPractice,
+      lines: [...this.state.lines, { isLearner: false, line: reply, ...(answer.cue ? { cue: answer.cue } : {}), ...(newWord ? { newWord } : {}) }],
     });
-    return this.sayLastLine(request.stage === 'last' || (request.stage === 'closing' && this.state.isGoalReached));
+    const shouldFinish = this.state.isGoalReached && (request.scene.kind === 'fixed' || request.stage === 'closing');
+    return this.sayLastLine(request.stage === 'last' || shouldFinish);
   }
 
   private judge(moment: Moment, better: Line | null) {
