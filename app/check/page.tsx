@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { LessonPlayer, type LessonScore } from '@/components/lesson/LessonPlayer';
 import { ScreenState } from '@/components/ScreenState';
 import { TopBar } from '@/components/TopBar';
+import { useCourse } from '@/lib/currentCourse';
 import { buildLevelCheck, type Exercise } from '@/lib/lessons';
 import { changeProgress, useProgress } from '@/lib/progress';
 
@@ -19,7 +20,8 @@ export default function CheckPage() {
 
 function LevelCheck() {
   const router = useRouter();
-  const [exercises] = useState<Exercise[]>(buildLevelCheck);
+  const course = useCourse();
+  const [exercises] = useState<Exercise[]>(() => buildLevelCheck(course));
   const [score, setScore] = useState<LessonScore | null>(null);
   if (!score) {
     return <LessonPlayer exercises={exercises} isCheck onClose={() => router.push('/level')} onFinish={(result) => {

@@ -1,6 +1,5 @@
 // The report after a call: what went well, what to practise, and what each of the learner's lines meant.
-import { sceneById } from '../course.ts';
-import { toManglish } from '../manglish.ts';
+import type { Course } from '../course.ts';
 import { verdicts } from '../patience.ts';
 import { timeouts } from '../settings.ts';
 import type { ReportAnswer, ReportLine, ReportRequest } from '../talkTypes.ts';
@@ -19,15 +18,14 @@ const reportShape = {
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-/** The report is in English and Manglish. Most learners can't read the script, so any that slips in is spelled out. */
-const sentence = (value: unknown, longest = 300) => (typeof value === 'string' ? toManglish(value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim()).slice(0, longest) : '');
-const sentences = (value: unknown, most: number) => (Array.isArray(value) ? value.map((item) => sentence(item)).filter(Boolean).slice(0, most) : []);
-
 /** Asking for help is always fine, so no tip may put anyone off it. The AI also sometimes lists a verdict, such as "too_long", where a tip should be. */
 const isAboutAskingForHelp = (tip: string) => /\bask(ing|ed)?\b.*\b(help|repeat|explain|meaning|means)\b/i.test(tip);
 const isTip = (tip: string) => !isAboutAskingForHelp(tip) && !verdicts.some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
 
-export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | null {
+export function readReport({ toLatin }: Course, value: unknown, lines: ReportLine[]): ReportAnswer | null {
+  /** The report is in English letters. Most learners can't read the script, so any that slips in is spelled out. */
+  const sentence = (from: unknown, longest = 300) => (typeof from === 'string' ? toLatin(from.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim()).slice(0, longest) : '');
+  const sentences = (from: unknown, most: number) => (Array.isArray(from) ? from.map((item) => sentence(item)).filter(Boolean).slice(0, most) : []);
   if (!isRecord(value)) return null;
   const summary = sentence(value.summary, 500);
   const wasJudged = lines.some((line) => line.isLearner && line.verdict);
@@ -46,12 +44,12 @@ export function readReport(value: unknown, lines: ReportLine[]): ReportAnswer | 
   return { summary, wentWell: sentences(praise, 3), workOn: wasJudged ? sentences(value.work_on, 6).filter(isTip).slice(0, 2) : [], tryNext: [sentence(value.try_next)].find(isTip) ?? '', meanings };
 }
 
-export async function writeReport({ scene: choice, isGoalReached, lines }: ReportRequest): Promise<ReportAnswer> {
-  const scene = choice.kind === 'fixed' ? sceneById(choice.id) : choice.scene;
+export async function writeReport(course: Course, { scene: choice, isGoalReached, lines }: ReportRequest): Promise<ReportAnswer> {
+  const scene = choice.kind === 'fixed' ? course.sceneById(choice.id) : choice.scene;
   if (!scene) throw new Error('There is no such scene');
   return think(
-    { name: 'report', ...reportPrompt(scene, isGoalReached, lines), shape: reportShape, temperature: 0.3, timeoutMs: timeouts.reportMs },
-    (value) => readReport(value, lines),
+    { name: 'report', ...reportPrompt(course, scene, isGoalReached, lines), shape: reportShape, temperature: 0.3, timeoutMs: timeouts.reportMs },
+    (value) => readReport(course, value, lines),
     { extraCalls: 1, endsAt: Date.now() + 25_000 },
   );
 }

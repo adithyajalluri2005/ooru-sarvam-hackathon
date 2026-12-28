@@ -1,7 +1,7 @@
 // Splits prompts/ooru-prompt.md into its parts and fills the blanks. No instructions live here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Tone } from '../course.ts';
+import type { Course, Tone } from '../course.ts';
 import type { ReportLine } from '../talkTypes.ts';
 import { call } from '../settings.ts';
 
@@ -30,10 +30,35 @@ const fillings = new Map(part('FILLINGS').split('\n').filter(Boolean).map((line)
   const colon = line.indexOf(': ');
   return [line.slice(0, colon), line.slice(colon + 2)];
 }));
-export function filling(name: string): string {
+function filling(name: string): string {
   const text = fillings.get(name);
   if (!text) throw new Error(`The prompt file has no filling called ${name}`);
   return text;
+}
+
+/** Fills the blanks. A numbered line, such as {line 4.1}, comes from the learner's own course. */
+function render(course: Course, text: string, blanks: Record<string, string> = {}): string {
+  const { language } = course;
+  const everywhere: Record<string, string> = {
+    language: language.name, language_key: language.name.toLowerCase(), script: language.unicodeScript, city: language.city, ...blanks,
+  };
+  const both = ({ ml, ro }: { ml: string; ro: string }) => `"${ml}" (${ro})`;
+  const numbered = (kind: string, id: string) => {
+    if (kind === 'talk') {
+      const [moduleId, turn] = id.split('.').map(Number);
+      const said = course.moduleById(moduleId ?? 0)?.conversation[(turn ?? 0) - 1];
+      if (!said) throw new Error(`The course has no turn ${id}`);
+      return both(said);
+    }
+    const line = course.lineById(id);
+    if (kind === 'sound') return line.ro.replace(/[.?!]$/, '');
+    return both(kind === 'book' ? line.textbook ?? line : line);
+  };
+  const once = (from: string) => from
+    .replace(/\{(line|book|talk|sound) ([\d.]+)\}/g, (_, kind: string, id: string) => numbered(kind, id))
+    .replace(/\{(\w+)\}/g, (whole, name: string) => everywhere[name] ?? fillings.get(`${name}_${language.code}`) ?? fillings.get(name) ?? whole);
+  // A filling can hold blanks of its own, so a second round fills those.
+  return once(once(text));
 }
 
 /** Text from outside goes into the prompt as plain words: no tags, no blanks, one line. */
@@ -66,7 +91,7 @@ type Lesson = {
   driverExamples: string[];
 };
 
-export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
+export function talkPrompt(course: Course, facts: TalkFacts, lesson?: Lesson): Question {
   const { stage, learnerLine } = facts;
   const hasTime = stage === 'opening' || stage === 'middle';
   const blanks: Record<string, string> = {
@@ -95,7 +120,7 @@ export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
     blanks.learner = bullets(lesson.learner);
     blanks.driver_examples = bullets(lesson.driverExamples);
   }
-  const system = instructions.replace(/\{(\w+)\}/g, (whole, name: string) => blanks[name] ?? whole);
+  const system = render(course, instructions, blanks);
   const past = facts.log.slice(-call.linesOfMemory).map((line) => `${line.isLearner ? 'Learner' : 'You'}: ${plain(line.text, 200)}`).join('\n');
   const said = learnerLine === null ? '' : `THE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>\n\n`;
   let ask: string = stage;
@@ -105,47 +130,47 @@ export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
     if (lesson.isAuto) ask = 'driver';
     if (lesson.isTea) ask = 'order';
   }
-  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${ask}`)}` };
+  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${render(course, filling(`ask_${ask}`), blanks)}` };
 }
 
 export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_goodbye' | 'off_course';
 /** The same question, plus a note on why the last reply didn't pass. */
-export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string, newWords: string[] = []): Question => ({
+export const askAgain = (course: Course, question: Question, reason: AgainReason, aboutToSay: string, newWords: string[] = []): Question => ({
   ...question,
-  user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120)).replace('{new_words}', plain(newWords.join(', '), 200))}`,
+  user: `${question.user}\n\n${render(course, filling(`again_${reason}`), { about_to_say: plain(aboutToSay, 120), new_words: plain(newWords.join(', '), 200) })}`,
 });
 
-export function recoverLesson(question: Question, goal: string, locals: string[], replies: string[], hasMore: boolean): Question {
+export function recoverLesson(course: Course, question: Question, goal: string, locals: string[], replies: string[], hasMore: boolean): Question {
   const fields: Record<string, string> = {
     goal: plain(goal, 200), choices_local: bullets(locals), choices_learner: bullets(replies),
     pending: filling(hasMore ? 'more_exchanges' : 'check_finish'),
   };
-  const system = part('RECOVER').replace(/\{(\w+)\}/g, (whole, key: string) => fields[key] ?? whole);
+  const system = render(course, part('RECOVER'), fields);
   const history = question.user.slice(0, question.user.lastIndexOf('\n') + 1);
   return { system, user: history + filling('ask_recover') };
 }
 
 /** The learner is lost: the line they didn't follow, and the help so far. */
-export function explainPrompt({ line, meaning, before, couldSay, help, learnerLine }: { line: string; meaning: string; before: string[]; couldSay: { ml: string; en: string }[]; help: TalkFacts['log']; learnerLine: string }): Question {
+export function explainPrompt(course: Course, { line, meaning, before, couldSay, help, learnerLine }: { line: string; meaning: string; before: string[]; couldSay: { ml: string; en: string }[]; help: TalkFacts['log']; learnerLine: string }): Question {
   const soFar = help.map((one) => `${one.isLearner ? 'Learner' : 'You'}: ${plain(one.text, 600)}`).join('\n');
   return {
-    system: part('EXPLAIN'),
+    system: render(course, part('EXPLAIN')),
     user: `THE TALK JUST BEFORE IT\n${before.map((one) => plain(one, 200)).join('\n') || '(nothing)'}\n\nTHE LINE THEY DIDN'T FOLLOW\n${plain(line, 200)}\n${meaning ? `It means: ${plain(meaning, 300)}\n` : ''}\nREPLIES THAT FIT IT\n${couldSay.map((one) => `${plain(one.ml, 200)}: ${plain(one.en, 200)}`).join('\n') || '(none listed)'}\n\nYOUR HELP SO FAR\n${soFar || '(nothing yet, so this is the first time)'}\n\nTHE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>`,
   };
 }
 
-export const scenePrompt = (situation: string): Question => ({ system: part('SCENE'), user: `<situation>${plain(situation, 400)}</situation>` });
+export const scenePrompt = (course: Course, situation: string): Question => ({ system: render(course, part('SCENE')), user: `<situation>${plain(situation, 400)}</situation>` });
 
-export const checkPrompt = (line: { ml: string; en: string }, heard: string): Question => ({
-  system: part('CHECK'),
+export const checkPrompt = (course: Course, line: { ml: string; en: string }, heard: string): Question => ({
+  system: render(course, part('CHECK')),
   user: `The line: ${line.ml}\nIt means: ${line.en}\n<heard>${plain(heard, 300)}</heard>`,
 });
 
-export function reportPrompt(scene: { person: string; goal: string }, isGoalReached: boolean, lines: ReportLine[]): Question {
+export function reportPrompt(course: Course, scene: { person: string; goal: string }, isGoalReached: boolean, lines: ReportLine[]): Question {
   const talk = lines.map((line, index) => {
     const notes = line.isLearner && line.verdict ? ` [${line.verdict}${line.better ? `, better: ${plain(line.better, 200)}` : ''}]` : '';
     return `${index + 1}. ${line.isLearner ? 'Learner' : 'Local'}: ${plain(line.text, 300)}${notes}`;
   });
   const facts = `They talked to: ${plain(scene.person, 120)}\nTheir goal: ${plain(scene.goal, 200)}\nGoal reached: ${isGoalReached ? 'yes' : 'no'}`;
-  return { system: part('REPORT'), user: `${facts}\n<call>\n${talk.join('\n')}\n</call>` };
+  return { system: render(course, part('REPORT')), user: `${facts}\n<call>\n${talk.join('\n')}\n</call>` };
 }

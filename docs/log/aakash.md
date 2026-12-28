@@ -2,6 +2,13 @@
 
 Newest first. Keep the last five. The shape of an entry is in `AGENTS.md` section 4.
 
+### 28 Dec, evening · task 13, five languages and both people's work together
+Done:      Aakash's and Adithya's calls are one app. Malayalam has six lessons a module, and Telugu, Tamil, Kannada and Hindi are in, each with its own voices and progress. The AI's instructions quote course lines by number, so no language sees another's words. Hints now lead to the learner's goal
+Checked:   `npm run check`. Real AI in all five: lost, okay, a question, natural and English lines. In a real browser, muted: the auto ride to its goal in all five, a lesson in Telugu, Malayalam (phone size), Tamil and Kannada, a call by computer-made voice in Telugu and Malayalam, a blocked mic, no internet mid-call, your own situation in Hindi
+Failed:    the AI doesn't notice textbook speech: 5 of 30 lines. Showing it book and spoken pairs didn't help, and a separate question called everyday lines "book". Numbers in `docs/API.md`. The result page now says "They understood every line", not "sounded natural"
+Careful:   nobody who grew up with the four new languages has checked a word or a voice. 40 requests at once hit Sarvam's and Gemini's limits. The food call is left out. DECISIONS 13 to 16 need Adithya's yes. `AGENTS.md` still says Malayalam only
+Next:      both say yes, then push and go live
+
 ### 26 Dec, 10:55 PM · task 6, the help Aakash designed
 Done:      when the learner is lost the talk stops. They ask in any language, the person explains the whole line in English, answers more questions, asks "povaam?", and after "sheri" says the very same line again. The code holds that line. It replaces the one-word help from 10:30 PM
 Checked:   `npm run check` with 47 tests. 14 follow-ups twice each with the real AI, and five whole help talks. In a real browser by voice, at laptop size and at phone size with help off: lost in English and in Malayalam, a word question, "how do I answer?", "sheri", the same line, then a real answer. Patience stayed at 100
@@ -29,10 +36,3 @@ Checked:   `npm run check` with 34 tests. Real reports for a good, a weak and a 
 Failed:    the first version praised a line said in English and made up a meaning for nonsense. The server now refuses both
 Careful:   it adds one AI request per call, which `docs/RULES.md` section 2 doesn't list yet (DECISIONS 9). Reports aren't saved, so they go when the page closes
 Next:      Aakash tries it with a real voice
-
-### 26 Dec, 9:40 PM · tasks 1 to 10
-Done:      the whole app runs locally: 105 lessons, 1,014 recordings, live voice calls, 35 practice calls, 5 assignments, patience, results, My words, your own situation, limits and failures. `/compare` puts the three AIs side by side, only on the laptop that runs the app
-Checked:   `npm run check` passes with 32 tests. In a real browser with a made-up voice as the mic: a 7-turn call that ended after three minutes, English only until the driver switched, a full lesson with the mic, a blocked mic, no internet mid-call, two violent situations refused, phone and small laptop size
-Failed:    Sarvam judged English lines as natural until the prompt made it name the language first. Port 4190 doesn't open in browsers, use 4200
-Careful:   not live yet, so task 1's own check is open. No person has tried the mic. Task 2's voice picks and ten recordings are open. The limits per visitor are soft: each server copy counts alone. One branch holds all ten tasks. The lesson mic and three-minute calls differ from `AGENTS.md` section 5 and `docs/RULES.md` section 2, which still need both people's yes (DECISIONS 7 and 8)
-Next:      Aakash tries it, picks the AI and voices, then push and go live

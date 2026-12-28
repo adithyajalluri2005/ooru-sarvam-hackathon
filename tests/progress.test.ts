@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assignments, isAssignmentOpen, isModuleDone, modules, nextLesson, stages } from '../lib/course.ts';
-import { freshProgress, readProgress, withMissedWord, withRightAnswer } from '../lib/progress.ts';
+import { isAssignmentOpen, isModuleDone } from '../lib/course.ts';
+import { chooseLanguage } from '../lib/languageChoice.ts';
+import { changeProgress, freshProgress, getProgress, progressKey, readProgress, withMissedWord, withRightAnswer } from '../lib/progress.ts';
+import { courseIn } from '../lib/server/courses.ts';
+
+const { assignments, modules, nextLesson, stages } = courseIn('ml');
 
 const word = { ml: 'വേണ്ട', ro: 'venda', en: "I don't want it" };
 
@@ -39,4 +43,19 @@ test('saved progress survives a reload, and broken parts are dropped', () => {
   assert.deepEqual(readProgress(null), freshProgress);
   assert.deepEqual(readProgress('{"doneLessons":[1,"2-0"],"words":[{"ml":3}],"longestTalkMs":"x"}'), { ...freshProgress, doneLessons: ['2-0'] });
   assert.throws(() => readProgress('{broken'));
+});
+
+test('each language keeps its own progress, and Malayalam keeps what was saved before there were others', () => {
+  const box = new Map([['desilingo', JSON.stringify({ ...freshProgress, doneLessons: ['2-0'] })]]);
+  globalThis.localStorage = { getItem: (key: string) => box.get(key) ?? null, setItem: (key: string, value: string) => { box.set(key, value); } } as unknown as Storage;
+  assert.equal(progressKey('ml'), 'desilingo');
+  assert.deepEqual(getProgress().doneLessons, ['2-0']);
+  chooseLanguage('te');
+  assert.deepEqual(getProgress().doneLessons, []);
+  changeProgress((before) => ({ ...before, doneLessons: ['1-0'] }));
+  chooseLanguage('ml');
+  assert.deepEqual(getProgress().doneLessons, ['2-0']);
+  chooseLanguage('te');
+  assert.deepEqual(getProgress().doneLessons, ['1-0']);
+  assert.deepEqual([...box.keys()].sort(), ['desilingo', 'desilingo-language', 'desilingo-te']);
 });

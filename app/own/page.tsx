@@ -5,6 +5,7 @@ import { AppShell } from '@/components/AppShell';
 import { CallFlow } from '@/components/call/CallFlow';
 import { TopBar } from '@/components/TopBar';
 import { askScene, RequestFailed } from '@/lib/api';
+import { useCourse } from '@/lib/currentCourse';
 import { sceneFromOwn, type OwnScene } from '@/lib/course';
 import { inputLimits } from '@/lib/settings';
 
@@ -13,6 +14,7 @@ const fields = [['person', "Who you're talking to", 120], ['place', 'Where', 120
 
 export default function OwnSituationPage() {
   const router = useRouter();
+  const { code } = useCourse().language;
   const [situation, setSituation] = useState('');
   const [scene, setScene] = useState<OwnScene | null>(null);
   const [isChecked, setChecked] = useState(false);
@@ -26,7 +28,7 @@ export default function OwnSituationPage() {
     setProblem('');
     setBusy(true);
     try {
-      const answer = await askScene(typed);
+      const answer = await askScene(code, typed);
       if (answer.isBlocked) setProblem("DesiLingo can't play that one. Try another situation.");
       else setScene(answer.scene);
     } catch (error) {

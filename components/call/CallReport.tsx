@@ -18,7 +18,7 @@ function reportFor(session: CallSession): Asked | null {
   if (before) return before;
   const made = session.makeReportRequest();
   if (!made) return null;
-  const report = { firstLine: made.firstLine, answer: askReport(made.request) };
+  const report = { firstLine: made.firstLine, answer: askReport(session.settings.course.language.code, made.request) };
   asked.set(session, report);
   report.answer.catch(() => asked.delete(session));
   return report;
@@ -70,7 +70,7 @@ export function CallReport({ session }: { session: CallSession }) {
                 <span className="dim">{isLearner ? 'You' : name}</span>
                 <LineText line={line} />
                 {meaning ? <span className="dim">{meaning}</span> : null}
-                {isLearner && verdict ? <p className="said-note"><b>{verdictNames[verdict]}</b>{better ? <> Another way: {better.ro} · <span lang="ml">{better.ml}</span></> : null}</p> : null}
+                {isLearner && verdict ? <p className="said-note"><b>{verdictNames[verdict]}</b>{better ? <> Another way: {better.ro} · <span lang={session.settings.course.language.code}>{better.ml}</span></> : null}</p> : null}
               </div>
             </div>
           );

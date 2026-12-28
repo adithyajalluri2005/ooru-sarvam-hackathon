@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CallSession, type CallSettings, type CallTools } from '../lib/callSession.ts';
-import { sceneById, sceneFromOwn, type Line } from '../lib/course.ts';
+import { sceneFromOwn, type Line } from '../lib/course.ts';
 import type { Heard } from '../lib/recorder.ts';
+import { courseIn } from '../lib/server/courses.ts';
 import type { ReplyAnswer, TalkAnswer, TalkRequest } from '../lib/talkTypes.ts';
 
+const course = courseIn('ml');
 const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
 const line = (ml: string): Line => ({ ml, ro: `${ml} ro`, en: `${ml} en` });
 const answer = (part: Partial<ReplyAnswer> = {}): TalkAnswer => ({
@@ -12,7 +14,7 @@ const answer = (part: Partial<ReplyAnswer> = {}): TalkAnswer => ({
 });
 
 function makeCall(options: { sceneId?: string; isHelpOn?: boolean; talk?: (request: TalkRequest) => TalkAnswer | Error; hear?: () => string | Error; speak?: () => Error | null; play?: (text: string) => Promise<void> | null } = {}) {
-  const fixed = sceneById(options.sceneId === 'own' ? 'auto' : options.sceneId ?? 'auto');
+  const fixed = course.sceneById(options.sceneId === 'own' ? 'auto' : options.sceneId ?? 'auto');
   assert.ok(fixed);
   const scene = options.sceneId === 'own' ? sceneFromOwn(fixed) : fixed;
   const used = { talk: [] as TalkRequest[], hear: 0, speak: 0, missed: [] as Line[], speeds: [] as number[], endings: 0, now: 0 };
@@ -42,7 +44,7 @@ function makeCall(options: { sceneId?: string; isHelpOn?: boolean; talk?: (reque
     record: () => ({ result: new Promise<Heard>((resolve) => { say = resolve; }), stop: () => say({ kind: 'stopped' }) }),
     now: () => used.now, wait: async () => {}, newId: () => `turn ${used.talk.length}`,
   };
-  const settings: CallSettings = { scene, twist: '', isHelpOn: options.isHelpOn ?? false, hasMic: true, knownLines: [], missedWords: [], lastOpenings: [] };
+  const settings: CallSettings = { course, scene, twist: '', isHelpOn: options.isHelpOn ?? false, hasMic: true, knownLines: [], missedWords: [], lastOpenings: [] };
   const call = new CallSession(settings, tools, { onMissed: (better) => used.missed.push(better), onOpening() {}, onEnd: () => { used.endings++; } });
   const speakUp = async (heard: Heard = { kind: 'sound', sound: new Blob(['x']) }) => {
     say(heard);

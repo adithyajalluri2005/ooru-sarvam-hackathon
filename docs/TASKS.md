@@ -21,6 +21,7 @@
 | 10 | Make it safe and hard to break | Aakash | try |
 | 11 | Fix the wording | - | todo |
 | 12 | Submit | - | todo |
+| 13 | Five languages, twice the lessons | Aakash | try |
 
 **Suggested split, to agree together:** do 1 and 2 first, because everything stands on them. Then one person takes the lessons (3, 4, 8) and the other takes the calls (5, 6, 7, 9). They touch different files, so you rarely collide. Do 10, 11 and 12 together.
 
@@ -67,7 +68,7 @@ Build the lesson player and all seven tap exercises from "How a lesson works" in
 
 Wrong options must never mean the same as the right one. Show Manglish and Malayalam on every line, using one shared component.
 
-**Check:** a script plays all 105 lessons with random answers. None gets stuck, none has two identical options, and every question has at least one right answer.
+**Check:** a script plays all 210 lessons of each language with random answers. None gets stuck, none has two identical options, and every question has at least one right answer.
 
 #### Task 4. Sound, mic practice and progress
 Record all fixed lines once with a script and save them as files, so taps play instantly. Add the slow speaker and the optional "Say it, if you like". Save progress in the browser. Missed lines go into My words.
@@ -124,6 +125,11 @@ The limits in `docs/RULES.md` sections 2 and 5, no keys or transcripts in logs. 
 Aakash pastes in the corrections his Malayali friends copied from "Check the wording". Each starts with a line number such as `21.2`. Update the JSON, in both scripts, wherever that line appears, and re-record only the lines that changed. Then run `node scripts/curriculum.mjs`. Don't edit any line they didn't mention.
 
 **Check:** no old audio plays for a changed line. Write down how many lines they changed, because it's a good number for the pitch.
+
+#### Task 13. Five languages, twice the lessons
+The new Malayalam course, then Telugu, Tamil, Kannada and Hindi: a language choice, a voice for each, and separate progress. New wording stays marked beta until someone who grew up with the language has checked it.
+
+**Check:** someone who speaks each language plays one lesson and one call in it, and reads its first six modules on "Check the wording".
 
 #### Task 12. Submit
 README with a screenshot, the live link, how to run it, and which Sarvam products it uses. Test the live link in a private window on a laptop and a phone. Then help Aakash with a script for a short demo video that shows a real call.

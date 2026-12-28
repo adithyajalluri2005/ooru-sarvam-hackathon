@@ -1,4 +1,5 @@
 // Limits, times, model names and patience numbers. This is their only home.
+import type { LanguageCode } from './languages.ts';
 
 /** Which AI runs the conversation. The other one is the backup. */
 export const mainThinker: 'sarvam' | 'gemini' = 'sarvam';
@@ -11,8 +12,14 @@ export const models = {
   voice: 'bulbul:v4-flash',
 } as const;
 
-/** Bulbul speakers, made for Malayalam and picked by ear. After changing one, run `npm run record`. */
-export const speakers = { female: 'anagha_ml_companion', male: 'sreejith_ml_customer' } as const;
+/** Bulbul speakers, each made for its language. Malayalam was picked by ear, the others from Sarvam's list. After changing one, run `npm run record`. */
+export const speakers: Record<LanguageCode, { female: string; male: string }> = {
+  ml: { female: 'anagha_ml_companion', male: 'sreejith_ml_customer' },
+  te: { female: 'sravani_te_companion', male: 'charan_te_companion' },
+  ta: { female: 'nila_ta_customer', male: 'arun_ta_customer' },
+  kn: { female: 'sahana_kn_customer', male: 'darshan_kn_customer' },
+  hi: { female: 'roopa_hi_companion', male: 'kabir_hi_conversational' },
+};
 /** "Slow" plays the same recording at this speed, in lessons and in calls. */
 export const slowReplay = 0.7;
 

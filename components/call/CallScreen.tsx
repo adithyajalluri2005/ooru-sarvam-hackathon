@@ -5,16 +5,20 @@ import { Icon, type IconName } from '@/components/Icon';
 import { LineText } from '@/components/LineText';
 import type { CallSession, CallState, SpokenLine } from '@/lib/callSession';
 import { firstName, type Line } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { verdictNames } from '@/lib/patience';
 
 const looks = { ringing: '', thinking: 'think', talking: 'talk', listening: 'listen', problem: '', over: '' };
 
-function statusOf({ phase, hasMic, isMuted, problem, notice, helpWith }: CallState) {
+/** "Okay" ends an explanation. */
+const okayLine = '1.4';
+
+function statusOf({ phase, hasMic, isMuted, problem, notice, helpWith }: CallState, okay: string) {
   if (problem) return problem.text;
   if (phase === 'ringing') return 'Ringing';
   if (phase === 'talking') return helpWith ? 'Explaining' : 'Talking';
   if (phase === 'thinking') return notice || 'Thinking';
-  if (helpWith && hasMic && !isMuted) return 'Ask anything, or say sheri';
+  if (helpWith && hasMic && !isMuted) return `Ask anything, or say ${okay}`;
   if (!hasMic) return "Your turn. Tap the line you'd say";
   return isMuted ? 'Mic is off' : 'Your turn, just talk';
 }
@@ -22,6 +26,7 @@ function statusOf({ phase, hasMic, isMuted, problem, notice, helpWith }: CallSta
 export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: () => void }) {
   const state = useSyncExternalStore(session.subscribe, session.getState, session.getState);
   const { scene, isHelpOn } = session.settings;
+  const okay = useCourse().lineById(okayLine);
   const { phase, lines, helpWith, hasMic, isMuted, isTextShown, isHintShown, problem, notice, suggestions, patience } = state;
   const name = firstName(scene.person);
   const latest = lines.findLast((line) => !line.isLearner);
@@ -44,14 +49,14 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
       <div className="who">
         <div className="av"><FaceArt face={scene.face} /></div>
         <h1>{name}</h1>
-        <p className="stt" role="status">{statusOf(state)}</p>
+        <p className="stt" role="status">{statusOf(state, okay.ro)}</p>
         {isListening && theirs?.cue ? <p className="nud">{theirs.cue}</p> : null}
         <div className="cap" aria-live="polite">
           {showsHelp ? null : showsMine && mine ? <><LineText line={mine.line} size="big" /><p>You</p></> : theirs && isTextShown ? <><LineText line={theirs.line} size="big" />{isHelpOn ? <p>{theirs.line.en}</p> : null}</> : null}
         </div>
         {notice && phase !== 'thinking' ? <p className="nud">{notice}</p> : null}
         {isHelpOn && mine?.better && mine.verdict && phase !== 'thinking' ? (
-          <div className="nud"><b>{verdictNames[mine.verdict]}</b> Another way: {mine.better.ro} · <span lang="ml">{mine.better.ml}</span></div>
+          <div className="nud"><b>{verdictNames[mine.verdict]}</b> Another way: {mine.better.ro} · <span lang={session.settings.course.language.code}>{mine.better.ml}</span></div>
         ) : null}
       </div>
       <div className="stack">
@@ -76,6 +81,7 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
 
 /** What they just said, word by word, and two ways to hear it again. */
 function Help({ spoken, explanation, isListening, session }: { spoken: SpokenLine; explanation: Line | null; isListening: boolean; session: CallSession }) {
+  const okay = useCourse().lineById(okayLine);
   return (
     <section className="help" aria-label="What they said">
       <LineText line={spoken.line} size="big" />
@@ -89,7 +95,7 @@ function Help({ spoken, explanation, isListening, session }: { spoken: SpokenLin
         <ul>{spoken.words.map((word, index) => <li key={index}><LineText line={word} /><span>{word.en}</span></li>)}</ul>
       ) : null}
       {explanation ? <p className="explained">{explanation.ro}</p> : null}
-      <p>{explanation ? <>Ask about any word, in any language. Say <b lang="ml-Latn">sheri</b> (<span lang="ml">ശരി</span>) when you&apos;re ready to answer.</> : 'Or say one of these:'}</p>
+      <p>{explanation ? <>Ask about any word, in any language. Say <b>{okay.ro}</b> (<span lang={session.settings.course.language.code}>{okay.ml}</span>) when you&apos;re ready to answer.</> : 'Or say one of these:'}</p>
     </section>
   );
 }

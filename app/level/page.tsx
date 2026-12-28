@@ -2,16 +2,18 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { TopBar } from '@/components/TopBar';
+import { useCourse } from '@/lib/currentCourse';
 import { changeProgress } from '@/lib/progress';
 
 export default function LevelPage() {
+  const { language } = useCourse();
   return (
     <main className="pg narrow">
       <TopBar title="Where are you now?" backTo="/" />
       <div className="g2">
         <Link className="card" href="/learn" onClick={() => changeProgress((progress) => ({ ...progress, startModule: 1 }))}>
           <h2>I&apos;m a complete beginner</h2>
-          <p>Start with what you need on your first day in Kerala.</p>
+          <p>Start with what you need on your first day in {language.city}.</p>
           <span className="go">Start learning <Icon name="go" /></span>
         </Link>
         <Link className="card" href="/check">

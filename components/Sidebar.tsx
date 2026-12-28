@@ -1,6 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useCourse } from '@/lib/currentCourse';
+import { languages } from '@/lib/languages';
 import { Icon, type IconName } from './Icon';
 
 const places: { href: string; icon: IconName; name: string; alsoFor?: string[] }[] = [
@@ -12,6 +14,8 @@ const places: { href: string; icon: IconName; name: string; alsoFor?: string[] }
 
 export function Sidebar() {
   const path = usePathname();
+  const { code, name, nativeName } = useCourse().language;
+  const isBeta = languages.some((one) => one.code === code && one.isBeta);
   return (
     <nav className="side" aria-label="App">
       <Link href="/" className="logo">DesiLingo</Link>
@@ -20,7 +24,7 @@ export function Sidebar() {
           <Icon name={icon} />{name}
         </Link>
       ))}
-      <div className="lang"><b className="ml" lang="ml">മലയാളം</b><br />Learning Malayalam</div>
+      <Link className="lang" href="/me#language"><span><b className="ml" lang={code}>{nativeName}</b>{isBeta ? <small className="beta">beta</small> : null}<br />Learning {name}<br /><u>Change language</u></span></Link>
     </nav>
   );
 }

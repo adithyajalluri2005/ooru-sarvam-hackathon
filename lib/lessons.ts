@@ -1,5 +1,5 @@
 // Builds the six lessons of any module from the course. Tap and choose, and there is never one perfect sentence.
-import { allLines, faceOf, lessonsPerHalf, lineById, moduleById, moduleOfLine, type ConversationTurn, type CourseLine, type CourseModule, type Face, type Line, type Voice } from './course.ts';
+import { faceOf, lessonsPerHalf, moduleOfLine, type ConversationTurn, type Course, type CourseLine, type CourseModule, type Face, type Line, type Voice } from './course.ts';
 import type { SavedWord } from './progress.ts';
 
 export type Option = { ml: string; ro: string; en: string; isRight: boolean };
@@ -32,11 +32,11 @@ function otherLines(line: Line, count: number, pool: readonly CourseLine[]): Cou
   return chosen;
 }
 
-const upToModule = (moduleId: number) => allLines.filter((line) => moduleOfLine(line.id) <= Math.max(moduleId, 2));
+const upToModule = ({ allLines }: Course, moduleId: number) => allLines.filter((line) => moduleOfLine(line.id) <= Math.max(moduleId, 2));
 
-const whatDoesItMean = (line: CourseLine): Exercise => ({
+const whatDoesItMean = (course: Course, line: CourseLine): Exercise => ({
   kind: 'mean', line, lineId: line.id, title: 'What does this mean?', why: line.note,
-  options: shuffled([right(line), ...otherLines(line, 2, upToModule(moduleOfLine(line.id))).map(wrong)]),
+  options: shuffled([right(line), ...otherLines(line, 2, upToModule(course, moduleOfLine(line.id))).map(wrong)]),
 });
 
 function howDoYouSayIt(line: Line & { id?: string; note?: string }, pool: readonly CourseLine[]): Exercise {
@@ -56,7 +56,7 @@ function friendOrBook(line: CourseLine): Exercise | null {
 
 const tapThePairs = (lines: readonly Line[]): Exercise => ({ kind: 'pairs', title: 'Tap the pairs', lines: shuffled(lines), meanings: shuffled(lines) });
 
-function situationsOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
+function situationsOf({ lineById }: Course, courseModule: CourseModule, half: 1 | 2): Exercise[] {
   return courseModule.situations.filter((situation) => situation.half === half).map((situation) => ({
     kind: 'situation' as const, title: situation.q, why: situation.why ?? '',
     options: shuffled(situation.options
@@ -65,7 +65,7 @@ function situationsOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
   }));
 }
 
-function conversationOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
+function conversationOf({ lineById }: Course, courseModule: CourseModule, half: 1 | 2): Exercise[] {
   const { practiceCall } = courseModule;
   const conversation = half === 1 ? courseModule.conversation : courseModule.conversation2;
   return conversation.flatMap((turn, index) => (turn.who === 'them' ? [] : [{
@@ -79,31 +79,31 @@ function conversationOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
 const linesInPart = [[0, 1, 2, 5], [3, 4, 6, 7], null, [8, 9, 10, 13], [11, 12, 14, 15], null] as const;
 
 /** `part` is 0 to 5. */
-export function buildLesson(moduleId: number, part: number): Exercise[] {
-  const courseModule = moduleById(moduleId);
+export function buildLesson(course: Course, moduleId: number, part: number): Exercise[] {
+  const courseModule = course.moduleById(moduleId);
   if (!courseModule) throw new Error(`The course has no module ${moduleId}`);
   const positions = linesInPart[part];
   if (!positions) {
     const half = part < lessonsPerHalf ? 1 : 2;
     const lookUp = courseModule.lookUp.length ? [tapThePairs(shuffled(courseModule.lookUp).slice(0, 4))] : [];
-    return [...situationsOf(courseModule, half), ...lookUp, ...conversationOf(courseModule, half)];
+    return [...situationsOf(course, courseModule, half), ...lookUp, ...conversationOf(course, courseModule, half)];
   }
   const lines = positions.map((position) => courseModule.lines[position]).filter((line) => line !== undefined);
-  const older = shuffled(allLines.filter((line) => moduleOfLine(line.id) < moduleId)).slice(0, (part % lessonsPerHalf) + 1);
+  const older = shuffled(course.allLines.filter((line) => moduleOfLine(line.id) < moduleId)).slice(0, (part % lessonsPerHalf) + 1);
   const friend = lines.map(friendOrBook).find((exercise) => exercise !== null);
   return [
-    ...lines.flatMap((line, index) => [{ kind: 'card' as const, line }, index % 2 ? howDoYouSayIt(line, courseModule.lines) : whatDoesItMean(line)]),
+    ...lines.flatMap((line, index) => [{ kind: 'card' as const, line }, index % 2 ? howDoYouSayIt(line, courseModule.lines) : whatDoesItMean(course, line)]),
     tapThePairs(lines),
     ...(friend ? [friend] : []),
-    ...older.map(whatDoesItMean),
+    ...older.map((line) => whatDoesItMean(course, line)),
   ];
 }
 
 const checkLineIds = ['1.1', '2.1', '3.1', '5.2', '13.4', '21.2'];
 /** The six questions that let a book learner skip ahead. */
-export const buildLevelCheck = (): Exercise[] => checkLineIds.map((id) => howDoYouSayIt(lineById(id), upToModule(moduleOfLine(id))));
+export const buildLevelCheck = (course: Course): Exercise[] => checkLineIds.map((id) => howDoYouSayIt(course.lineById(id), upToModule(course, moduleOfLine(id))));
 
-export const buildWordQuiz = (words: readonly SavedWord[]): Exercise[] =>
+export const buildWordQuiz = ({ allLines }: Course, words: readonly SavedWord[]): Exercise[] =>
   words.slice(0, 6).map((word) => howDoYouSayIt(allLines.find((line) => line.ml === word.ml) ?? word, allLines));
 
 /** The same question again, with its options in a new order. */

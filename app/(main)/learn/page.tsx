@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
-import { firstName, lessonKey, lessonsPerModule, moduleById, modules, nextLesson, sceneById, stages, type CourseModule } from '@/lib/course';
+import { firstName, lessonKey, lessonsPerModule, type CourseModule } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { useProgress } from '@/lib/progress';
 
 const parts = Array.from({ length: lessonsPerModule }, (_, part) => part);
@@ -26,6 +27,7 @@ function ModuleCard({ module, doneLessons, nextPart }: { module: CourseModule; d
 
 /** One call at the end of each stage, when there are enough words for a real chat. */
 function StageCall({ moduleId, doneCalls }: { moduleId: number | undefined; doneCalls: number[] }) {
+  const { sceneById } = useCourse();
   const scene = moduleId === undefined ? null : sceneById(String(moduleId));
   if (!scene) return null;
   const isDone = doneCalls.includes(Number(scene.id));
@@ -38,11 +40,12 @@ function StageCall({ moduleId, doneCalls }: { moduleId: number | undefined; done
 }
 
 export default function LearnPage() {
+  const { language, moduleById, modules, nextLesson, stages } = useCourse();
   const { progress } = useProgress();
   const next = nextLesson(progress.doneLessons, progress.startModule) ?? nextLesson(progress.doneLessons);
   return (
     <div className="pg">
-      <header><h1>Learn</h1><p className="dim">Five-minute lessons. Listen, tap, choose. {modules.length} modules, from your first day in Kerala to real friendships.</p></header>
+      <header><h1>Learn</h1><p className="dim">Five-minute lessons. Listen, tap, choose. {modules.length} modules, from your first day in {language.city} to real friendships.</p></header>
       {next ? (
         <div className="band">
           <div><h2>{next.module.name}</h2><p>Module {next.module.id}, lesson {next.part + 1} of {lessonsPerModule}</p></div>

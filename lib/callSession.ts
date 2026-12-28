@@ -1,7 +1,6 @@
 // One voice call, from ringing to the result. It knows nothing about React or the network: those come in as tools,
 // so tests can play whole calls with pretend ones.
-import { askForHelp, isGoingOn, isGuidedCall, type Line, type Scene, type Voice } from './course.ts';
-import { toManglish } from './manglish.ts';
+import { isGuidedCall, type Course, type Line, type Scene, type Voice } from './course.ts';
 import { patienceAfter, type Moment } from './patience.ts';
 import type { Heard, Recording } from './recorder.ts';
 import { call, inputLimits, patience as patienceRules, slowReplay } from './settings.ts';
@@ -30,6 +29,7 @@ export type CallEvents = {
 };
 
 export type CallSettings = {
+  course: Pick<Course, 'language' | 'askForHelp' | 'isGoingOn' | 'toLatin'>;
   scene: Scene; twist: string; isHelpOn: boolean; hasMic: boolean;
   knownLines: string[]; missedWords: string[]; lastOpenings: string[];
 };
@@ -127,7 +127,7 @@ export class CallSession {
     if (this.state.phase !== 'listening') return;
     this.interrupt();
     // A tapped answer needs no more help.
-    if (line.ml !== askForHelp.ml) this.endHelp();
+    if (line.ml !== this.settings.course.askForHelp.ml) this.endHelp();
     void this.learnerSays(line);
   };
 
@@ -140,7 +140,10 @@ export class CallSession {
   }
 
   /** Says "I didn't get that" for the learner, so the other person explains. */
-  askForHelp = () => this.tapLine({ ml: askForHelp.ml, ro: askForHelp.ro, en: askForHelp.en });
+  askForHelp = () => {
+    const { ml, ro, en } = this.settings.course.askForHelp;
+    this.tapLine({ ml, ro, en });
+  };
 
   /** The help is over: back to the same line. */
   goOn = () => {
@@ -357,13 +360,13 @@ export class CallSession {
       this.change({ notice: "I didn't catch that. Say it once more.", isHintShown: this.emptyHearings > 1 });
       return this.listen();
     }
-    return this.learnerSays({ ml: text.trim(), ro: toManglish(text.trim()), en: '' });
+    return this.learnerSays({ ml: text.trim(), ro: this.settings.course.toLatin(text.trim()), en: '' });
   }
 
   private learnerSays(line: Line): Promise<void> {
     this.silences = 0;
     this.emptyHearings = 0;
-    const isReady = this.state.helpWith !== null && isGoingOn(line.ml);
+    const isReady = this.state.helpWith !== null && this.settings.course.isGoingOn(line.ml);
     this.change({ lines: [...this.state.lines, { isLearner: true, line, ...(isReady ? { isHelp: true } : {}) }], isHintShown: false });
     if (isReady) return this.sayItAgain();
     return this.ask(this.makeRequest(line.ml));

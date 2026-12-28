@@ -128,7 +128,8 @@ kbd{font:600 14px "Anek Malayalam",sans-serif;border:2px solid var(--line);borde
 .help{background:#fff;color:#33102d;border-radius:28px;padding:16px 22px;max-width:760px;width:100%;margin:auto;display:grid;gap:10px;justify-items:center;text-align:center}
 .help .two b{color:#33102d}
 .help ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:0}
-.help li{background:var(--soft);border-radius:16px;padding:6px 14px;display:grid;justify-items:center;font-size:15px}
+/* The panel is always light, so its boxes are too. */
+.help li{background:#fff1c9;color:#33102d;border-radius:16px;padding:6px 14px;display:grid;justify-items:center;font-size:15px}
 .help .acts{justify-content:center}
 .lines button:disabled{opacity:.5;cursor:default}
 .stage-call{grid-template-columns:1fr auto;align-items:center}
@@ -167,7 +168,7 @@ details.tr{border:2px solid var(--line);border-radius:20px;padding:12px 18px}
   .bare .pg{padding-bottom:24px}
 }
 
-/* one line, always both ways: Manglish and Malayalam */
+/* one line, always both ways: English letters and its own script */
 .two{display:block}
 .two b{display:block;font-family:"Baloo Chettan 2","Anek Malayalam",sans-serif;font-weight:700;line-height:1.2;color:var(--ink)}
 .two b+b{font-weight:600;opacity:.82}
@@ -256,8 +257,10 @@ a.card:hover{border-color:var(--pink)}
 .chips button:disabled{opacity:.6;cursor:default}
 .ctl button:disabled{opacity:.45;cursor:default}
 .shell main .pg.ex{min-height:0}
-/* Baloo pulls joined Malayalam letters apart, so whole lines in script use Anek. */
-.two b[lang=ml]{font-family:"Anek Malayalam",sans-serif;line-height:1.35}
+/* Baloo pulls joined Malayalam letters apart, so whole lines in script use Anek. The other scripts use the device's own font. */
+.two b.own{font-family:"Anek Malayalam",system-ui,sans-serif;line-height:1.35}
+.beta{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:9px;background:var(--plum);color:#fff;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.chips [aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
 .side a.logo{font-family:"Baloo Chettan 2",sans-serif;font-size:34px;font-weight:800;padding:0 12px 18px}
 .side a.logo:hover{background:none}
 /* The five call buttons must always be on the screen, even on a short laptop. */
@@ -294,4 +297,7 @@ a.card:hover{border-color:var(--pink)}
   .help li{padding:4px 10px;font-size:14px}
   .help li b{font-size:15px}
 }
-.help .explained{font-size:15px;border-top:2px solid var(--soft);padding-top:8px;max-width:60ch}
+.help .explained{font-size:15px;border-top:2px solid #fff1c9;padding-top:8px;max-width:60ch}
+/* Six lessons fit on one row: the first conversation is after the third, the second after the sixth. */
+.mod .pips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mod .pips a{min-width:0;padding:0}

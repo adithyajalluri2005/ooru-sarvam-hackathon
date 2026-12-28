@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation';
 import { AppShell } from '@/components/AppShell';
 import { ScreenState } from '@/components/ScreenState';
 import { TopBar } from '@/components/TopBar';
-import { assignments, isAssignmentOpen, moduleById, sceneById } from '@/lib/course';
+import { isAssignmentOpen } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { useProgress } from '@/lib/progress';
 import { CallFlow } from './CallFlow';
 
@@ -12,6 +13,7 @@ import { CallFlow } from './CallFlow';
 export function CallGate({ sceneId }: { sceneId: string }) {
   const router = useRouter();
   const { progress, isReady } = useProgress();
+  const { assignments, moduleById, sceneById } = useCourse();
   const scene = sceneById(sceneId);
   const assignment = assignments.find((one) => one.id === sceneId);
   if (!scene) return null;
@@ -22,7 +24,7 @@ export function CallGate({ sceneId }: { sceneId: string }) {
       <AppShell>
         <div className="pg">
           <TopBar title={assignment.name} backTo="/talk" />
-          <ScreenState kind="empty" title="Not open yet" text={`Finish “${needed?.name ?? ''}” to open this one.`} action={<Link className="btn" href={`/lesson/${assignment.opensAfterModule}/1`}>Go to the lesson</Link>} />
+          <ScreenState kind="empty" title="Not open yet" text={`Do the first three lessons of “${needed?.name ?? ''}” to open this one.`} action={<Link className="btn" href={`/lesson/${assignment.opensAfterModule}/1`}>Go to the lesson</Link>} />
         </div>
       </AppShell>
     );

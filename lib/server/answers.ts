@@ -1,6 +1,5 @@
 // Reads what the AI sent back. Nothing from an AI is used before it has been through here.
-import type { Line } from '../course.ts';
-import { isMalayalamScript, toManglish } from '../manglish.ts';
+import type { Course, Line } from '../course.ts';
 import { verdicts } from '../patience.ts';
 import { likeness } from '../similar.ts';
 import type { ReplyAnswer } from '../talkTypes.ts';
@@ -9,9 +8,9 @@ export const text = { type: 'string' };
 export const shapeOf = (properties: Record<string, object>) => ({ type: 'object', properties, required: Object.keys(properties) });
 export const verdictShape = { type: 'string', enum: verdicts };
 const lineShape = shapeOf({ ml: text, ro: text, en: text });
-export const talkShape = shapeOf({
+export const talkShape = ({ language }: Course) => shapeOf({
   // The first three come first on purpose: naming them makes the AI look at the learner's line before it judges.
-  language: { type: 'string', enum: ['malayalam', 'mixed', 'english', 'none'] }, book_words: text, confused: { type: 'boolean' },
+  language: { type: 'string', enum: [language.name.toLowerCase(), 'mixed', 'english', 'none'] }, book_words: text, confused: { type: 'boolean' },
   verdict: verdictShape, better: lineShape, reply: lineShape, words: { type: 'array', items: lineShape }, new_word: lineShape,
   suggestions: { type: 'array', items: lineShape }, done: { type: 'boolean' }, blocked: { type: 'boolean' },
 });
@@ -19,14 +18,11 @@ export const talkShape = shapeOf({
 export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 export const words = (value: unknown, longest: number) => (typeof value === 'string' ? value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, longest) : '');
 
-/** The AI sometimes slips letters of another script, such as Chinese, into the middle of a word. */
-export const hasForeignLetters = (line: string) => /[^\p{Script=Malayalam}\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(line);
-
-/** The AI's own Manglish has slips, such as "ponno" for "pono", so we spell the words the way the course does.
+/** The AI's own English letters have slips, such as "ponno" for "pono", so we spell the words the way the course does.
  *  Its spelling is kept only for a word that seems to be English, such as "coffee", which we would write "kofi". */
-function manglishOf(ml: string, ro: string): string {
-  const [ours, theirs] = [toManglish(ml).split(' '), ro.replace(/-/g, '').split(' ')];
-  if (ours.length !== theirs.length || hasForeignLetters(ro) || isMalayalamScript(ro)) return ours.join(' ');
+function latinOf(course: Course, ml: string, ro: string): string {
+  const [ours, theirs] = [course.toLatin(ml).split(' '), ro.replace(/-/g, '').split(' ')];
+  if (ours.length !== theirs.length || course.hasForeignLetters(ro) || course.hasScript(ro)) return ours.join(' ');
   return ours.map((word, index) => {
     const other = theirs[index] ?? word;
     const alike = likeness(word, other);
@@ -34,25 +30,25 @@ function manglishOf(ml: string, ro: string): string {
   }).join(' ');
 }
 
-/** A line the AI wrote. It must be Malayalam script. */
-function readLine(value: unknown): Line | null {
+/** A line the AI wrote. It must be in the language's own script. */
+function readLine(course: Course, value: unknown): Line | null {
   if (!isRecord(value)) return null;
   const ml = words(value.ml, 200);
-  if (!isMalayalamScript(ml) || hasForeignLetters(ml)) return null;
-  return { ml, ro: manglishOf(ml, words(value.ro, 260)), en: words(value.en, 260) };
+  if (!course.hasScript(ml) || course.hasForeignLetters(ml)) return null;
+  return { ml, ro: latinOf(course, ml, words(value.ro, 260)), en: words(value.en, 260) };
 }
-const readLines = (value: unknown) => (Array.isArray(value) ? value : []).map(readLine).filter((line): line is Line => line !== null);
+const readLines = (course: Course, value: unknown) => (Array.isArray(value) ? value : []).map((one) => readLine(course, one)).filter((line): line is Line => line !== null);
 
 export type Blocked = { isBlocked: true };
 /** What the AI answered, plus whether it thinks the learner is lost. */
 export type Judged = Blocked | (ReplyAnswer & { isConfused: boolean });
 
-export function readTalk(value: unknown): Judged | null {
+export function readTalk(course: Course, value: unknown): Judged | null {
   if (!isRecord(value)) return null;
   if (value.blocked === true) return { isBlocked: true };
-  const reply = readLine(value.reply);
+  const reply = readLine(course, value.reply);
   const isConfused = value.confused === true;
-  const newWord = readLine(value.new_word);
+  const newWord = readLine(course, value.new_word);
   // Asking for help is never a mistake, whatever language it was in.
   const named = verdicts.find((one) => one === value.verdict);
   // The AI sometimes names the language as English and then calls the line natural anyway.
@@ -60,10 +56,10 @@ export function readTalk(value: unknown): Judged | null {
   const isNatural = verdict === 'natural' || verdict === 'none';
   if (!reply || !verdict || !Array.isArray(value.suggestions)) return null;
   return {
-    isBlocked: false, help: null, verdict, isConfused, better: isNatural ? null : readLine(value.better), reply,
-    words: readLines(value.words).filter((line) => line.en !== '').slice(0, 20),
+    isBlocked: false, help: null, verdict, isConfused, better: isNatural ? null : readLine(course, value.better), reply,
+    words: readLines(course, value.words).filter((line) => line.en !== '').slice(0, 20),
     newWord: newWord && newWord.ml.split(' ').length < 3 ? newWord : null,
-    suggestions: readLines(value.suggestions).slice(0, 3), isGoalReached: value.done === true,
+    suggestions: readLines(course, value.suggestions).slice(0, 3), isGoalReached: value.done === true,
   };
 }
 

@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
+import { useCourse } from '@/lib/currentCourse';
+import type { LanguageCode } from '@/lib/languages';
 import { askedAgain, isQuestion, type Exercise } from '@/lib/lessons';
 import { changeProgress, withItem, withMissedWord, withRightAnswer } from '@/lib/progress';
 import { playLine, stopSound } from '@/lib/sound';
@@ -17,15 +19,16 @@ type Props = {
   onFinish: (score: LessonScore) => void;
 };
 
-function playAtStart(exercise: Exercise) {
-  if (exercise.kind === 'card') return playLine(exercise.line.ml);
-  if (exercise.kind === 'mean') return playLine(exercise.line.ml);
+function playAtStart(code: LanguageCode, exercise: Exercise) {
+  if (exercise.kind === 'card') return playLine(code, exercise.line.ml);
+  if (exercise.kind === 'mean') return playLine(code, exercise.line.ml);
   const before = exercise.kind === 'reply' ? exercise.before.at(-1) : undefined;
-  if (exercise.kind === 'reply' && before) return playLine(before.ml, exercise.theirVoice);
+  if (exercise.kind === 'reply' && before) return playLine(code, before.ml, exercise.theirVoice);
   return null;
 }
 
 export function LessonPlayer({ exercises, isCheck = false, onClose, onFinish }: Props) {
+  const { code } = useCourse().language;
   const [steps, setSteps] = useState(exercises);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -35,7 +38,7 @@ export function LessonPlayer({ exercises, isCheck = false, onClose, onFinish }: 
 
   useEffect(() => {
     const first = steps[index];
-    if (first) void playAtStart(first);
+    if (first) void playAtStart(code, first);
     return stopSound;
     // Only a new step plays. Adding a missed question to the end must not play this one again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -49,7 +52,7 @@ export function LessonPlayer({ exercises, isCheck = false, onClose, onFinish }: 
     if (!option) return;
     setPicked(optionIndex);
     if (index < exercises.length) setScore(({ right, asked }) => ({ right: right + (option.isRight ? 1 : 0), asked: asked + 1 }));
-    if (option.isRight && exercise.kind !== 'mean') void playLine(option.ml);
+    if (option.isRight && exercise.kind !== 'mean') void playLine(code, option.ml);
     if (isCheck) return;
     if (!option.isRight) setSteps((all) => [...all, askedAgain(exercise)]);
     if (!('line' in exercise)) return;

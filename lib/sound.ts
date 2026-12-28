@@ -1,6 +1,7 @@
 // The one place that plays sound. One player, so two lines never talk over each other.
 import type { Voice } from './course.ts';
-import { soundFileName } from './soundFiles.ts';
+import type { LanguageCode } from './languages.ts';
+import { soundPath } from './soundFiles.ts';
 
 export type HowItEnded = 'ended' | 'stopped' | 'failed';
 const silentSound = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -42,4 +43,4 @@ export function playSound(url: string, speed = 1): Promise<HowItEnded> {
 }
 
 /** Plays a recorded course line. */
-export const playLine = (ml: string, voice: Voice = 'female', speed = 1) => playSound(`/sound/ml/${soundFileName({ ml, voice })}`, speed);
+export const playLine = (code: LanguageCode, ml: string, voice: Voice = 'female', speed = 1) => playSound(soundPath(code, { ml, voice }), speed);

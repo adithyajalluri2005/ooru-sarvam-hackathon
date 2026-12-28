@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PrivacyNote } from '@/components/PrivacyNote';
 import { askCheck, askHear, RequestFailed } from '@/lib/api';
 import type { CourseLine } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { changeProgress, getProgress } from '@/lib/progress';
 import { canRecord, recordLine, releaseMic, type Recording } from '@/lib/recorder';
 import { stopSound } from '@/lib/sound';
@@ -15,6 +16,7 @@ type Mic =
 
 /** "Say it, if you like". It says what it heard, and never stops the learner from carrying on. */
 export function LessonMic({ line }: { line: CourseLine }) {
+  const { code } = useCourse().language;
   const [mic, setMic] = useState<Mic>({ step: 'ready' });
   const recording = useRef<Recording | null>(null);
   const isGone = useRef(false);
@@ -41,10 +43,10 @@ export function LessonMic({ line }: { line: CourseLine }) {
     if (heard.kind === 'silence') return setMic({ step: 'problem', text: "I didn't hear anything. Try again a little louder, or carry on." });
     setMic({ step: 'checking' });
     try {
-      const text = await askHear(heard.sound);
+      const text = await askHear(code, heard.sound);
       if (isGone.current) return;
       if (!text) return setMic({ step: 'problem', text: "I didn't catch any words. Try again, or carry on." });
-      const check = await askCheck(line.id, text);
+      const check = await askCheck(code, line.id, text);
       if (!isGone.current) setMic({ step: 'heard', heard: text, check });
     } catch (error) {
       if (!isGone.current) setMic({ step: 'problem', text: `${error instanceof RequestFailed ? error.message : "I couldn't check that one."} Try again, or carry on.` });
@@ -79,11 +81,12 @@ export function LessonMic({ line }: { line: CourseLine }) {
 }
 
 function MicNote({ mic, line }: { mic: Mic; line: CourseLine }) {
+  const { code } = useCourse().language;
   if (mic.step === 'problem') return mic.text;
   if (mic.step === 'ready') return <span className="dim">Try it out loud. I tell you what I heard.</span>;
   if (mic.step !== 'heard') return null;
   const { works, meaning, ro } = mic.check;
-  const heard = <>Heard <b>“{ro} · <span lang="ml">{mic.heard}</span>”</b>.</>;
+  const heard = <>Heard <b>“{ro} · <span lang={code}>{mic.heard}</span>”</b>.</>;
   if (works) return <>{heard} That works.</>;
   return <>{heard} {meaning ? `That means “${meaning}”.` : "I couldn't make sense of that."} This line means “{line.en}”. Try again, or carry on.</>;
 }

@@ -1,6 +1,8 @@
-// Saved progress. Lives in this browser only.
+// Saved progress, separate for each language. Lives in this browser only.
 import { useSyncExternalStore } from 'react';
-import { allLines, type Line } from './course.ts';
+import { isLineId, type Line } from './course.ts';
+import { getLanguage, onLanguageChange } from './languageChoice.ts';
+import { firstLanguage, type LanguageCode } from './languages.ts';
 
 export type SavedWord = Line & { why: string; rightInARow: number };
 export type Progress = {
@@ -18,9 +20,9 @@ export type Progress = {
   hasAgreedToMic: boolean;
 };
 
-const storageKey = 'desilingo';
+/** Malayalam came first and keeps the old name, so nobody loses their progress. */
+export const progressKey = (code: LanguageCode) => (code === firstLanguage ? 'desilingo' : `desilingo-${code}`);
 const rightAnswersToLeave = 2;
-const lineIds = new Set(allLines.map((line) => line.id));
 
 export const freshProgress: Progress = {
   doneLines: [], doneLessons: [], doneCalls: [], words: [], openings: [], corrections: {},
@@ -39,12 +41,12 @@ export function readProgress(saved: string | null): Progress {
   if (!isRecord(data)) throw new Error('Saved progress has the wrong shape');
   const corrections = isRecord(data.corrections) ? Object.entries(data.corrections) : [];
   return {
-    doneLines: texts(data.doneLines).filter((id) => lineIds.has(id)),
+    doneLines: texts(data.doneLines).filter(isLineId),
     doneLessons: texts(data.doneLessons),
     doneCalls: Array.isArray(data.doneCalls) ? data.doneCalls.filter((id): id is number => typeof id === 'number') : [],
     words: Array.isArray(data.words) ? data.words.filter(isWord).map((word) => ({ ...word, rightInARow: count(word.rightInARow) })) : [],
     openings: texts(data.openings).slice(0, 3),
-    corrections: Object.fromEntries(corrections.filter((entry): entry is [string, string] => typeof entry[1] === 'string' && lineIds.has(entry[0]))),
+    corrections: Object.fromEntries(corrections.filter((entry): entry is [string, string] => typeof entry[1] === 'string' && isLineId(entry[0]))),
     longestTalkMs: count(data.longestTalkMs),
     goalsReached: count(data.goalsReached),
     isEverythingOpen: data.isEverythingOpen === true,
@@ -71,19 +73,24 @@ export function withRightAnswer(progress: Progress, ml: string): Progress {
 
 type Store = { progress: Progress; isReady: boolean; problem: string };
 const serverStore: Store = { progress: freshProgress, isReady: false, problem: '' };
-let store: Store | null = null;
+const stores = new Map<LanguageCode, Store>();
 const listeners = new Set<() => void>();
 
-function load(): Store {
+function load(code: LanguageCode): Store {
   try {
-    return { progress: readProgress(localStorage.getItem(storageKey)), isReady: true, problem: '' };
+    return { progress: readProgress(localStorage.getItem(progressKey(code))), isReady: true, problem: '' };
   } catch (error) {
     console.warn('Could not read saved progress', error);
     return { progress: freshProgress, isReady: true, problem: "Your saved progress couldn't be read, so you're starting fresh." };
   }
 }
 
-const current = () => (store ??= load());
+function current(): Store {
+  const code = getLanguage();
+  const store = stores.get(code) ?? load(code);
+  stores.set(code, store);
+  return store;
+}
 
 export const getProgress = () => current().progress;
 
@@ -91,25 +98,28 @@ export function changeProgress(change: (progress: Progress) => Progress) {
   const progress = change(current().progress);
   let problem = '';
   try {
-    localStorage.setItem(storageKey, JSON.stringify(progress));
+    localStorage.setItem(progressKey(getLanguage()), JSON.stringify(progress));
   } catch (error) {
     console.warn('Could not save progress', error);
     problem = "This browser isn't letting DesiLingo save, so your progress goes when you close the page.";
   }
-  store = { progress, isReady: true, problem };
+  stores.set(getLanguage(), { progress, isReady: true, problem });
   listeners.forEach((tell) => tell());
 }
 
 function subscribe(tell: () => void) {
   const onOtherTab = (event: StorageEvent) => {
-    if (event.key !== storageKey) return;
-    store = load();
+    const code = getLanguage();
+    if (event.key !== progressKey(code)) return;
+    stores.set(code, load(code));
     tell();
   };
   listeners.add(tell);
+  const stopFollowing = onLanguageChange(tell);
   window.addEventListener('storage', onOtherTab);
   return () => {
     listeners.delete(tell);
+    stopFollowing();
     window.removeEventListener('storage', onOtherTab);
   };
 }

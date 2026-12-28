@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { askSpeak } from '@/lib/api';
 import { compareCases, compareThinkers, type CompareThinker } from '@/lib/compareCases';
-import { sceneById } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { playSound, unlockSound } from '@/lib/sound';
 import type { TalkAnswer } from '@/lib/talkTypes';
 import { LineText } from './LineText';
@@ -23,6 +23,7 @@ async function askOne(index: number, thinker: CompareThinker): Promise<Result> {
 }
 
 export function CompareScreen() {
+  const { sceneById } = useCourse();
   const [results, setResults] = useState<Record<string, Result>>({});
   const [votes, setVotes] = useState<Record<number, CompareThinker>>({});
 
@@ -36,7 +37,7 @@ export function CompareScreen() {
   }
   async function listen(index: number, ml: string) {
     unlockSound();
-    await playSound(await askSpeak(ml, sceneById(compareCases[index]?.sceneId ?? '')?.voice ?? 'female'));
+    await playSound(await askSpeak('ml', ml, sceneById(compareCases[index]?.sceneId ?? '')?.voice ?? 'female'));
   }
   const summary = (thinker: CompareThinker) => {
     const ready = compareCases.map((_, index) => results[nameOf(index, thinker)]).filter((one) => one !== undefined).filter((one) => one.state === 'ready');

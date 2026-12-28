@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { LineText } from '@/components/LineText';
+import { useCourse } from '@/lib/currentCourse';
 import type { Exercise } from '@/lib/lessons';
 import { playLine } from '@/lib/sound';
 
@@ -8,13 +9,14 @@ type Pairs = Extract<Exercise, { kind: 'pairs' }>;
 type Tapped = { side: 'line' | 'meaning'; ml: string };
 
 export function PairsExercise({ exercise, onDone }: { exercise: Pairs; onDone: () => void }) {
+  const { code } = useCourse().language;
   const [matched, setMatched] = useState<string[]>([]);
   const [first, setFirst] = useState<Tapped | null>(null);
   const [missed, setMissed] = useState<Tapped | null>(null);
   const isSame = (one: Tapped | null, side: Tapped['side'], ml: string) => one?.side === side && one.ml === ml;
 
   function tap(side: Tapped['side'], ml: string) {
-    if (side === 'line') void playLine(ml);
+    if (side === 'line') void playLine(code, ml);
     setMissed(null);
     if (!first || first.side === side) return setFirst({ side, ml });
     setFirst(null);

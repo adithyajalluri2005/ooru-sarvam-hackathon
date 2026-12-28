@@ -36,6 +36,10 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 | 10 | Is there a call after every module? | no: one at the end of each of the five stages, plus the five set conversations and your own situation. **Aakash: yes** | in calls after a single module most words had never been taught. Changes L5 in the PRD |
 | 11 | What happens when the learner is lost in a call? | the talk stops, the person explains the whole line in English, answers any more questions, asks "povaam?", and then says the same line again. It never costs patience. **Aakash: this is Aakash's own design** | before, the talk just carried on. Explaining one word and rewording the line wasn't enough |
 | 12 | Which voices? | `bulbul:v4-flash` with anagha and sreejith, both made for Malayalam. **Aakash: yes, by ear** | the v3 voices didn't pronounce Malayalam well |
+| 13 | One app from both people's calls? | yes. Adithya's guided calls in Talk, and Aakash's help when lost, stage calls and voices. The food call after module 5 is left out, because of row 10. It's still on Adithya's branch. **Aakash: yes** | two versions were growing apart |
+| 14 | Five languages instead of one? | yes, with the four new ones marked beta. **Aakash: yes** | it was "later" in the PRD. Changes `AGENTS.md`: the first lines, and section 5, which says the course lives only in `course/malayalam.json` and names Manglish and Malayalam script |
+| 15 | When does a conversation in Talk open, now that a module has six lessons? | after the first three. **Aakash: approved in the plan** | nothing that was open closes again |
+| 16 | Which voices for the new languages? | one woman and one man made for each, listed in `lib/settings.ts`. **Aakash: "use your picks"** | nobody has compared them by ear yet |
 
 ## What we kept from the Tamil prototype
 

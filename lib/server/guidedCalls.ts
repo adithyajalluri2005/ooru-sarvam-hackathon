@@ -1,13 +1,12 @@
 // The calls in Talk: an auto ride, a tea stall, a market, a plan and a visit. Each has one errand and ends when it's done.
 // The other person speaks lines from the course, so everything can be answered with words the lessons taught.
-import { assignments, isInFirstHalf, lineById, moduleOfLine, modulesFor, type CourseModule, type Line, type Scene } from '../course.ts';
+import { isInFirstHalf, moduleOfLine, type Course, type CourseModule, type Line, type Scene } from '../course.ts';
 import { verdicts } from '../patience.ts';
 import type { ReplyAnswer, TalkRequest } from '../talkTypes.ts';
 import { fairVerdict, isNearlySame, isRecord, readTalk, shapeOf, talkShape, verdictShape, type Blocked, type Judged } from './answers.ts';
 import { think, type Allowance } from './gemini.ts';
 import { askAgain, recoverLesson, talkPrompt, type AgainReason, type Question } from './prompt.ts';
 
-const autoModule = assignments.find((one) => one.id === 'auto')?.opensAfterModule;
 const driverMoves = ['other', 'price', 'objection', 'lower', 'left', 'stop', 'repeat', 'digital', 'no_change', 'paid'] as const;
 const driverShape = shapeOf({ station: { type: 'boolean' }, move: { type: 'string', enum: driverMoves }, verdict: verdictShape, blocked: { type: 'boolean' } });
 const orderItems = ['none', 'meal', 'two_teas', 'wrong'] as const;
@@ -45,7 +44,7 @@ function lessonStep(dialogue: CourseModule['conversation'], request: TalkRequest
 }
 
 /** The tea stall follows its sample talk. A course without one plays the stall like any other guided call. */
-function teaExample() {
+function teaExample({ assignments }: Course) {
   const sample = assignments.find((one) => one.id === 'chai')?.sampleTalk;
   if (!sample?.turns || !sample.goodbye) return null;
   const turns = sample.turns.map(({ says, options }) => {
@@ -57,10 +56,11 @@ function teaExample() {
 }
 
 /** What the AI is asked: the scene, its module, and the earlier cards this learner has finished. */
-export function guidedQuestion(request: TalkRequest, scene: Scene, useDriverMoves = false) {
-  const lesson = modulesFor(scene.id).at(-1);
+export function guidedQuestion(course: Course, request: TalkRequest, scene: Scene, useDriverMoves = false) {
+  const lesson = course.modulesFor(scene.id).at(-1);
   if (!lesson) throw new Error('This scene has no module');
-  const tea = scene.id === 'chai' ? teaExample() : null;
+  const tea = scene.id === 'chai' ? teaExample(course) : null;
+  const isAuto = scene.id === 'auto';
   const dialogue = tea
     ? tea.turns.flatMap(({ reply, hint }) => [{ ...reply, who: 'them' as const }, { ...hint, who: 'you' as const }])
     : lesson.conversation;
@@ -68,7 +68,7 @@ export function guidedQuestion(request: TalkRequest, scene: Scene, useDriverMove
   // The call opens after the first half of its module, so lines of the second half count like earlier cards: only once learnt.
   const halfLines = lesson.lines.filter((line) => isInFirstHalf(line.id));
   const isEarlier = (id: string) => moduleOfLine(id) < lesson.id || (moduleOfLine(id) === lesson.id && !isInFirstHalf(id));
-  const earlier = [...new Set(request.knownLines)].map(lineById).filter((line) => isEarlier(line.id));
+  const earlier = [...new Set(request.knownLines)].map(course.lineById).filter((line) => isEarlier(line.id));
   const targets = tea ? [] : halfLines.filter((line) => line.kind === 'say');
   const review = earlier.filter((line) => line.kind === 'say');
   const current = onceEach([...targets, ...dialogue.filter((line) => line.who === 'you'), ...extras]);
@@ -80,10 +80,10 @@ export function guidedQuestion(request: TalkRequest, scene: Scene, useDriverMove
   const plannedTurns = (tea?.turns.length ?? targets.length) + Math.min(3, review.length);
   const hasMore = exchanges < plannedTurns && request.stage !== 'closing' && request.stage !== 'last';
   const vocabulary = new Set([...local, ...dialogue, ...answers].flatMap((line) => spokenWords(line.ml)));
-  const driverExamples = lesson.id === autoModule ? [...targets, ...earlier.filter((line) => line.id === '3.6' || line.kind === 'say')] : [];
+  const driverExamples = isAuto ? [...targets, ...earlier.filter((line) => line.id === '3.6' || line.kind === 'say')] : [];
   const step = lessonStep(dialogue, request);
   const partners = onceEach([...local, ...dialogue.filter((line) => line.who === 'them')]);
-  const question = talkPrompt({
+  const question = talkPrompt(course, {
     ...scene, twist: request.twist, log: request.log, learnerLine: request.learnerLine,
     stage: request.stage, turnsLeft: request.turnsLeft, level: request.level,
     styleLines: [], stiffLines: [], knownWords: [], missedWords: request.missedWords, lastOpenings: request.lastOpenings,
@@ -94,7 +94,7 @@ export function guidedQuestion(request: TalkRequest, scene: Scene, useDriverMove
     learner: current.filter((line) => !targets.some((target) => target.ml === line.ml)).map(describe),
     driverExamples: driverExamples.map((line) => `${line.id} - ${describe(line)}`),
     turnsNeeded: hasMore ? plannedTurns - exchanges : 0,
-    isTea: tea !== null, isAuto: useDriverMoves && lesson.id === autoModule,
+    isTea: tea !== null, isAuto: useDriverMoves && isAuto,
   });
   return { question, lesson, answers, vocabulary, step, hasMore, partners, goal: scene.goal, tea };
 }
@@ -110,7 +110,7 @@ function readDriver(value: unknown) {
 }
 
 /** Only the driver speaks from the script. The AI decides what the passenger meant. */
-async function driverTurn(request: TalkRequest, { question, lesson }: Facts, allowance: Allowance): Promise<Turn> {
+async function driverTurn({ lineById }: Course, request: TalkRequest, { question, lesson }: Facts, allowance: Allowance): Promise<Turn> {
   const [destination, station, fare, bargain, agreement] = lesson.conversation;
   if (!destination || !station || !fare || !bargain || !agreement) throw new Error('The auto dialogue is incomplete');
   const opening = { verdict: 'none' as const, station: false, move: 'other' as const, isBlocked: false as const };
@@ -176,7 +176,7 @@ function readOrder(value: unknown) {
 }
 
 /** The AI interprets speech. The server chooses the stall owner's line and checks the order. */
-async function teaTurn(request: TalkRequest, question: Question, tea: NonNullable<Facts['tea']>, allowance: Allowance): Promise<Turn> {
+async function teaTurn({ lineById }: Course, request: TalkRequest, question: Question, tea: NonNullable<Facts['tea']>, allowance: Allowance): Promise<Turn> {
   const opening = { isBlocked: false, verdict: 'none', item: 'none', detail: 'none', move: 'other' } as const;
   const decision = request.learnerLine === null ? opening : await think({ name: 'talk', ...question, shape: orderShape, temperature: 0 }, readOrder, allowance);
   if (decision.isBlocked) return decision;
@@ -210,11 +210,11 @@ async function teaTurn(request: TalkRequest, question: Question, tea: NonNullabl
 }
 
 /** The sample ran out, so the AI picks the next pair of course lines by number. */
-async function chooseExchange(request: TalkRequest, { question, goal, partners, answers, hasMore }: Facts, allowance: Allowance) {
+async function chooseExchange(course: Course, request: TalkRequest, { question, goal, partners, answers, hasMore }: Facts, allowance: Allowance) {
   const numbered = (lines: Line[]) => lines.map((line, i) => `${i + 1}. ${describe(line)}`);
   const fresh = partners.filter((line) => !request.log.some((past) => !past.isLearner && past.text === line.ml));
   const available = fresh.length ? fresh : partners;
-  const retry = recoverLesson(question, goal, numbered(available), numbered(answers), hasMore);
+  const retry = recoverLesson(course, question, goal, numbered(available), numbered(answers), hasMore);
   return think({ name: 'talk', ...retry, shape: choiceShape, temperature: 0 }, (value) => {
     if (!isRecord(value) || typeof value.done !== 'boolean' || typeof value.local !== 'number' || typeof value.hint !== 'number') return null;
     if (value.done && !hasMore && request.learnerLine !== null) return { kind: 'done' } as const;
@@ -236,12 +236,12 @@ function whatIsWrong(answer: ReplyAnswer, request: TalkRequest, vocabulary: Set<
 }
 
 /** The other scenes: the AI writes the reply, and it may only use words from the course. */
-async function lessonTurn(request: TalkRequest, facts: Facts, allowance: Allowance): Promise<Turn> {
+async function lessonTurn(course: Course, request: TalkRequest, facts: Facts, allowance: Allowance): Promise<Turn> {
   const { question, lesson, answers, vocabulary, step, hasMore, partners } = facts;
   const taught = new Map(answers.map((line) => [line.ml, line]));
   const partnerLines = new Set(partners.map((line) => line.ml));
   const ask = async (which: Question): Promise<Judged> => {
-    const result = await think({ name: 'talk', ...which, shape: talkShape, temperature: 0.2 }, readTalk, allowance);
+    const result = await think({ name: 'talk', ...which, shape: talkShape(course), temperature: 0.2 }, (value) => readTalk(course, value), allowance);
     if (result.isBlocked) return result;
     const isGoalReached = request.learnerLine !== null && result.isGoalReached && !hasMore;
     const grounded = result.suggestions.flatMap((line) => taught.get(line.ml) ?? []);
@@ -271,10 +271,10 @@ async function lessonTurn(request: TalkRequest, facts: Facts, allowance: Allowan
     allowance.extraCalls--;
     try {
       if (!step) {
-        const choice = await chooseExchange(request, facts, allowance);
+        const choice = await chooseExchange(course, request, facts, allowance);
         return choice.kind === 'pair' ? courseReply(first, choice.reply, [choice.hint]) : courseReply(first, emptyLine, [], choice.kind === 'done');
       }
-      const second = await ask(askAgain(question, problem, first.reply.ml));
+      const second = await ask(askAgain(course, question, problem, first.reply.ml));
       // The first look at the learner's line is the fair one: the second question is about the reply.
       if (!second.isBlocked) answer = { ...second, verdict: first.verdict, better: first.better };
     } catch (error) {
@@ -290,8 +290,8 @@ async function lessonTurn(request: TalkRequest, facts: Facts, allowance: Allowan
   throw new Error('The dialogue has no matching answer');
 }
 
-export async function guidedTurn(request: TalkRequest, scene: Scene, allowance: Allowance): Promise<Turn> {
-  const facts = guidedQuestion(request, scene, true);
-  if (facts.tea) return teaTurn(request, facts.question, facts.tea, allowance);
-  return facts.lesson.id === autoModule ? driverTurn(request, facts, allowance) : lessonTurn(request, facts, allowance);
+export async function guidedTurn(course: Course, request: TalkRequest, scene: Scene, allowance: Allowance): Promise<Turn> {
+  const facts = guidedQuestion(course, request, scene, true);
+  if (facts.tea) return teaTurn(course, request, facts.question, facts.tea, allowance);
+  return scene.id === 'auto' ? driverTurn(course, request, facts, allowance) : lessonTurn(course, request, facts, allowance);
 }

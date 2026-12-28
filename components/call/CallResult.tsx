@@ -8,6 +8,7 @@ import { TopBar } from '@/components/TopBar';
 import { askSpeak, RequestFailed } from '@/lib/api';
 import type { CallSession, Ending } from '@/lib/callSession';
 import { firstName, type Line } from '@/lib/course';
+import type { LanguageCode } from '@/lib/languages';
 import { verdictNames } from '@/lib/patience';
 import { CallReport } from './CallReport';
 import { changeProgress, useProgress, withMissedWord } from '@/lib/progress';
@@ -22,7 +23,8 @@ function lasted(ms: number) {
 export function CallResult({ session, onAgain, onBack }: { session: CallSession; onAgain: () => void; onBack: () => void }) {
   const { progress } = useProgress();
   const { lines, ending } = session.getState();
-  const { scene } = session.settings;
+  const { scene, course } = session.settings;
+  const language = course.language.name;
   if (!ending) return null;
   const name = firstName(scene.person);
   const time = lasted(ending.lastedMs);
@@ -39,12 +41,12 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
       <div className="g2">
         <div className="stack">
           <div className="share">
-            <p>{isWon ? 'Goal reached in Malayalam in' : 'I lasted'}</p>
+            <p>{isWon ? `Goal reached in ${language} in` : 'I lasted'}</p>
             <p className="big">{time}</p>
-            <p>{isWon ? scene.goal : ending.kind === 'patience' ? `in Malayalam before ${name} switched to English` : 'talking Malayalam'}</p>
+            <p>{isWon ? scene.goal : ending.kind === 'patience' ? `in ${language} before ${name} switched to English` : `talking ${language}`}</p>
             <AutoArt />
           </div>
-          <ShareButton text={isWon ? `I reached my goal in Malayalam in ${time}. ${scene.goal}. #DesiLingo` : `I lasted ${time} in Malayalam. #DesiLingo`} />
+          <ShareButton text={isWon ? `I reached my goal in ${language} in ${time}. ${scene.goal}. #DesiLingo` : `I lasted ${time} in ${language}. #DesiLingo`} />
         </div>
         <div className="stack">
           {improved.length ? (
@@ -52,13 +54,13 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
               <h2>Other ways to say it</h2>
               {improved.map(({ line, better, verdict }, index) => better && verdict ? (
                 <div className="opt" key={index}>
-                  <span>You said: {line.ro}{line.ro === line.ml ? '' : <> · <span lang="ml" className="inline">{line.ml}</span></>}. {verdictNames[verdict]}</span>
-                  <div className="better"><div><LineText line={better} />{better.en ? <span>{better.en}</span> : null}</div><LiveSpeaker line={better} voice={scene.voice} /></div>
+                  <span>You said: {line.ro}{line.ro === line.ml ? '' : <> · <span lang={session.settings.course.language.code} className="inline">{line.ml}</span></>}. {verdictNames[verdict]}</span>
+                  <div className="better"><div><LineText line={better} />{better.en ? <span>{better.en}</span> : null}</div><LiveSpeaker code={course.language.code} line={better} voice={scene.voice} /></div>
                 </div>
               ) : null)}
               <p className="dim">Saved to My words. You can practise them any time.</p>
             </>
-          ) : hasSpoken ? <h2>{ending.kind === 'patience' ? 'Next time, even one word is enough' : hasNatural ? 'Every line sounded natural' : 'Asking for help is part of talking'}</h2> : <h2>You froze. It happens to everyone</h2>}
+          ) : hasSpoken ? <h2>{ending.kind === 'patience' ? 'Next time, even one word is enough' : hasNatural ? 'They understood every line' : 'Asking for help is part of talking'}</h2> : <h2>You froze. It happens to everyone</h2>}
           {newWords.length ? (
             <>
               <h3>New words you heard</h3>
@@ -67,7 +69,7 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
                   const isSaved = progress.words.some((saved) => saved.ml === word.ml);
                   return (
                     <button key={word.ml} disabled={isSaved} onClick={() => changeProgress((before) => withMissedWord(before, word, 'You saved this while talking'))}>
-                      <b>{isSaved ? 'Saved' : 'Save'}</b> {word.ro} · <span lang="ml">{word.ml}</span>, {word.en}
+                      <b>{isSaved ? 'Saved' : 'Save'}</b> {word.ro} · <span lang={session.settings.course.language.code}>{word.ml}</span>, {word.en}
                     </button>
                   );
                 })}
@@ -85,12 +87,12 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
   );
 }
 
-function LiveSpeaker({ line, voice }: { line: Line; voice: 'male' | 'female' }) {
+function LiveSpeaker({ code, line, voice }: { code: LanguageCode; line: Line; voice: 'male' | 'female' }) {
   const [note, setNote] = useState('');
   async function play() {
     setNote('');
     try {
-      if ((await playSound(await askSpeak(line.ml, voice))) === 'failed') setNote("The sound didn't play. Try again.");
+      if ((await playSound(await askSpeak(code, line.ml, voice))) === 'failed') setNote("The sound didn't play. Try again.");
     } catch (error) {
       setNote(error instanceof RequestFailed ? error.message : "The sound didn't play. Try again.");
     }

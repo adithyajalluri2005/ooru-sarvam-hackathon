@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { askHear, askSpeak, askTalk } from '@/lib/api';
 import { CallSession, type CallTools, type Ending } from '@/lib/callSession';
-import type { Scene } from '@/lib/course';
+import type { Course, Scene } from '@/lib/course';
+import { useCourse } from '@/lib/currentCourse';
 import { changeProgress, getProgress, withItem, withMissedWord } from '@/lib/progress';
 import { canRecord, recordLine, releaseMic } from '@/lib/recorder';
 import { playSound, stopSound, unlockSound } from '@/lib/sound';
@@ -11,10 +12,11 @@ import { CallResult } from './CallResult';
 import { CallScreen } from './CallScreen';
 import { CallSetup } from './CallSetup';
 
-const tools: CallTools = {
-  talk: askTalk, hear: askHear, speak: askSpeak, play: playSound, stopPlaying: stopSound, record: recordLine, releaseMic,
+const toolsFor = ({ language: { code } }: Course): CallTools => ({
+  talk: (request) => askTalk(code, request), hear: (sound) => askHear(code, sound), speak: (...said) => askSpeak(code, ...said),
+  play: playSound, stopPlaying: stopSound, record: recordLine, releaseMic,
   now: () => Date.now(), wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)), newId: () => crypto.randomUUID(),
-};
+});
 const anyOf = (items: string[]) => items[Math.floor(Math.random() * items.length)] ?? '';
 
 function saveEnding(scene: Scene, ending: Ending) {
@@ -29,6 +31,7 @@ function saveEnding(scene: Scene, ending: Ending) {
 
 /** Setup, then the call, then the result. One page, so nothing gets lost in between. */
 export function CallFlow({ scene, onBack }: { scene: Scene; onBack: () => void }) {
+  const course = useCourse();
   const [session, setSession] = useState<CallSession | null>(null);
   const [isOver, setOver] = useState(false);
   const [isHelpOn, setHelpOn] = useState(true);
@@ -42,10 +45,10 @@ export function CallFlow({ scene, onBack }: { scene: Scene; onBack: () => void }
     const progress = getProgress();
     const made = new CallSession(
       {
-        scene, twist: anyOf(scene.twists), isHelpOn: scene.isPractice || isHelpOn, hasMic: canRecord(),
+        course, scene, twist: anyOf(scene.twists), isHelpOn: scene.isPractice || isHelpOn, hasMic: canRecord(),
         knownLines: progress.doneLines, missedWords: progress.words.slice(0, 3).map((word) => word.ro), lastOpenings: progress.openings,
       },
-      tools,
+      toolsFor(course),
       {
         onMissed: (better) => changeProgress((before) => withMissedWord(before, better, `You missed this in ${scene.name}`)),
         onOpening: (ml) => changeProgress((before) => ({ ...before, openings: [ml, ...before.openings].slice(0, 3) })),

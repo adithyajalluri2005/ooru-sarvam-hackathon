@@ -4,16 +4,21 @@ import { POST as hearRoute } from '../app/api/hear/route.ts';
 import { POST as reportRoute } from '../app/api/report/route.ts';
 import { POST as speakRoute } from '../app/api/speak/route.ts';
 import { POST as talkRoute } from '../app/api/talk/route.ts';
-import { assignments, isGuidedCall, lineById, moduleById, modules, sceneById, stageCalls } from '../lib/course.ts';
+import { isGuidedCall } from '../lib/course.ts';
 import { readTalk } from '../lib/server/answers.ts';
+import { firstLanguage, languages } from '../lib/languages.ts';
+import { courseIn } from '../lib/server/courses.ts';
 import { guidedQuestion } from '../lib/server/guidedCalls.ts';
 import { makeScene } from '../lib/server/talk.ts';
+import { speakers } from '../lib/settings.ts';
 import { isTalkAnswer, type TalkRequest } from '../lib/talkTypes.ts';
 
+const course = courseIn('ml');
+const { assignments, lineById, moduleById, modules, sceneById, stageCalls } = course;
 const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
 const goodReply = { language: 'malayalam', book_words: '', confused: false, verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), words: [line('ചായ', 'chaaya', 'tea'), line('', '')], new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
 const request = {
-  turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
+  language: 'ml', turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
   level: 'normal', knownLines: ['1.1'], missedWords: [], lastOpenings: [],
 };
 type Answer = object | number | 'slow' | 'nonsense';
@@ -40,8 +45,8 @@ function answerWith(...answers: Answer[]) {
     return Response.json(isGemini ? { candidates: [{ content: { parts: [{ text }] } }] } : { choices: [{ message: { content: text } }] });
   };
 }
-const send = (route: (request: Request) => Promise<Response>, body: BodyInit, headers: Record<string, string> = {}) =>
-  route(new Request('http://localhost/api/x', { method: 'POST', body, headers: { host: 'localhost', ...headers } }));
+const send = (route: (request: Request) => Promise<Response>, body: BodyInit, headers: Record<string, string> = {}, language = 'ml') =>
+  route(new Request(`http://localhost/api/x?language=${language}`, { method: 'POST', body, headers: { host: 'localhost', ...headers } }));
 let turn = 0;
 const sendTalk = (part: object = {}) => send(talkRoute, JSON.stringify({ ...request, turnId: `turn ${++turn}`, ...part }));
 
@@ -62,7 +67,7 @@ const fixed = (id: string) => ({ kind: 'fixed' as const, id });
 const questionFor = (part: Omit<Partial<TalkRequest>, 'scene'> & { scene: { kind: 'fixed'; id: string } }) => {
   const scene = sceneById(part.scene.id);
   assert.ok(scene);
-  return guidedQuestion({ ...request, stage: 'middle', level: 'normal', lastMeaning: '', couldSay: [], helpTalk: null, ...part }, scene);
+  return guidedQuestion(course, { ...request, stage: 'middle', level: 'normal', lastMeaning: '', couldSay: [], helpTalk: null, ...part }, scene);
 };
 const guidedIds = assignments.map((one) => one.id);
 
@@ -460,7 +465,7 @@ test('a reply with nothing to answer is asked again, and the first verdict stays
 });
 
 test('an English answer is always judged as English', () => {
-  const english = readTalk({ ...goodReply, language: 'english' });
+  const english = readTalk(course, { ...goodReply, language: 'english' });
   assert.ok(english && !english.isBlocked && english.verdict === 'english');
 });
 
@@ -533,8 +538,8 @@ test('only the end of a stage has a call, plus the one for skipping ahead', () =
 });
 
 test('lines with letters from another script are not used', () => {
-  assert.equal(readTalk({ ...goodReply, reply: line('എ几点 തുടങ്ങും?') }), null);
-  const fixed = readTalk({ ...goodReply, reply: line('വേണ്ട', 'vеnda') });
+  assert.equal(readTalk(course, { ...goodReply, reply: line('എ几点 തുടങ്ങും?') }), null);
+  const fixed = readTalk(course, { ...goodReply, reply: line('വേണ്ട', 'vеnda') });
   assert.ok(fixed && !fixed.isBlocked && fixed.reply.ro === 'venda');
 });
 
@@ -542,19 +547,21 @@ test('hearing and speaking are one call each', async () => {
   answerWith();
   const heard = await send(hearRoute, new Blob(['sound']), { 'content-type': 'audio/webm;codecs=opus' });
   assert.deepEqual(await heard.json(), { text: 'വേണ്ട' });
-  const spoken = await send(speakRoute, JSON.stringify({ text: 'വേണ്ട', voice: 'female' }));
+  const spoken = await send(speakRoute, JSON.stringify({ language: 'ml', text: 'വേണ്ട', voice: 'female' }));
   assert.equal(spoken.headers.get('content-type'), 'audio/mpeg');
   assert.equal(calls.sarvam, 2);
 });
 
+const typedScene = { person: 'Rajan, your landlord', place: 'home', goal: 'Get a week', others: 'Nobody', tone: 'shop', voice: 'male', twists: ['He is late'], blocked: false };
 test('a typed situation asks the AI once', async () => {
-  answerWith({ person: 'Rajan, your landlord', place: 'home', goal: 'Get a week', others: 'Nobody', tone: 'shop', voice: 'male', twists: ['He is late'], blocked: false });
-  const answer = await makeScene('rent');
+  answerWith(typedScene);
+  const answer = await makeScene(course, 'rent');
   assert.equal(answer.isBlocked, false);
   assert.equal(calls.sarvam, 1);
 });
 
 const reportRequest = {
+  language: 'ml',
   scene: { kind: 'fixed', id: '1' }, isGoalReached: true,
   lines: [{ isLearner: false, text: 'ചായ വേണോ?', verdict: null, better: '' }, { isLearner: true, text: 'നന്ദി', verdict: 'textbook', better: 'thanks' },
     { isLearner: true, text: 'വേണ്ട', verdict: 'natural', better: '' }, { isLearner: true, text: 'മഴ കസേര', verdict: 'unclear', better: '' }],
@@ -591,7 +598,7 @@ test('bad input is refused before it costs anything', async () => {
   assert.equal((await send(hearRoute, 'x', { 'content-type': 'text/plain' })).status, 415);
   assert.equal((await send(hearRoute, new Uint8Array(2_000_001), { 'content-type': 'audio/webm' })).status, 413);
   assert.equal((await send(hearRoute, '', { 'content-type': 'audio/webm' })).status, 400);
-  assert.equal((await send(speakRoute, JSON.stringify({ text: 'x', voice: 'robot' }))).status, 400);
+  assert.equal((await send(speakRoute, JSON.stringify({ language: 'ml', text: 'x', voice: 'robot' }))).status, 400);
   assert.equal((await send(talkRoute, JSON.stringify(request), { origin: 'https://elsewhere.example' })).status, 403);
   assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
 });
@@ -602,4 +609,65 @@ test('failures never print a key or what the learner said', async () => {
   const everything = printed.join('\n') + (await response.text());
   assert.ok(printed.length > 0);
   assert.doesNotMatch(everything, /pretend-|രഹസ്യം/);
+});
+
+const scriptOf = { ml: 'Malayalam', te: 'Telugu', ta: 'Tamil', kn: 'Kannada', hi: 'Devanagari' };
+for (const { code, name } of languages) test(`${name}: every instruction is in ${name} only, and so are the voice and the hearing`, async () => {
+  const own = courseIn(code);
+  const spoken = own.lineById('5.4');
+  const sent: { address: string; body: unknown }[] = [];
+  const answerAndNote = (answer: Answer) => {
+    answerWith(answer);
+    const pretend = globalThis.fetch;
+    globalThis.fetch = (address, options) => {
+      sent.push({ address: String(address), body: options?.body });
+      return pretend(address, options);
+    };
+  };
+  // Its own visitor, so the five languages don't use up one visitor's requests.
+  const from = { 'x-forwarded-for': `visitor ${code}`, 'x-real-ip': `visitor ${code}` };
+  const ask = (route: typeof talkRoute, body: object) => send(route, JSON.stringify({ ...body, language: code }), from);
+  // One answer that fits every kind of question: a chat, a driver, an order and a call for help.
+  answerAndNote({ ...goodReply, ...driver('other'), ...orderMeaning('none'), wants: 'explain', say: 'It asks where to.', language: name.toLowerCase(), reply: spoken, words: [], suggestions: [own.lineById('1.1')] });
+  const asked: Promise<Response>[] = [];
+  for (const id of ['1', '6', '35', ...guidedIds]) for (const learnerLine of [null, own.lineById('4.1').ml, own.lineById('2.1').ml]) {
+    asked.push(ask(talkRoute, { ...request, turnId: `turn ${++turn}`, scene: fixed(id), learnerLine, stage: learnerLine ? 'middle' : 'opening', lastMeaning: 'Where to?', log: learnerLine ? [{ isLearner: false, text: own.lineById('25.6').ml }] : [] }));
+  }
+  for (const response of await Promise.all(asked)) assert.equal(response.status, 200, printed.join());
+  answerAndNote(goodReport);
+  assert.equal((await ask(reportRoute, { ...reportRequest, reportId: code, lines: [{ isLearner: true, text: spoken.ml, verdict: 'natural', better: '' }] })).status, 200);
+  answerAndNote(typedScene);
+  await makeScene(own, 'rent');
+  const chats = sent.filter(({ address }) => address.includes('chat'));
+  assert.ok(chats.length >= 20);
+  const others = languages.filter((one) => one.code !== code);
+  const foreign = new RegExp(`${others.map((one) => `\\p{Script=${scriptOf[one.code]}}|\\b${one.name}\\b`).join('|')}|\\{\\w+\\}`, 'u');
+  for (const { body } of chats) assert.equal(foreign.exec(JSON.parse(String(body)).messages.map((one: { content: string }) => one.content).join('\n'))?.[0], undefined);
+
+  sent.length = 0;
+  for (const voice of ['female', 'male'] as const) assert.equal((await ask(speakRoute, { text: spoken.ml, voice })).status, 200);
+  assert.equal((await send(hearRoute, new Blob([`sound ${code}`]), { ...from, 'content-type': 'audio/webm' }, code)).status, 200);
+  const [female, male, heard] = sent.map(({ body }) => body);
+  assert.deepEqual([female, male].map((body) => { const { speaker, target_language_code: target } = JSON.parse(String(body)); return [speaker, target]; }), [[speakers[code].female, own.language.sarvamCode], [speakers[code].male, own.language.sarvamCode]]);
+  assert.equal((heard as FormData).get('language_code'), own.language.sarvamCode);
+});
+
+test('a language we don\'t teach is refused before it costs anything', async () => {
+  answerWith(goodReply);
+  for (const language of ['fr', '', 'constructor', undefined]) {
+    assert.equal((await sendTalk({ language })).status, 400);
+    assert.equal((await sendReport({ language })).status, 400);
+    assert.equal((await send(speakRoute, JSON.stringify({ language, text: 'x', voice: 'female' }))).status, 400);
+  }
+  assert.equal((await send(hearRoute, new Blob(['sound']), { 'content-type': 'audio/webm' }, 'fr')).status, 400);
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
+  assert.equal(firstLanguage, 'ml');
+});
+
+test('a Hindi full stop never reaches the line in English letters', () => {
+  const hindi = courseIn('hi');
+  assert.equal(hindi.toLatin('अच्छा।').at(-1), '.');
+  const answer = readTalk(hindi, { ...goodReply, language: 'hindi', words: [], suggestions: [], reply: line('अच्छा, बताओ।', 'accha, batao।', 'Good, tell me.') });
+  assert.ok(answer && !answer.isBlocked);
+  assert.doesNotMatch(answer.reply.ro, /।/);
 });

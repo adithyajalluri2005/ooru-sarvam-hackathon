@@ -1,5 +1,6 @@
 // Names of the recorded sound files. The recording script and the app both use this.
-import { modules, type Voice } from './course.ts';
+import type { Course, Voice } from './course.ts';
+import type { LanguageCode } from './languages.ts';
 import { models, speakers } from './settings.ts';
 
 export type FixedSound = { ml: string; voice: Voice };
@@ -19,10 +20,12 @@ function shortHash(text: string) {
 }
 
 /** Changing the wording or the speaker changes the name, so an old recording can never play. */
-export const soundFileName = ({ ml, voice }: FixedSound) => `${shortHash([ml, models.voice, speakers[voice], 1].join('|'))}.mp3`;
+const soundFileName = (code: LanguageCode, { ml, voice }: FixedSound) => `${shortHash([ml, models.voice, speakers[code][voice], 1].join('|'))}.mp3`;
+/** Its place in the public folder. Each language has its own. */
+export const soundPath = (code: LanguageCode, sound: FixedSound) => `/sound/${code}/${soundFileName(code, sound)}`;
 
 /** Every fixed line the lessons can play, once each. */
-export function fixedSounds(): FixedSound[] {
+export function fixedSounds({ modules }: Course): FixedSound[] {
   const sounds = new Map<string, FixedSound>();
   const add = (ml: string, voice: Voice) => sounds.set(`${voice}|${ml}`, { ml, voice });
   for (const courseModule of modules) {

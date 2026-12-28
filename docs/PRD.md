@@ -2,7 +2,7 @@
 
 This is the only PRD. Older copies, in Claude documents or zip files, are out of date. When a decision changes, change this file and `docs/DECISIONS.md` together.
 
-DesiLingo is a web app that teaches people to speak an Indian language the way it's really spoken. You learn a small fixed course, then use it in voice calls with an AI local who talks differently every time. The first language is Malayalam.
+DesiLingo is a web app that teaches people to speak an Indian language the way it's really spoken. You learn a small fixed course, then use it in voice calls with an AI local who talks differently every time. It teaches Malayalam, Telugu, Tamil, Kannada and Hindi.
 
 ## The problem
 
@@ -14,7 +14,7 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 
 | Person | Where they are | What they need |
 | --- | --- | --- |
-| Complete beginner | Moved to Kerala, or about to. Knows no Malayalam | A few useful words and a safe first conversation |
+| Complete beginner | Moved to a new state, or about to. Doesn't know the language | A few useful words and a safe first conversation |
 | Book learner | Studied from a book or app, freezes when speaking | To skip the basics, hear the real version and practise talking |
 
 ## Goals
@@ -28,13 +28,13 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 ## How it works
 
 1. **Learn.** Short tap-and-choose lessons: hear a line, pick the meaning, match pairs, pick a reply that fits.
-2. **Practice call.** Each stage ends with a call of about three minutes that uses its words. One module's eight lines are too few for a real chat.
+2. **Practice call.** Each stage ends with a call of about three minutes that uses its words. One module's lines are too few for a real chat.
 3. **Assignments.** Fixed scenes such as an auto ride, a chai shop and a vegetable market. The scene stays the same, the talk is new every time.
 4. **Your own situation.** Type what you need to say in real life. The AI plays the other person.
 
 ## The course
 
-35 modules, 280 lines, all hard-coded in `course/malayalam.json`. It follows someone who has just moved to Kerala for work: what they need on day 1, in week 1, in the first month, and once they have friends.
+35 modules and 560 lines in each language, hard-coded in one file per language in `course/`. A line number means the same thing in all five, so the same code and the same AI instructions serve them all. It follows someone who has just moved for work: what they need on day 1, in week 1, in the first month, and once they have friends.
 
 | Stage | Modules |
 | --- | --- |
@@ -52,7 +52,7 @@ Each module has 8 new lines: 5 to say and 3 you'll hear back. It also has 3 situ
 
 It's tap and choose, like Duolingo. **It isn't a book, and the learner never types an answer.**
 
-Each module has three lessons of about five minutes. Lessons 1 and 2 teach four lines each. Lesson 3 uses them.
+Each module has two halves, and each half has three lessons of about five minutes. The first two teach four lines each. The third uses them in three situations and a conversation. Six lessons, 16 lines and two conversations in all.
 
 | Exercise | What the learner does |
 | --- | --- |
@@ -69,7 +69,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 ### Three rules for every exercise
 1. **There's never one perfect sentence.** Everyone speaks their own way. If two options work, both are right, and the app says so.
 2. **Speaking never blocks the learner in a lesson.** The app says what it heard and what that means. If it means something else, it says so, and the learner can try again or carry on. The AI judges the meaning, never the exact words.
-3. **Always show both scripts.** Every Malayalam line appears in Manglish (Malayalam in English letters) first, then in Malayalam script. Most learners can't read Malayalam. This includes calls, results, saved words and what the learner just said.
+3. **Always show both scripts.** Every line appears in English letters first (Manglish, for Malayalam), then in its own script. Most learners can't read the script. This includes calls, results, saved words and what the learner just said.
 
 ## Features
 
@@ -98,11 +98,17 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | --- | --- |
 | S2 | Six-question check for book learners, so they can skip ahead |
 | T4 | Help on: meanings shown, no patience meter |
-| R2 | Share card: "I lasted 1 min 42 s in Malayalam" |
-| E3 | "Check the wording" list, so Malayali friends can send corrections |
+| R2 | Share card: "I lasted 1 min 42 s in Telugu" |
+| E3 | "Check the wording" list, so friends who grew up with the language can send corrections |
 | E2 | Progress page: words learnt, longest talk, goals reached |
 
-**Later:** accounts and more languages.
+### Languages
+
+- The learner picks a language on the first page, and can switch it in the sidebar or on Me.
+- Each language has its own course, voices, progress and My words. The browser downloads only the chosen course.
+- **Beta** marks what nobody who grew up with the language has checked: all of Telugu, Tamil, Kannada and Hindi, and the second half of each Malayalam module.
+
+**Later:** accounts.
 
 ## Screens
 
@@ -112,7 +118,7 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 | --- | --- |
 | Landing | What DesiLingo is, language choice, start button |
 | Level | Beginner or book learner |
-| Learn | Modules grouped by stage, each with lessons 1, 2 and 3, and one call at the end of the stage. A band at the top continues where you left off |
+| Learn | Modules grouped by stage, each with six lessons, and one call at the end of the stage. A band at the top continues where you left off |
 | Lesson | One exercise at a time, a progress bar, and a Continue button. Keys 1 to 4 pick, Enter continues |
 | Lesson done | What to try in real life today, and one speaking habit to keep |
 | Talk | The assignments and "your own situation" |
@@ -129,7 +135,7 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 - It feels like a phone call. **No chat window and no text box.**
 - The AI speaks first. The learner just talks, and it hears when they stop.
 - "Text" shows what the person just said. "I'm stuck" shows what the last line means, word by word, with "Slower", "I didn't understand" and three lines the learner could say.
-- **Being lost stops the talk, and is never a mistake.** The learner asks in any language. The person steps into English, says what the whole line means and goes through its parts. The learner can ask about any word, or how to answer, as often as they like. Each explanation ends with "പോവാം?" (povaam?), in Malayalam only. When the learner is ready ("sheri", "aa", "okay"), **the very same line is said again**, so they can answer it. The code holds that line, so the AI can't skip ahead. Answering the line straight away also works. Help costs no patience and doesn't count towards the three minutes.
+- **Being lost stops the talk, and is never a mistake.** The learner asks in any language. The person steps into English, says what the whole line means and goes through its parts. The learner can ask about any word, or how to answer, as often as they like. Each explanation ends with "shall we go?" in the language alone, such as "പോവാം?" (povaam?). When the learner is ready ("sheri", "aa", "okay"), **the very same line is said again**, so they can answer it. The code holds that line, so the AI can't skip ahead. Answering the line straight away also works. Help costs no patience and doesn't count towards the three minutes.
 - The person builds lines from words the lessons have taught, with about one new word at a time. In stage calls the server counts, and asks the AI once more when a line has too many. "Skip to a conversation" opens the scene of module 1.
 - Corrections never interrupt the talk. With help on, a small note shows the better line. The report and the full talk wait on the result page.
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
@@ -155,8 +161,8 @@ English words locals use, such as "station" or "left", cost nothing.
 
 ### Unlocking and learning
 
-- A module is done when its three lessons are finished. Lessons and practice calls are never locked.
-- Each assignment opens after the module in its `opensAfterModule`.
+- A module is done when its six lessons are finished. Lessons and practice calls are never locked.
+- Each assignment opens after the first three lessons of the module in its `opensAfterModule`. That is what a whole module used to be, so nothing that was open has closed.
 - "Your own situation" is always open.
 - A missed word goes into My words, and leaves after two right answers in a row.
 

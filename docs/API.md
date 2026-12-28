@@ -45,14 +45,17 @@ Header: `x-goog-api-key`
 
 For Auto, the server opens with the first driver line from the course. The model returns a verdict, a destination flag (`station`), the latest passenger intent (`move`) and `blocked`. The driver's own lines track the fare, ride, stop and optional payment. The response can include an English `cue` describing the next situation. An empty closing line means skip speech and go straight to the result.
 
-For Food Practice and the tea assignment, the opening and all spoken replies come from the course. The model identifies the latest order (`item`), modification (`detail`) and action (`move`), plus `verdict` and `blocked`. The server uses the pending question to carry forward confirmed details. Lunch requires a meal and takeaway. Tea requires two teas with exactly one unsweetened. A request for the total alone completes neither order.
+For the tea assignment in Malayalam, the opening and all spoken replies come from the course. The model identifies the latest order (`item`), modification (`detail`) and action (`move`), plus `verdict` and `blocked`. The server uses the pending question to carry forward confirmed details. The order is two teas with exactly one unsweetened. A request for the total alone doesn't complete it. The other languages have no sample talk for this scene, so they use LESSON.
 
-**Call prompts.** Custom situations use VOICE and CALL. Fixed scenes normally use LESSON. Auto uses AUTO, Food Practice uses LUNCH and ORDER, and the tea stall uses TEA and ORDER. Each includes JUDGE. Only free-form replies use ANSWER. RECOVER can select a fresh course pair by number when the example ends, within the existing retry budget.
+**Call prompts.** Custom situations use VOICE and CALL. Fixed scenes normally use LESSON. Auto uses AUTO, and the tea stall uses TEA and ORDER. Each includes JUDGE. Only free-form replies use ANSWER. RECOVER can select a fresh course pair by number when the example ends, within the existing retry budget.
 
 | Blank | Where it comes from |
 | --- | --- |
 | `{person}` `{place}` `{goal}` `{others}` | The scene, or the module's `practiceCall`, in the JSON |
 | `{twist}` | One of the scene's twists, picked at random. "nothing special" if it has none |
+| `{language}` `{language_key}` `{script}` `{city}` | The chosen course |
+| `{line 4.1}` `{book 1.4}` `{talk 4.5}` `{sound 1.3}` | A line, its book version, a turn of a module's first conversation, or a line in English letters only, by its number in the chosen course |
+| `{slang}` `{address}` `{long_no}` and others | FILLINGS lines with a language code at the end, such as `slang_te`. The check fails if a language is missing |
 | `{targets}` `{review}` `{turns_needed}` | Current speaking cards, earlier taught replies and remaining opportunities to answer. |
 | `{driver_examples}` | Module 4 and applicable learned lines for the speech classifier. |
 | `{choices_local}` `{choices_learner}` `{pending}` | Numbered local and learner lines for one retry, plus whether a useful exchange is still needed. |
@@ -107,8 +110,9 @@ Header: `api-subscription-key`
 ```
 
 - The sound is in `audios`, a list of base64 strings. Decode and join them.
-- Send Malayalam script, not English letters.
-- Use `pace` 0.75 for the slow speaker.
+- Send the language's own script, not English letters.
+- The slow speaker plays the same recording at 0.7 speed, so each line is recorded once.
+- **The voices in the app** are in `speakers` in `lib/settings.ts`: a woman and a man made for each language. Only the two Malayalam ones were picked by ear.
 - **v4 Flash has four voices made for Malayalam:** `anagha_ml_companion`, `nimisha_ml_companion`, `midhun_ml_companion` and `sreejith_ml_customer`. Aakash picked anagha and sreejith by ear on 26 December. They also speak the English line at the end of a failed call and the English explanations. For English with Malayalam words in it, send `en-IN`: Saaras heard those words back better than with `ml-IN`. A v3 speaker name doesn't work on v4.
 - Docs: https://docs.sarvam.ai/api-reference/text-to-speech/convert
 
@@ -129,9 +133,10 @@ Saaras returns the words it heard. Its docs list no pronunciation score, so the 
 | Field | What it is |
 | --- | --- |
 | `stages` | Five stages and the module numbers in each |
-| `modules[].lines` | Eight lines. `kind` is `say` or `hear`. `ml` is Malayalam script, `ro` is Manglish, `en` is the meaning. `textbook` is the book version. Ids look like `21.2` |
+| `language` | Its code, names, script, city, and the words for going on after help |
+| `modules[].lines` | Sixteen lines, eight for each half. `kind` is `say` or `hear`. `ml` is the language's own script (the name comes from Malayalam), `ro` is English letters, `en` is the meaning. `textbook` is the book version. Ids look like `21.2` |
 | `modules[].situations` | A question with `right` and `wrong` line ids. **`right` can have more than one.** A few have their own `options` and `answer` instead |
-| `modules[].conversation` | The fixed talk. On `you` turns, `wrong` lists replies that don't fit |
+| `modules[].conversation`, `conversation2` | The fixed talk at the end of each half. On `you` turns, `wrong` lists replies that don't fit |
 | `modules[].lookUp` | Extra words for the match exercise, such as days and vegetables |
 | `modules[].pattern`, `task` | The speaking habit and the real-life task, shown when the module is done |
 | `modules[].practiceCall` | Person, place, goal, tone, voice and twists for the AI call |
@@ -143,6 +148,11 @@ Real results go here, newest first. A measured result beats anything above it.
 
 | Date | Who | What was tested | Result |
 | --- | --- | --- | --- |
+| 28 Dec | Aakash | All five languages with the real AI: lost, okay, a question, a natural and an English line, then the auto ride | All worked in each language. Help took 0.2 to 0.5 s, a stage call reply 1 to 3 s, an auto reply about 0.2 s |
+| 28 Dec | Aakash | The start of the lost-phone call, 40 times | The person said the learner's problem was their own in 6 of 40. After a clearer goal line in the prompt, 0 of 40. With the goal repeated right beside the question, the first hint is about the phone, where Hindi and Telugu used to drift into tea |
+| 28 Dec | Aakash | 40 talk requests at the same moment | Sarvam and then Gemini answered 429, and 4 learners would have seen "Try again" |
+| 28 Dec | Aakash | Verdicts on lines that differ only by being textbook, all five languages | The AI accepted 24 of 25 everyday lines but noticed only 5 of 30 textbook ones, so `natural` means "understood", not "said like a local". Showing it book and spoken pairs didn't help. A separate question called everyday lines "book" more than half the time. Neither is in the app |
+| 28 Dec | Aakash | New voices: 40 lines through Bulbul, then Saaras | Most came back exactly. The rest differed in a vowel or a spoken form |
 | 26 Dec | Aakash | Same ten moments, one try each (`/compare`) | Sarvam 105B: 10 of 10, usually 0.6 s. Gemini 3.5 Flash-Lite: 10 of 10, usually 2.5 s. Gemini 3.8 Flash: 0 of 10 (overloaded or too slow) |
 | 26 Dec | Aakash | Full turn in a real browser with a made-up voice | The reply appears about 1 s after the recording ends, and the voice starts about half a second later. The quiet that ends a turn adds 0.9 s |
 | 26 Dec | Aakash | 95 lines judged by Sarvam 105B | 42 of 43 good lines were natural. Textbook lines were caught 12 of 40 times, so it's gentle. English is caught only because the AI names the language first |

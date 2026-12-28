@@ -1,5 +1,5 @@
 // The only file that talks to Sarvam: hearing (Saaras), speaking (Bulbul) and thinking (105B).
-import type { Voice } from '../course.ts';
+import type { Language, Voice } from '../course.ts';
 import { models, speakers, timeouts } from '../settings.ts';
 import { OutsideError, type Ask } from './outside.ts';
 
@@ -20,23 +20,23 @@ async function callSarvam(path: string, body: FormData | object, timeoutMs: numb
 type HearingMode = 'verbatim' | 'transcribe' | 'codemix';
 
 /** One recorded line in, the words out. Nothing is saved. */
-export async function hear(sound: Blob, mode: HearingMode = 'verbatim'): Promise<string> {
+export async function hear({ sarvamCode }: Language, sound: Blob, mode: HearingMode = 'verbatim'): Promise<string> {
   const form = new FormData();
   form.set('file', sound, `line.${sound.type.split('/')[1] ?? 'webm'}`);
   form.set('model', models.hearing);
-  form.set('language_code', 'ml-IN');
+  form.set('language_code', sarvamCode);
   form.set('mode', mode);
   const result = (await callSarvam('speech-to-text', form, timeouts.hearMs)) as { transcript?: unknown };
   if (typeof result.transcript !== 'string') throw new OutsideError('sarvam', 'no transcript came back');
   return result.transcript.trim();
 }
 
-type Speech = { text: string; voice: Voice; language?: 'ml-IN' | 'en-IN'; speaker?: string; model?: string };
+type Speech = { text: string; voice: Voice; /** An explanation is English with a few words of the language in it. */ isEnglish?: boolean; speaker?: string; model?: string };
 
-/** Malayalam script in, an MP3 out. */
-export async function speak({ text, voice, language = 'ml-IN', speaker, model = models.voice }: Speech): Promise<Buffer<ArrayBuffer>> {
+/** Text in the language's own script in, an MP3 out. */
+export async function speak({ code, sarvamCode }: Language, { text, voice, isEnglish = false, speaker, model = models.voice }: Speech): Promise<Buffer<ArrayBuffer>> {
   const result = (await callSarvam('text-to-speech', {
-    text, target_language_code: language, model, speaker: speaker ?? speakers[voice],
+    text, target_language_code: isEnglish ? 'en-IN' : sarvamCode, model, speaker: speaker ?? speakers[code][voice],
     pace: 1, output_audio_codec: 'mp3',
   }, timeouts.speakMs)) as { audios?: unknown };
   const parts = Array.isArray(result.audios) ? result.audios.filter((part): part is string => typeof part === 'string' && part !== '') : [];
