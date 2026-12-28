@@ -80,7 +80,7 @@ const isEnglishWord = (word: string, meanings: Line[]) => meanings.some((one) =>
 /** The words of a reply that no lesson up to this stage has taught. Only calls at the end of a stage are counted. */
 export function newWordsIn(answer: { isBlocked: true } | ReplyAnswer, { scene, log, learnerLine }: TalkRequest): string[] {
   if (answer.isBlocked || scene.kind !== 'fixed' || !stageCalls.has(Number(scene.id))) return [];
-  const taught = modulesUpTo(Number(scene.id)).flatMap((one) => [...one.lines, ...one.lookUp, ...one.conversation]).map((line) => line.ml);
+  const taught = modulesUpTo(Number(scene.id)).flatMap((one) => [...one.lines, ...one.lookUp, ...one.conversation, ...one.conversation2]).map((line) => line.ml);
   const learnerSaid = [learnerLine ?? '', ...log.filter((line) => line.isLearner).map((line) => line.text)];
   const known = [...new Set([...taught, ...learnerSaid].flatMap(scriptWords))];
   return scriptWords(answer.reply.ml).filter((word) => !known.some((one) => isSameWord(one, word)) && !isEnglishWord(word, answer.words));
@@ -95,14 +95,15 @@ function courseLine(lines: CourseLine[], request: TalkRequest): Line | null {
 
 function openQuestion(request: TalkRequest, scene: Scene) {
   const lines = modulesFor(scene.id).flatMap((one) => one.lines);
-  const known = [...request.knownLines.map(lineById), ...(scene.isPractice ? lines : [])];
+  // What the learner has done comes first, newest first. The rest of the stage fills what's left.
+  const known = [...request.knownLines.map(lineById).reverse(), ...(scene.isPractice ? [...lines].reverse() : [])];
   const styleStep = Math.max(1, Math.floor(lines.length / 10));
   const question = talkPrompt({
     ...scene, twist: request.twist, log: request.log, learnerLine: request.learnerLine,
     stage: request.stage, turnsLeft: request.turnsLeft, level: request.level,
     styleLines: lines.filter((_, index) => index % styleStep === 0).map((line) => line.ml),
     stiffLines: lines.flatMap((line) => (line.textbook && line.textbook.ml !== line.ml ? [line.textbook.ml] : [])),
-    knownWords: [...new Set(known.map((line) => line.ml).reverse())].slice(0, talkRules.mostKnownLines),
+    knownWords: [...new Set(known.map((line) => line.ml))].slice(0, talkRules.mostKnownLines),
     missedWords: request.missedWords, lastOpenings: request.lastOpenings,
   });
   return { question, lines };

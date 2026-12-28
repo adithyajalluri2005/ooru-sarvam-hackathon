@@ -25,9 +25,9 @@ function assertFair(exercise: Exercise, where: string) {
   }
 }
 
-test('all 105 lessons can be finished with random answers', () => {
+test('all 210 lessons can be finished with random answers', () => {
   let played = 0;
-  for (const { id } of modules) for (const part of [0, 1, 2]) for (let round = 0; round < 3; round++) {
+  for (const { id } of modules) for (const part of [0, 1, 2, 3, 4, 5]) for (let round = 0; round < 3; round++) {
     const steps = buildLesson(id, part);
     let asked = 0;
     for (let index = 0; index < steps.length; index++) {
@@ -41,14 +41,16 @@ test('all 105 lessons can be finished with random answers', () => {
     }
     if (round === 0) played++;
   }
-  assert.equal(played, 105);
+  assert.equal(played, 210);
 });
 
-test('lessons 1 and 2 teach all eight lines, and lesson 3 has three situations', () => {
-  for (const { id, lines } of modules) {
-    const taught = [0, 1].flatMap((part) => buildLesson(id, part)).flatMap((step) => (step.kind === 'card' ? [step.line.id] : []));
-    assert.deepEqual([...taught].sort(), lines.map((line) => line.id).sort());
-    assert.equal(buildLesson(id, 2).filter((step) => step.kind === 'situation').length, 3);
+test('each half teaches its eight lines, then uses them in three situations and its own conversation', () => {
+  for (const { id, lines, conversation, conversation2 } of modules) for (const half of [0, 1]) {
+    const taught = [0, 1].flatMap((part) => buildLesson(id, half * 3 + part)).flatMap((step) => (step.kind === 'card' ? [step.line.id] : []));
+    assert.deepEqual([...taught].sort(), lines.slice(half * 8, half * 8 + 8).map((line) => line.id).sort());
+    const used = buildLesson(id, half * 3 + 2);
+    assert.equal(used.filter((step) => step.kind === 'situation').length, 3);
+    assert.equal(used.filter((step) => step.kind === 'reply').length, (half ? conversation2 : conversation).filter((turn) => turn.who === 'you').length);
   }
 });
 
@@ -58,7 +60,7 @@ test('the level check asks six fair questions', () => {
   steps.forEach((step, index) => assertFair(step, `check ${index + 1}`));
 });
 
-test('every fixed line is recorded at both speeds', () => {
-  const missing = fixedSounds().flatMap((sound) => (['normal', 'slow'] as const).filter((speed) => !existsSync(`public/sound/${soundFileName(sound, speed)}`)).map((speed) => `${sound.ml} (${speed})`));
+test('every fixed line is recorded', () => {
+  const missing = fixedSounds().filter((sound) => !existsSync(`public/sound/ml/${soundFileName(sound)}`)).map((sound) => sound.ml);
   assert.deepEqual(missing, [], 'Run: npm run record');
 });

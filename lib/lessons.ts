@@ -1,5 +1,5 @@
-// Builds the three lessons of any module from the course. Tap and choose, and there is never one perfect sentence.
-import { allLines, faceOf, lineById, moduleById, moduleOfLine, type ConversationTurn, type CourseLine, type CourseModule, type Face, type Line, type Voice } from './course.ts';
+// Builds the six lessons of any module from the course. Tap and choose, and there is never one perfect sentence.
+import { allLines, faceOf, lessonsPerHalf, lineById, moduleById, moduleOfLine, type ConversationTurn, type CourseLine, type CourseModule, type Face, type Line, type Voice } from './course.ts';
 import type { SavedWord } from './progress.ts';
 
 export type Option = { ml: string; ro: string; en: string; isRight: boolean };
@@ -56,8 +56,8 @@ function friendOrBook(line: CourseLine): Exercise | null {
 
 const tapThePairs = (lines: readonly Line[]): Exercise => ({ kind: 'pairs', title: 'Tap the pairs', lines: shuffled(lines), meanings: shuffled(lines) });
 
-function situationsOf(courseModule: CourseModule): Exercise[] {
-  return courseModule.situations.map((situation) => ({
+function situationsOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
+  return courseModule.situations.filter((situation) => situation.half === half).map((situation) => ({
     kind: 'situation' as const, title: situation.q, why: situation.why ?? '',
     options: shuffled(situation.options
       ? situation.options.map((option, index) => ({ ...option, en: '', isRight: index === situation.answer }))
@@ -65,8 +65,9 @@ function situationsOf(courseModule: CourseModule): Exercise[] {
   }));
 }
 
-function conversationOf(courseModule: CourseModule): Exercise[] {
-  const { conversation, practiceCall } = courseModule;
+function conversationOf(courseModule: CourseModule, half: 1 | 2): Exercise[] {
+  const { practiceCall } = courseModule;
+  const conversation = half === 1 ? courseModule.conversation : courseModule.conversation2;
   return conversation.flatMap((turn, index) => (turn.who === 'them' ? [] : [{
     kind: 'reply' as const, title: index ? 'Which reply fits?' : `You go first. Say “${turn.en}”`, why: '',
     before: conversation.slice(Math.max(0, index - 3), index), face: faceOf(practiceCall), theirVoice: practiceCall.voice,
@@ -74,19 +75,21 @@ function conversationOf(courseModule: CourseModule): Exercise[] {
   }]));
 }
 
-const linesInPart = [[0, 1, 2, 5], [3, 4, 6, 7]] as const;
+/** Null is the lesson that uses the lines of its half. */
+const linesInPart = [[0, 1, 2, 5], [3, 4, 6, 7], null, [8, 9, 10, 13], [11, 12, 14, 15], null] as const;
 
-/** `part` is 0, 1 or 2. */
+/** `part` is 0 to 5. */
 export function buildLesson(moduleId: number, part: number): Exercise[] {
   const courseModule = moduleById(moduleId);
   if (!courseModule) throw new Error(`The course has no module ${moduleId}`);
   const positions = linesInPart[part];
   if (!positions) {
+    const half = part < lessonsPerHalf ? 1 : 2;
     const lookUp = courseModule.lookUp.length ? [tapThePairs(shuffled(courseModule.lookUp).slice(0, 4))] : [];
-    return [...situationsOf(courseModule), ...lookUp, ...conversationOf(courseModule)];
+    return [...situationsOf(courseModule, half), ...lookUp, ...conversationOf(courseModule, half)];
   }
   const lines = positions.map((position) => courseModule.lines[position]).filter((line) => line !== undefined);
-  const older = shuffled(allLines.filter((line) => moduleOfLine(line.id) < moduleId)).slice(0, part + 1);
+  const older = shuffled(allLines.filter((line) => moduleOfLine(line.id) < moduleId)).slice(0, (part % lessonsPerHalf) + 1);
   const friend = lines.map(friendOrBook).find((exercise) => exercise !== null);
   return [
     ...lines.flatMap((line, index) => [{ kind: 'card' as const, line }, index % 2 ? howDoYouSayIt(line, courseModule.lines) : whatDoesItMean(line)]),

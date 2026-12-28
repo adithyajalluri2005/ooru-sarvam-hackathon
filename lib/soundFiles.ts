@@ -1,8 +1,7 @@
 // Names of the recorded sound files. The recording script and the app both use this.
 import { modules, type Voice } from './course.ts';
-import { models, slowPace, speakers } from './settings.ts';
+import { models, speakers } from './settings.ts';
 
-export type Speed = 'normal' | 'slow';
 export type FixedSound = { ml: string; voice: Voice };
 
 /** A short, stable name for a text. Not for security. */
@@ -19,9 +18,8 @@ function shortHash(text: string) {
   return (4294967296 * (2097151 & second) + (first >>> 0)).toString(36);
 }
 
-/** Changing the wording, the speaker or the speed changes the name, so an old recording can never play. */
-export const soundFileName = ({ ml, voice }: FixedSound, speed: Speed) =>
-  `${shortHash([ml, models.voice, speakers[voice], speed === 'slow' ? slowPace : 1].join('|'))}.mp3`;
+/** Changing the wording or the speaker changes the name, so an old recording can never play. */
+export const soundFileName = ({ ml, voice }: FixedSound) => `${shortHash([ml, models.voice, speakers[voice], 1].join('|'))}.mp3`;
 
 /** Every fixed line the lessons can play, once each. */
 export function fixedSounds(): FixedSound[] {
@@ -31,7 +29,7 @@ export function fixedSounds(): FixedSound[] {
     courseModule.lines.forEach((line) => add(line.ml, 'female'));
     courseModule.lookUp.forEach((line) => add(line.ml, 'female'));
     courseModule.situations.forEach((situation) => situation.options?.forEach((option) => add(option.ml, 'female')));
-    courseModule.conversation.forEach((turn) => add(turn.ml, turn.who === 'them' ? courseModule.practiceCall.voice : 'female'));
+    [...courseModule.conversation, ...courseModule.conversation2].forEach((turn) => add(turn.ml, turn.who === 'them' ? courseModule.practiceCall.voice : 'female'));
   }
   return [...sounds.values()];
 }

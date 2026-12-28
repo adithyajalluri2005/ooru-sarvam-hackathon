@@ -19,13 +19,14 @@ function situationText(situation, lines) {
 }
 
 function moduleText(module, lines) {
-  const talk = module.conversation.map((turn) => `- ${turn.who === 'you' ? '**You**' : 'Them'}: ${both(turn)} (${turn.en})`);
+  const talkText = (turns) => turns.map((turn) => `- ${turn.who === 'you' ? '**You**' : 'Them'}: ${both(turn)} (${turn.en})`);
   const extra = module.lookUp.length ? ['', `**Extra words:** ${module.lookUp.map((word) => `${both(word)} (${word.en})`).join('; ')}`] : [];
   return [
     `### ${module.id}. ${module.name}`, '', `You can: ${module.can}.`, '',
     '| Id | | Meaning | What people say | In a book |', '| --- | --- | --- | --- | --- |', ...module.lines.map(lineRow), ...extra, '',
     '**What would you say?**', '', ...module.situations.map((situation) => situationText(situation, lines)), '',
-    '**The conversation**', '', ...talk, '',
+    '**The first conversation**', '', ...talkText(module.conversation), '',
+    '**The second conversation**', '', ...talkText(module.conversation2), '',
     `**Habit:** ${module.pattern}`, '', `**Try today:** ${module.task}`, '',
     `**Practice call:** ${module.practiceCall.person}, at ${module.practiceCall.place}. ${module.practiceCall.goal}.`, '',
   ].join('\n');

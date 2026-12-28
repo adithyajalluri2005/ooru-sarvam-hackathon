@@ -8,7 +8,6 @@ import { assignments, isGuidedCall, lineById, moduleById, modules, sceneById, st
 import { readTalk } from '../lib/server/answers.ts';
 import { guidedQuestion } from '../lib/server/guidedCalls.ts';
 import { makeScene } from '../lib/server/talk.ts';
-import { talkRules } from '../lib/settings.ts';
 import { isTalkAnswer, type TalkRequest } from '../lib/talkTypes.ts';
 
 const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
@@ -87,7 +86,7 @@ test('every call in Talk supplies a complete prompt, all its cards and at least 
     assert.ok(step, id);
     assert.ok(answers.some((line) => line.ml === step.hint.ml), id);
     assert.ok(question.system.includes(step.reply.ml), id);
-    if (!tea) for (const card of lesson.lines) assert.ok(question.system.includes(card.ml), card.id);
+    if (!tea) for (const card of lesson.lines.slice(0, 8)) assert.ok(question.system.includes(card.ml), card.id);
   }
 });
 
@@ -100,6 +99,12 @@ const driver = (move: string, station = false) => ({ verdict: 'natural', station
 const orderMeaning = (item: string, detail = 'none', move = 'other') => ({
   item, detail, move, verdict: 'natural', blocked: false,
 });
+
+function teaSample() {
+  const sample = assignments.find((one) => one.id === 'chai')?.sampleTalk;
+  assert.ok(sample?.turns && sample.goodbye);
+  return { turns: sample.turns, goodbye: sample.goodbye };
+}
 
 function counterCall(id: 'chai', knownLines: string[] = []) {
   const log: { isLearner: boolean; text: string }[] = [];
@@ -117,7 +122,7 @@ function counterCall(id: 'chai', knownLines: string[] = []) {
 
 test('the tea prompt contains only its own sample talk', () => {
   const tea = questionFor({ knownLines: ['1.3', '3.2'], stage: 'opening', learnerLine: null, scene: fixed('chai') });
-  const sample = assignments.find((one) => one.id === 'chai')!.sampleTalk!;
+  const sample = teaSample();
   for (const turn of sample.turns.slice(1)) assert.ok(tea.question.system.includes(turn.says.ml));
   assert.ok(!tea.question.system.includes(moduleById(5)!.conversation[2]!.ml));
   assert.ok(!tea.answers.some((hint) => hint.ml === lineById('5.1').ml));
@@ -125,7 +130,7 @@ test('the tea prompt contains only its own sample talk', () => {
 
 test('the tea assignment follows the tea example and checks both the quantity and sugar split', async () => {
   const say = counterCall('chai', ['1.3', '2.2', '3.2', '3.3', '3.4', '3.7']);
-  const sample = assignments.find((scene) => scene.id === 'chai')!.sampleTalk!;
+  const sample = teaSample();
   const log = [];
   let turn = await say(null);
   answerWith(orderMeaning('two_teas'), orderMeaning('none', 'one_without'),
@@ -147,7 +152,7 @@ test('the tea assignment follows the tea example and checks both the quantity an
 
 test('lunch, payment, wrong sugar and a corrected quantity cannot win the tea goal', async () => {
   const say = counterCall('chai', ['3.1', '3.3']);
-  const sample = assignments.find((scene) => scene.id === 'chai')!.sampleTalk!;
+  const sample = teaSample();
   const prompt = (index: number) => sample.turns[index]!.says.ml;
   answerWith(orderMeaning('meal'), orderMeaning('none', 'none', 'price'), orderMeaning('two_teas'),
     orderMeaning('none', 'wrong'), orderMeaning('none', 'one_without'),
@@ -163,7 +168,7 @@ test('lunch, payment, wrong sugar and a corrected quantity cannot win the tea go
 
 test('the amount due is not a sugar answer, and a later sugar correction clears the old choice', async () => {
   const say = counterCall('chai', ['2.2', '3.1']);
-  const sample = assignments.find((scene) => scene.id === 'chai')!.sampleTalk!;
+  const sample = teaSample();
   const [order, sugar, who] = sample.turns;
   assert.ok(order && sugar && who);
   const teas = order.options.find((option) => option.verdict === 'natural')!;
@@ -195,7 +200,7 @@ test('a blocked or malformed response cannot approve a tea order', async () => {
 
 test('a direct combined tea order can skip questions the learner already answered', async () => {
   const say = counterCall('chai');
-  const sample = assignments.find((scene) => scene.id === 'chai')!.sampleTalk!;
+  const sample = teaSample();
   const spoken = sample.turns.slice(0, 2).map((turn) => turn.options.find((one) => one.verdict === 'natural')!.ml);
   answerWith(orderMeaning('two_teas', 'one_without', 'price'));
   const turn = await say({ ml: spoken.join(' ') });
@@ -296,7 +301,7 @@ test('a guided call goes on until its planned turns are used, and never beyond t
 
   const hasMore = (part: Omit<Partial<TalkRequest>, 'scene'>) => questionFor({ knownLines: ['1.1', '1.3', '2.1', '5.1'], scene: fixed('market'), ...part }).hasMore;
   assert.equal(hasMore({ log: completedExchanges(4) }), true);
-  assert.equal(hasMore({ log: completedExchanges(talkRules.mostGuidedTurns) }), false);
+  assert.equal(hasMore({ log: completedExchanges(8) }), false);
   assert.equal(hasMore({ stage: 'closing' }), false);
 });
 
@@ -321,7 +326,7 @@ test('after the example, one retry can choose a new listening card or close by m
   assert.equal(more.isGoalReached, false);
   assert.equal(calls.sarvam, 2);
   answerWith({ ...goodReply, suggestions: [] }, { done: true, local: 0, hint: 0 });
-  const closed = await (await sendTalk({ scene, log: [...log, ...completedExchanges(talkRules.mostGuidedTurns)] })).json();
+  const closed = await (await sendTalk({ scene, log: [...log, ...completedExchanges(8)] })).json();
   assert.equal(closed.isGoalReached, true);
   assert.equal(closed.reply.ml, '');
   assert.equal(calls.sarvam, 4);
@@ -339,7 +344,7 @@ test('a guided call can finish on a short statement without asking for another q
   const reply = moduleById(10)!.conversation.find((turn) => turn.who === 'them' && !turn.ml.includes('?'));
   assert.ok(reply);
   answerWith({ ...goodReply, reply, suggestions: [], done: true });
-  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(talkRules.mostGuidedTurns) })).json();
+  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(8) })).json();
   assert.equal(result.isGoalReached, true);
   assert.deepEqual(result.suggestions, []);
   assert.equal(calls.sarvam, 1);
@@ -347,7 +352,7 @@ test('a guided call can finish on a short statement without asking for another q
 
 test('a goal with an untaught closing ends on the learner instead of opening another topic', async () => {
   answerWith({ ...goodReply, reply: lineById('35.6'), done: true });
-  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(talkRules.mostGuidedTurns) })).json();
+  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(8) })).json();
   assert.equal(result.isGoalReached, true);
   assert.equal(result.reply.ml, '');
   assert.equal(calls.sarvam, 1);

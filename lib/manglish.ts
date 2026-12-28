@@ -16,7 +16,7 @@ export const isMalayalamScript = (text: string) => /[\u0d00-\u0d7f]/.test(text);
 /** Words the course already writes in both scripts, so "സ്റ്റേഷനിൽ" comes out as "stationil". */
 const courseWords = new Map([['സ്റ്റേഷൻ', 'station'], ['സെറ്റ്', 'set'], ['താങ്ക്സ്', 'thanks']]); // Not taught, but learners still say them.
 const bare = (word: string) => word.replace(/[.,?!"“”\u200b-\u200d]/g, '');
-for (const { ml, ro } of modules.flatMap((one) => [...one.lines, ...one.conversation, ...one.lookUp])) {
+for (const { ml, ro } of modules.flatMap((one) => [...one.lines, ...one.conversation, ...one.conversation2, ...one.lookUp])) {
   const [scriptWords, manglishWords] = [ml.split(' ').map(bare), ro.split(' ').map(bare)];
   if (scriptWords.length !== manglishWords.length) continue;
   scriptWords.forEach((word, index) => {

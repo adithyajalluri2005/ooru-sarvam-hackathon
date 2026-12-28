@@ -1,8 +1,7 @@
 // The calls in Talk: an auto ride, a tea stall, a market, a plan and a visit. Each has one errand and ends when it's done.
 // The other person speaks lines from the course, so everything can be answered with words the lessons taught.
-import { assignments, lineById, moduleOfLine, modulesFor, type CourseModule, type Line, type Scene } from '../course.ts';
+import { assignments, isInFirstHalf, lineById, moduleOfLine, modulesFor, type CourseModule, type Line, type Scene } from '../course.ts';
 import { verdicts } from '../patience.ts';
-import { talkRules } from '../settings.ts';
 import type { ReplyAnswer, TalkRequest } from '../talkTypes.ts';
 import { fairVerdict, isNearlySame, isRecord, readTalk, shapeOf, talkShape, verdictShape, type Blocked, type Judged } from './answers.ts';
 import { think, type Allowance } from './gemini.ts';
@@ -48,7 +47,7 @@ function lessonStep(dialogue: CourseModule['conversation'], request: TalkRequest
 /** The tea stall follows its sample talk. A course without one plays the stall like any other guided call. */
 function teaExample() {
   const sample = assignments.find((one) => one.id === 'chai')?.sampleTalk;
-  if (!sample) return null;
+  if (!sample?.turns || !sample.goodbye) return null;
   const turns = sample.turns.map(({ says, options }) => {
     const hint = options.find((one) => one.verdict === 'natural');
     if (!hint) throw new Error('Missing tea response');
@@ -66,16 +65,19 @@ export function guidedQuestion(request: TalkRequest, scene: Scene, useDriverMove
     ? tea.turns.flatMap(({ reply, hint }) => [{ ...reply, who: 'them' as const }, { ...hint, who: 'you' as const }])
     : lesson.conversation;
   const extras = tea ? [] : lesson.lookUp;
-  const earlier = [...new Set(request.knownLines)].map(lineById).filter((line) => moduleOfLine(line.id) < lesson.id);
-  const targets = tea ? [] : lesson.lines.filter((line) => line.kind === 'say');
+  // The call opens after the first half of its module, so lines of the second half count like earlier cards: only once learnt.
+  const halfLines = lesson.lines.filter((line) => isInFirstHalf(line.id));
+  const isEarlier = (id: string) => moduleOfLine(id) < lesson.id || (moduleOfLine(id) === lesson.id && !isInFirstHalf(id));
+  const earlier = [...new Set(request.knownLines)].map(lineById).filter((line) => isEarlier(line.id));
+  const targets = tea ? [] : halfLines.filter((line) => line.kind === 'say');
   const review = earlier.filter((line) => line.kind === 'say');
   const current = onceEach([...targets, ...dialogue.filter((line) => line.who === 'you'), ...extras]);
   const answers = onceEach([...current, ...review]);
-  const listening = tea ? [] : lesson.lines.filter((line) => line.kind === 'hear');
+  const listening = tea ? [] : halfLines.filter((line) => line.kind === 'hear');
   const local = [...listening, ...extras, ...earlier.filter((line) => line.kind === 'hear')];
   // Count opportunities to answer, never try to recognise a learner's words in code.
   const exchanges = request.log.filter((line) => line.isLearner).length + Number(request.learnerLine !== null);
-  const plannedTurns = Math.min(talkRules.mostGuidedTurns, (tea?.turns.length ?? targets.length) + Math.min(3, review.length));
+  const plannedTurns = (tea?.turns.length ?? targets.length) + Math.min(3, review.length);
   const hasMore = exchanges < plannedTurns && request.stage !== 'closing' && request.stage !== 'last';
   const vocabulary = new Set([...local, ...dialogue, ...answers].flatMap((line) => spokenWords(line.ml)));
   const driverExamples = lesson.id === autoModule ? [...targets, ...earlier.filter((line) => line.id === '3.6' || line.kind === 'say')] : [];

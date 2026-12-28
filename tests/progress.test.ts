@@ -11,12 +11,14 @@ test('the course has 35 modules in five stages', () => {
   assert.equal(stages.flatMap((stage) => stage.modules).length, 35);
 });
 
-test('a module is done after its three lessons, and opens its assignment', () => {
+test('a module is done after its six lessons, and its first three open its assignment', () => {
   const auto = assignments.find((scene) => scene.id === 'auto');
   assert.ok(auto);
-  assert.equal(isModuleDone(['4-0', '4-1'], 4), false);
+  const firstHalf = ['4-0', '4-1', '4-2'];
+  assert.equal(isModuleDone(firstHalf, 4), false);
+  assert.equal(isModuleDone([...firstHalf, '4-3', '4-4', '4-5'], 4), true);
   assert.equal(isAssignmentOpen(auto, ['4-0', '4-1'], false), false);
-  assert.equal(isAssignmentOpen(auto, ['4-0', '4-1', '4-2'], false), true);
+  assert.equal(isAssignmentOpen(auto, firstHalf, false), true, 'open before the course doubled, so still open');
   assert.equal(isAssignmentOpen(auto, [], true), true);
   assert.deepEqual([nextLesson(['1-0'])?.module.id, nextLesson(['1-0'])?.part], [1, 1]);
 });

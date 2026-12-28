@@ -58,7 +58,8 @@ function checkCourse() {
   if (JSON.stringify(course.stages.flatMap((stage) => stage.modules)) !== JSON.stringify(moduleIds)) fail('Course', 'stages and modules don\'t match');
   for (const module of course.modules) {
     const where = `module ${module.id}`;
-    if (module.lines.length !== 8) fail('Course', `${where} should have 8 lines`);
+    if (module.lines.length !== 16) fail('Course', `${where} should have 16 lines`);
+    for (const half of [1, 2]) if (module.situations.filter((situation) => situation.half === half).length !== 3) fail('Course', `${where} should have 3 situations in half ${half}`);
     for (const situation of module.situations) {
       const options = situation.options ?? [...situation.right, ...situation.wrong].map((id) => find(id, where)).filter(Boolean);
       options.forEach((option) => needBoth(option, `${where}, "${situation.q}"`));
@@ -66,7 +67,7 @@ function checkCourse() {
       const hasRight = situation.options ? Boolean(situation.options[situation.answer]) : situation.right.length > 0;
       if (!hasRight) fail('Course', `${where}, "${situation.q}" has no right answer`);
     }
-    for (const turn of module.conversation) {
+    for (const turn of [...module.conversation, ...module.conversation2]) {
       needBoth(turn, `${where} conversation`);
       for (const id of turn.wrong ?? []) if (find(id, where)?.ml === turn.ml) fail('Course', `${where}: a wrong reply is the same as the right one`);
     }

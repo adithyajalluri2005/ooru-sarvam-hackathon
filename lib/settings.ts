@@ -13,8 +13,7 @@ export const models = {
 
 /** Bulbul speakers, made for Malayalam and picked by ear. After changing one, run `npm run record`. */
 export const speakers = { female: 'anagha_ml_companion', male: 'sreejith_ml_customer' } as const;
-export const slowPace = 0.75;
-/** "Slower" in a call plays the sound we already have at this speed. */
+/** "Slow" plays the same recording at this speed, in lessons and in calls. */
 export const slowReplay = 0.7;
 
 export const patience = {
@@ -39,9 +38,7 @@ export const call = {
 export const talkRules = {
   /** More untaught words than this in one line, and the AI is asked for an easier one. */
   mostNewWords: 1,
-  /** Turns planned in a guided call before it wraps up. */
-  mostGuidedTurns: 8,
-  /** The longest stage has 72 lines. */
+  /** The longest stage has 144 lines. The learner's own lines are sent first. */
   mostKnownLines: 80,
 } as const;
 

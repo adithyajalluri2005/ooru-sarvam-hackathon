@@ -5,6 +5,8 @@ export type Line = { ml: string; ro: string; en: string };
 export type LineKind = 'say' | 'hear';
 export type CourseLine = Line & { id: string; kind: LineKind; note: string; textbook?: { ml: string; ro: string } };
 export type Situation = {
+  /** Which half of the module it belongs to. */
+  half: 1 | 2;
   q: string;
   why?: string;
   right?: string[];
@@ -21,14 +23,14 @@ export type PracticeCall = {
 };
 export type CourseModule = {
   id: number; name: string; can: string; pattern: string; task: string;
-  lines: CourseLine[]; lookUp: Line[]; conversation: ConversationTurn[]; situations: Situation[]; practiceCall: PracticeCall;
+  lines: CourseLine[]; lookUp: Line[]; conversation: ConversationTurn[]; conversation2: ConversationTurn[]; situations: Situation[]; practiceCall: PracticeCall;
 };
 export type Assignment = {
   id: string; name: string; person: string; place: string; goal: string; others: string; tone: Tone; face: Face;
   twists: string[]; opensAfterModule: number;
   sampleTalk?: {
-    turns: { says: Line; options: (Line & { verdict: string })[] }[];
-    goodbye: Line;
+    turns?: { says: Line; options: (Line & { verdict: string })[] }[];
+    goodbye?: Line;
     switchesToEnglish?: string;
   };
 };
@@ -39,7 +41,10 @@ type Course = { stages: Stage[]; modules: CourseModule[]; scenes: Assignment[] }
 const course = courseFile as Course;
 
 export const { stages, modules, scenes: assignments } = course;
-export const lessonsPerModule = 3;
+/** Each half of a module has two lessons with new lines, and one that uses them. */
+export const lessonsPerModule = 6;
+export const lessonsPerHalf = 3;
+export const linesPerHalf = 8;
 export const allLines = modules.flatMap((module) => module.lines);
 
 const linesById = new Map(allLines.map((line) => [line.id, line]));
@@ -64,6 +69,7 @@ export function isGoingOn(text: string) {
 
 export const moduleById = (id: number) => modulesById.get(id);
 export const moduleOfLine = (id: string) => Number(id.split('.')[0]);
+export const isInFirstHalf = (id: string) => Number(id.split('.')[1]) <= linesPerHalf;
 
 export const lessonKey = (moduleId: number, part: number) => `${moduleId}-${part}`;
 
@@ -81,8 +87,9 @@ export function nextLesson(doneLessons: readonly string[], fromModule = 1) {
   return null;
 }
 
+/** A conversation needs only the first half of its module: its phrases come from there. */
 export const isAssignmentOpen = (assignment: Assignment, doneLessons: readonly string[], isEverythingOpen: boolean) =>
-  isEverythingOpen || isModuleDone(doneLessons, assignment.opensAfterModule);
+  isEverythingOpen || Array.from({ length: lessonsPerHalf }, (_, part) => part).every((part) => doneLessons.includes(lessonKey(assignment.opensAfterModule, part)));
 
 export const firstName = (person: string) => person.split(',')[0] ?? person;
 
