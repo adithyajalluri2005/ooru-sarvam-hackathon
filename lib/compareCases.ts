@@ -19,6 +19,6 @@ export const compareThinkers = { sarvam: 'Sarvam 105B', gemini: 'Gemini 3.8 Flas
 export type CompareThinker = keyof typeof compareThinkers;
 
 export const compareRequest = ({ sceneId, before, learner }: Case): TalkRequest => ({
-  turnId: 'compare', scene: { kind: 'fixed', id: sceneId }, twist: '', log: [{ isLearner: false, text: before }], learnerLine: learner,
+  turnId: 'compare', scene: { kind: 'fixed', id: sceneId }, twist: '', lastMeaning: '', couldSay: [], helpTalk: null, log: [{ isLearner: false, text: before }], learnerLine: learner,
   stage: 'middle', turnsLeft: 8, level: 'normal', knownLines: [], missedWords: [], lastOpenings: [],
 });

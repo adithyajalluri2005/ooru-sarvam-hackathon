@@ -28,7 +28,7 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 ## How it works
 
 1. **Learn.** Short tap-and-choose lessons: hear a line, pick the meaning, match pairs, pick a reply that fits.
-2. **Practice call.** Each practice call uses its own module's phrases and sample dialogue. Hints appear on each turn.
+2. **Practice call.** Each stage ends with a call of about three minutes that uses its words. One module's eight lines are too few for a real chat.
 3. **Assignments.** Fixed scenes such as an auto ride, a chai shop and a vegetable market. The scene stays the same, the talk is new every time.
 4. **Your own situation.** Type what you need to say in real life. The AI plays the other person.
 
@@ -44,7 +44,7 @@ So learners sound like a textbook, can't follow the short replies, and have nobo
 | Months 2 and 3: make friends | 21 Small talk, 22 Ask back, 23 Tell them about your family, 24 Explain your family, 25 Make plans, 26 React like a local, 27 Films, food and opinions, 28 Meet the family, 29 Festivals and weddings |
 | After that: go deeper | 30 Tell your own story, 31 Explain your story, 32 Ask for their story, and listen, 33 Talk about feelings, 34 Tease, joke and disagree, 35 Life, work and the future |
 
-Each module has 8 new lines: 5 to say and 3 you'll hear back. It also has 3 situations, a fixed conversation and a practice call.
+Each module has 8 new lines: 5 to say and 3 you'll hear back. It also has 3 situations, a fixed conversation and a practice call. The app opens the practice call of the last module in each stage. The others stay in the file, unused.
 
 **The wording is a draft.** Young Malayalis will correct it. The app has a "Check the wording" list where they type how they'd say it and copy their changes. Only the JSON file changes.
 
@@ -82,7 +82,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | L2 | "Say it, if you like": optional mic practice. It says what it heard, and never blocks |
 | L3 | The tap exercises in the table above. A missed one comes back at the end of the lesson |
 | L4 | "What would you say?" and "Which reply fits?", where more than one answer can be right |
-| L5 | A practice call at the end of each module |
+| L5 | A practice call at the end of each stage, after modules 6, 13, 20, 29 and 35 |
 | T1 | A live voice call. The AI speaks first, you answer out loud, it hears when you've finished |
 | T2 | Assignments with a fixed scene and a new talk each time |
 | T3 | Your own situation: type it, check the scene the AI made, start |
@@ -112,7 +112,7 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 | --- | --- |
 | Landing | What DesiLingo is, language choice, start button |
 | Level | Beginner or book learner |
-| Learn | Modules grouped by stage, each with lessons 1, 2, 3 and a call. A band at the top continues where you left off |
+| Learn | Modules grouped by stage, each with lessons 1, 2 and 3, and one call at the end of the stage. A band at the top continues where you left off |
 | Lesson | One exercise at a time, a progress bar, and a Continue button. Keys 1 to 4 pick, Enter continues |
 | Lesson done | What to try in real life today, and one speaking habit to keep |
 | Talk | The assignments and "your own situation" |
@@ -128,12 +128,14 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 
 - It feels like a phone call. **No chat window and no text box.**
 - The AI speaks first. The learner just talks, and it hears when they stop.
-- "Text" shows what the person just said. "I'm stuck" shows up to three replies the learner could use.
+- "Text" shows what the person just said. "I'm stuck" shows what the last line means, word by word, with "Slower", "I didn't understand" and three lines the learner could say.
+- **Being lost stops the talk, and is never a mistake.** The learner asks in any language. The person steps into English, says what the whole line means and goes through its parts. The learner can ask about any word, or how to answer, as often as they like. Each explanation ends with "പോവാം?" (povaam?), in Malayalam only. When the learner is ready ("sheri", "aa", "okay"), **the very same line is said again**, so they can answer it. The code holds that line, so the AI can't skip ahead. Answering the line straight away also works. Help costs no patience and doesn't count towards the three minutes.
+- The person builds lines from words the lessons have taught, with about one new word at a time. In stage calls the server counts, and asks the AI once more when a line has too many. "Skip to a conversation" opens the scene of module 1.
 - Corrections never interrupt the talk. With help on, a small note shows the better line. The report and the full talk wait on the result page.
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
 - If the mic doesn't work, the learner taps the line they'd say.
-- Practice gives the learner a chance to use the speaking cards and hear the listening lines from one module. Talk assignments bring back as many relevant earlier learned phrases as fit the same goal. The auto ride continues after agreeing on a fare through directions, stopping and, when learned, payment.
-- Fixed calls finish when the goal and practice exchanges are complete. Custom scenes run for at least three minutes. After three minutes, unfinished calls get up to two more turns and a goodbye.
+- **The five calls in Talk are guided.** Each has one errand and ends when it's done. The other person says lines from the course, and brings back as many earlier learned phrases as fit. The auto ride goes on after the fare: directions, stopping and, when learned, payment. A short English cue says where things stand.
+- **All other calls are open chats:** the end of a stage, "Skip to a conversation" and the learner's own situation. They run for at least three minutes, then get up to two more turns and a goodbye.
 
 ### Patience
 
@@ -166,7 +168,7 @@ A line can be casual and still sound like the 90s.
 | --- | --- | --- |
 | I'm heading out | njaan purathu povaa | iranguvaa |
 | Where are you going? | nee evide pokunnu? | engottaa? |
-| Okay, done | shari, angane aavatte | set |
+| Okay, done | sheri, angane aavatte | sheri |
 | That's great | valare nannaayi | poli |
 
 - **Match the person.** Full Gen Z with friends. Casual but polite with a driver, a shopkeeper or a friend's mother.

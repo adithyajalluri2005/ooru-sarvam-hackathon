@@ -1,7 +1,7 @@
 import { FaceArt } from '@/components/FaceArt';
 import { PrivacyNote } from '@/components/PrivacyNote';
 import { TopBar } from '@/components/TopBar';
-import type { Scene } from '@/lib/course';
+import { askForHelp, type Scene } from '@/lib/course';
 
 type Props = { scene: Scene; isHelpOn: boolean; onHelp: (isOn: boolean) => void; onStart: () => void; onBack: () => void };
 
@@ -16,7 +16,7 @@ export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack }: Props) {
           <div><p className="dim">Who else is here</p><p>{scene.others}</p></div>
         </div>
         <div className="stack roomy">
-          {scene.isPractice ? <p>Try all the phrases from this module in one conversation. You&apos;ll see a hint on each turn.</p> : (
+          {scene.isPractice ? <p>A three-minute chat that leans on the words from your lessons. There&apos;s no patience meter, so take your time.</p> : (
             <div className="stack">
               {scene.id !== 'own' ? <p>Try phrases from this module and earlier lessons in the same conversation.</p> : null}
               <h3>Help</h3>
@@ -27,6 +27,7 @@ export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack }: Props) {
               <p className="dim">{isHelpOn ? 'You see what each reply means, and nobody loses patience.' : "No meanings, and there's a patience meter. At zero they switch to English."}</p>
             </div>
           )}
+          <p>Lost? Tap <b>I&apos;m stuck</b> to see what they said word by word, or just say <b lang="ml-Latn">{askForHelp.ro}</b> (<span lang="ml">{askForHelp.ml}</span>) and they&apos;ll explain. It never costs patience.</p>
           <p>You talk, they talk back. Your browser will ask to use your mic. Without one, you tap the line you&apos;d say.</p>
           <PrivacyNote />
           <button className="btn" onClick={onStart}>Start the call</button>

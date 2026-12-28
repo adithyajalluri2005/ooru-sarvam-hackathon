@@ -125,6 +125,13 @@ kbd{font:600 14px "Anek Malayalam",sans-serif;border:2px solid var(--line);borde
 .lines button{background:#fff;color:#33102d;border-radius:22px;padding:8px 20px;min-height:56px;font-size:15px}
 .lines b{display:block;font-size:19px}
 .lines button:hover{outline:3px solid var(--pink)}
+.help{background:#fff;color:#33102d;border-radius:28px;padding:16px 22px;max-width:760px;width:100%;margin:auto;display:grid;gap:10px;justify-items:center;text-align:center}
+.help .two b{color:#33102d}
+.help ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:0}
+.help li{background:var(--soft);border-radius:16px;padding:6px 14px;display:grid;justify-items:center;font-size:15px}
+.help .acts{justify-content:center}
+.lines button:disabled{opacity:.5;cursor:default}
+.stage-call{grid-template-columns:1fr auto;align-items:center}
 .ctl{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);align-items:start}
 .ctl button{display:grid;justify-items:center;gap:5px;font-weight:600;font-size:15px;width:84px}
 .ctl i{width:62px;height:62px;border-radius:50%;background:#fff;color:#33102d;display:grid;place-items:center}
@@ -278,3 +285,13 @@ a.card:hover{border-color:var(--pink)}
 .said-note{font-size:15px;margin-top:6px}
 .pg .bub{max-width:760px}
 .pg .bub.me{justify-self:end}
+.call:has(.help) :is(.av,.cap){display:none}
+.call:has(.help) .who{gap:4px}
+.stage-call{border-color:var(--pink)}
+.help .btn{min-height:46px;padding:6px 20px}
+@media(max-width:760px){
+  .help{padding:12px;gap:8px}
+  .help li{padding:4px 10px;font-size:14px}
+  .help li b{font-size:15px}
+}
+.help .explained{font-size:15px;border-top:2px solid var(--soft);padding-top:8px;max-width:60ch}

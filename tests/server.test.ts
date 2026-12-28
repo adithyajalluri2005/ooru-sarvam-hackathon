@@ -4,11 +4,15 @@ import { POST as hearRoute } from '../app/api/hear/route.ts';
 import { POST as reportRoute } from '../app/api/report/route.ts';
 import { POST as speakRoute } from '../app/api/speak/route.ts';
 import { POST as talkRoute } from '../app/api/talk/route.ts';
-import { assignments, modules, moduleById, lineById } from '../lib/course.ts';
-import { makeScene, questionFor, readTalk } from '../lib/server/talk.ts';
+import { assignments, isGuidedCall, lineById, moduleById, modules, sceneById, stageCalls } from '../lib/course.ts';
+import { readTalk } from '../lib/server/answers.ts';
+import { guidedQuestion } from '../lib/server/guidedCalls.ts';
+import { makeScene } from '../lib/server/talk.ts';
+import { talkRules } from '../lib/settings.ts';
+import { isTalkAnswer, type TalkRequest } from '../lib/talkTypes.ts';
 
 const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
-const goodReply = { language: 'malayalam', book_words: '', verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
+const goodReply = { language: 'malayalam', book_words: '', confused: false, verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), words: [line('ചായ', 'chaaya', 'tea'), line('', '')], new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
 const request = {
   turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
   level: 'normal', knownLines: ['1.1'], missedWords: [], lastOpenings: [],
@@ -55,48 +59,49 @@ afterEach(() => {
   console.error = realError;
 });
 
-test('practice stays in its module and Talk adds only earlier learned lines', () => {
-  const facts = {
-    ...request, twist: 'Where are you from?', missedWords: ['unknown_progress_entry'], knownLines: ['1.1', '3.6', '5.1'],
-    stage: 'middle' as const, level: 'normal' as const,
-  };
-  const prompt = (id: string) => questionFor({ ...facts, scene: { kind: 'fixed', id } }).question.system;
-  const practice = prompt('4');
-  const talk = prompt('auto');
-  for (const system of [practice, talk]) {
-    assert.ok(system.includes(lineById('4.1').ml));
-    assert.ok(system.includes(moduleById(4)!.conversation[4]!.ml));
-    assert.ok(!system.includes(facts.twist) && !system.includes('unknown_progress_entry'));
-    assert.ok(!system.includes(lineById('5.1').ro));
-    assert.ok(!system.includes(lineById('3.1').ro));
-    assert.doesNotMatch(system, /\{\w+\}/);
-    assert.ok(!system.includes('Carry on chatting'));
-  }
-  for (const id of ['1.1', '3.6']) {
-    assert.ok(!practice.includes(lineById(id).ml + ' | ' + lineById(id).ro + ' | ' + lineById(id).en));
-    assert.ok(talk.includes(lineById(id).ml + ' | ' + lineById(id).ro + ' | ' + lineById(id).en));
-  }
+const fixed = (id: string) => ({ kind: 'fixed' as const, id });
+const questionFor = (part: Omit<Partial<TalkRequest>, 'scene'> & { scene: { kind: 'fixed'; id: string } }) => {
+  const scene = sceneById(part.scene.id);
+  assert.ok(scene);
+  return guidedQuestion({ ...request, stage: 'middle', level: 'normal', lastMeaning: '', couldSay: [], helpTalk: null, ...part }, scene);
+};
+const guidedIds = assignments.map((one) => one.id);
+
+test('a call in Talk adds earlier learned lines, never later ones or unknown ids', () => {
+  const twist = 'Where are you from?';
+  const { system } = questionFor({ twist, missedWords: ['unknown_progress_entry'], knownLines: ['1.1', '3.6', '5.1'], scene: fixed('auto') }).question;
+  assert.ok(system.includes(lineById('4.1').ml));
+  assert.ok(system.includes(moduleById(4)!.conversation[4]!.ml));
+  assert.ok(!system.includes(twist) && !system.includes('unknown_progress_entry'));
+  assert.ok(!system.includes(lineById('5.1').ro));
+  assert.ok(!system.includes(lineById('3.2').ro));
+  assert.doesNotMatch(system, /\{\w+\}/);
+  assert.ok(!system.includes('Carry on chatting'));
+  for (const id of ['1.1', '3.6']) assert.ok(system.includes(lineById(id).ml + ' | ' + lineById(id).ro + ' | ' + lineById(id).en));
 });
 
-test('every fixed scene supplies a complete prompt and at least one available learner line', () => {
-  for (const id of [...modules.map((one) => String(one.id)), ...assignments.map((one) => one.id)]) {
-    const facts = { ...request, scene: { kind: 'fixed' as const, id }, stage: 'opening' as const, level: 'normal' as const, learnerLine: null };
-    const { question, answers, step } = questionFor(facts);
+test('every call in Talk supplies a complete prompt, all its cards and at least one learner line', () => {
+  for (const id of guidedIds) {
+    const { question, answers, step, lesson, tea } = questionFor({ scene: fixed(id), stage: 'opening', learnerLine: null });
     assert.doesNotMatch(question.system, /\{\w+\}/);
     assert.ok(step, id);
     assert.ok(answers.some((line) => line.ml === step.hint.ml), id);
     assert.ok(question.system.includes(step.reply.ml), id);
+    if (!tea) for (const card of lesson.lines) assert.ok(question.system.includes(card.ml), card.id);
   }
 });
 
-const driver = (move: string, station = false) => ({ verdict: 'natural', station, move, blocked: false });
-const fixed = (id: string) => ({ kind: 'fixed' as const, id });
+test('only the calls in Talk are guided', () => {
+  const ids = [...modules.map((one) => String(one.id)), ...guidedIds].filter((id) => { const scene = sceneById(id); return scene && isGuidedCall(scene); });
+  assert.deepEqual(ids, guidedIds);
+});
 
+const driver = (move: string, station = false) => ({ verdict: 'natural', station, move, blocked: false });
 const orderMeaning = (item: string, detail = 'none', move = 'other') => ({
   item, detail, move, verdict: 'natural', blocked: false,
 });
 
-function counterCall(id: '5' | 'chai', knownLines: string[] = []) {
+function counterCall(id: 'chai', knownLines: string[] = []) {
   const log: { isLearner: boolean; text: string }[] = [];
   return async (line: { ml: string } | null) => {
     const response = await sendTalk({
@@ -110,59 +115,12 @@ function counterCall(id: '5' | 'chai', knownLines: string[] = []) {
   };
 }
 
-test('tea and food prompts contain only their own course examples', () => {
-  const facts = { ...request, knownLines: ['1.3', '3.2'], stage: 'opening' as const, level: 'normal' as const, learnerLine: null };
-  const tea = questionFor({ ...facts, scene: fixed('chai') });
-  const food = questionFor({ ...facts, scene: fixed('5') });
+test('the tea prompt contains only its own sample talk', () => {
+  const tea = questionFor({ knownLines: ['1.3', '3.2'], stage: 'opening', learnerLine: null, scene: fixed('chai') });
   const sample = assignments.find((one) => one.id === 'chai')!.sampleTalk!;
-  for (const turn of sample.turns.slice(1)) {
-    assert.ok(tea.question.system.includes(turn.says.ml));
-    assert.ok(!food.question.system.includes(turn.says.ml));
-  }
+  for (const turn of sample.turns.slice(1)) assert.ok(tea.question.system.includes(turn.says.ml));
   assert.ok(!tea.question.system.includes(moduleById(5)!.conversation[2]!.ml));
   assert.ok(!tea.answers.some((hint) => hint.ml === lineById('5.1').ml));
-  assert.ok(!food.answers.some((hint) => hint.ml === lineById('1.3').ml));
-});
-
-test('a takeaway request or a false done flag on its own is never a lunch order', async () => {
-  const say = counterCall('5');
-  answerWith({ ...orderMeaning('none', 'parcel'), done: true }, orderMeaning('none', 'none', 'price'));
-  await say(null);
-  assert.equal((await say(lineById('5.5'))).isGoalReached, false);
-  assert.equal((await say(lineById('3.1'))).isGoalReached, false);
-});
-
-test('food practice covers all five speaking cards and never loops on Anything else', async () => {
-  const say = counterCall('5', ['1.5', '3.1', '3.3']);
-  const lesson = moduleById(5)!;
-  answerWith(orderMeaning('none', 'none', 'menu'), orderMeaning('none', 'none', 'veg'),
-    orderMeaning('meal'), orderMeaning('none', 'none', 'mild'), orderMeaning('none', 'parcel'));
-  const prompts = new Set<string>();
-  let turn = await say(null);
-  for (const id of ['5.2', '5.3', '5.1', '5.4', '5.5']) {
-    assert.equal(turn.isGoalReached, false, id);
-    assert.equal(turn.suggestions[0].ml, lineById(id).ml);
-    assert.ok(!prompts.has(turn.reply.ml), turn.reply.en);
-    prompts.add(turn.reply.ml);
-    turn = await say(lineById(id));
-  }
-  assert.ok(prompts.has(lineById('5.8').ml));
-  assert.ok(prompts.has(lesson.conversation[2]!.ml));
-  assert.equal(turn.isGoalReached, true);
-  assert.deepEqual(turn.suggestions, []);
-  assert.equal(calls.sarvam, 5);
-});
-
-test('asking the lunch price advances to packing without repeating the question', async () => {
-  const say = counterCall('5');
-  answerWith(orderMeaning('meal'), orderMeaning('none', 'none', 'price'), orderMeaning('none', 'parcel'));
-  await say(null);
-  const order = await say(lineById('5.1'));
-  const next = await say(moduleById(5)!.conversation[5]!);
-  assert.notEqual(order.reply.ml, next.reply.ml);
-  assert.equal(next.suggestions[0].ml, lineById('5.5').ml);
-  assert.equal(next.isGoalReached, false);
-  assert.equal((await say(lineById('5.5'))).isGoalReached, true);
 });
 
 test('the tea assignment follows the tea example and checks both the quantity and sugar split', async () => {
@@ -246,9 +204,9 @@ test('a direct combined tea order can skip questions the learner already answere
   assert.equal(calls.sarvam, 1);
 });
 
-test('the fare is one step. Both rides continue through the turn and the stop', async () => {
+test('the fare is one step. The ride continues through the turn and the stop', async () => {
   const lesson = moduleById(4)!;
-  for (const id of ['4', 'auto']) {
+  for (const id of ['auto']) {
     const scene = fixed(id);
     const knownLines = ['3.6'];
     const log: { isLearner: boolean; text: string }[] = [];
@@ -298,11 +256,10 @@ test('Talk uses the earlier fare and payment cards in context when available', a
     log.push({ isLearner: true, text: learnerLine }, { isLearner: false, text: result.reply.ml });
     return result;
   };
-  answerWith(driver('other', true), driver('price'), driver('repeat'), driver('lower'), driver('left'), driver('stop'), driver('digital'), driver('no_change'));
+  answerWith(driver('other', true), driver('price'), driver('lower'), driver('left'), driver('stop'), driver('digital'), driver('no_change'));
   assert.equal((await say('4.1')).suggestions[0].ml, lineById('3.1').ml);
   const price = await say('3.1');
   assert.equal(price.reply.ml, lesson.conversation[2]?.ml);
-  assert.equal((await say('2.2')).reply.ml, price.reply.ml);
   assert.equal((await say('3.6')).isGoalReached, false);
   assert.equal((await say('4.4')).isGoalReached, false);
   const payment = await say('4.5');
@@ -313,14 +270,14 @@ test('Talk uses the earlier fare and payment cards in context when available', a
   assert.ok(change.reply.ml.includes(lineById('3.7').ml));
   assert.equal(change.suggestions[0].ml, lineById('3.4').ml);
   assert.equal((await say('3.4')).isGoalReached, true);
-  assert.equal(calls.sarvam, 8);
+  assert.equal(calls.sarvam, 7);
 });
 
 test('off-topic replies and untaught hints fall back to a matching lesson pair', async () => {
-  const other = lineById('5.1');
+  const other = lineById('11.1');
   answerWith({ ...goodReply, reply: other, suggestions: [other] });
-  const opening = await (await sendTalk({ stage: 'opening', learnerLine: null })).json();
-  const dialogue = moduleById(1)!.conversation;
+  const opening = await (await sendTalk({ scene: fixed('market'), stage: 'opening', learnerLine: null })).json();
+  const dialogue = moduleById(10)!.conversation;
   assert.equal(opening.reply.ml, dialogue[0]?.ml);
   assert.equal(opening.suggestions[0].ml, dialogue[1]?.ml);
   assert.equal(calls.sarvam, 2);
@@ -330,81 +287,67 @@ const completedExchanges = (count: number) => Array.from({ length: count }, () =
   { isLearner: false, text: goodReply.reply.ml }, { isLearner: true, text: lineById('1.1').ml },
 ]).flat();
 
-test('fixed calls protect practice opportunities and make room for earlier learned cards', async () => {
-  const early = { ...goodReply, reply: lineById('1.4'), suggestions: [], done: true };
-  answerWith(early, goodReply);
-  const result = await (await sendTalk({ log: [] })).json();
+test('a guided call goes on until its planned turns are used, and never beyond the limit', async () => {
+  answerWith({ ...goodReply, reply: lineById('1.4'), suggestions: [], done: true }, goodReply);
+  const result = await (await sendTalk({ scene: fixed('market'), log: [] })).json();
   assert.equal(result.isGoalReached, false);
   assert.ok(result.suggestions.length);
   assert.equal(calls.sarvam, 2);
 
-  const facts = { ...request, stage: 'middle' as const, level: 'normal' as const, knownLines: ['1.1', '1.3', '2.1', '5.1'] };
-  const practice = questionFor({ ...facts, scene: fixed('5'), log: completedExchanges(4) });
-  assert.equal(practice.hasMore, false);
-  const talk = questionFor({ ...facts, scene: fixed('chai'), log: completedExchanges(4) });
-  assert.equal(talk.hasMore, true);
-  assert.ok(talk.question.system.includes(lineById('1.3').en));
-  assert.equal(questionFor({ ...facts, scene: fixed('chai'), log: completedExchanges(7) }).hasMore, false);
-  assert.equal(questionFor({ ...facts, scene: fixed('5'), stage: 'closing' }).hasMore, false);
+  const hasMore = (part: Omit<Partial<TalkRequest>, 'scene'>) => questionFor({ knownLines: ['1.1', '1.3', '2.1', '5.1'], scene: fixed('market'), ...part }).hasMore;
+  assert.equal(hasMore({ log: completedExchanges(4) }), true);
+  assert.equal(hasMore({ log: completedExchanges(talkRules.mostGuidedTurns) }), false);
+  assert.equal(hasMore({ stage: 'closing' }), false);
 });
 
-test('course-only practice never adds review words even with full progress, but Talk can revisit early cards', () => {
+test('a call in Talk can revisit early cards, but never a later module', () => {
   const knownLines = modules.flatMap((lesson) => lesson.lines.map((line) => line.id));
-  const facts = { ...request, knownLines, stage: 'middle' as const, level: 'normal' as const };
-  const isolated = questionFor({ ...facts, scene: fixed('25') });
-  const review = questionFor({ ...facts, scene: fixed('plan') });
-  assert.ok(!isolated.answers.some((line) => line.ml === lineById('4.5').ml));
+  const review = questionFor({ knownLines, scene: fixed('plan') });
   assert.ok(review.answers.some((line) => line.ml === lineById('4.5').ml));
   assert.ok(review.answers.some((line) => line.ml === lineById('25.1').ml));
   assert.ok(!review.answers.some((line) => line.ml === lineById('35.1').ml));
   assert.ok(review.question.system.includes(lineById('1.7').en));
-  assert.ok(!isolated.question.system.includes(lineById('1.7').ro + ' | ' + lineById('1.7').en));
 });
 
 test('after the example, one retry can choose a new listening card or close by meaning', async () => {
-  const lesson = moduleById(1)!;
+  const lesson = moduleById(10)!;
+  const scene = fixed('market');
   const log = lesson.conversation.slice(0, -1).map((turn) => ({ isLearner: turn.who === 'you', text: turn.ml }));
+  const fresh = questionFor({ scene, log }).partners.filter((one) => !log.some((said) => said.text === one.ml));
   answerWith({ ...goodReply, suggestions: [] }, { done: false, local: 1, hint: 1 });
-  const more = await (await sendTalk({ log })).json();
-  assert.equal(more.reply.ml, lineById('1.6').ml);
-  assert.equal(more.suggestions[0].ml, lineById('1.1').ml);
+  const more = await (await sendTalk({ scene, log })).json();
+  assert.equal(more.reply.ml, fresh[0]?.ml);
+  assert.equal(more.suggestions[0].ml, lineById('10.1').ml);
   assert.equal(more.isGoalReached, false);
   assert.equal(calls.sarvam, 2);
   answerWith({ ...goodReply, suggestions: [] }, { done: true, local: 0, hint: 0 });
-  const closed = await (await sendTalk({ log: [...log, ...completedExchanges(2)] })).json();
+  const closed = await (await sendTalk({ scene, log: [...log, ...completedExchanges(talkRules.mostGuidedTurns)] })).json();
   assert.equal(closed.isGoalReached, true);
   assert.equal(closed.reply.ml, '');
   assert.equal(calls.sarvam, 4);
 });
 
 test('a useful unscripted turn never resets the module to its greeting', () => {
-  const dialogue = moduleById(1)!.conversation;
-  const log = [dialogue[0]!, lineById('1.7')].map((turn) => ({ isLearner: false, text: turn.ml }));
-  const facts = { ...request, scene: fixed('1'), log, stage: 'middle' as const, level: 'normal' as const };
-  const { step } = questionFor(facts);
+  const dialogue = moduleById(10)!.conversation;
+  const log = [dialogue[0]!, lineById('1.6')].map((turn) => ({ isLearner: false, text: turn.ml }));
+  const { step } = questionFor({ scene: fixed('market'), log });
   assert.equal(step?.reply.ml, dialogue[2]?.ml);
   assert.equal(step?.hint.ml, dialogue[3]?.ml);
 });
 
-test('practice supplies all speaking and listening cards for every lesson', () => {
-  for (const lesson of modules) {
-    const facts = { ...request, scene: fixed(String(lesson.id)), knownLines: ['1.1', '3.6', '4.1'], stage: 'opening' as const, level: 'normal' as const, learnerLine: null };
-    const { question } = questionFor(facts);
-    for (const card of lesson.lines) assert.ok(question.system.includes(card.ml), card.id);
-  }
-});
-
-test('a fixed call can finish on a short statement without asking for another question', async () => {
-  answerWith({ ...goodReply, reply: lineById('1.4'), suggestions: [], done: true });
-  const result = await (await sendTalk({ log: completedExchanges(4) })).json();
+test('a guided call can finish on a short statement without asking for another question', async () => {
+  const reply = moduleById(10)!.conversation.find((turn) => turn.who === 'them' && !turn.ml.includes('?'));
+  assert.ok(reply);
+  answerWith({ ...goodReply, reply, suggestions: [], done: true });
+  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(talkRules.mostGuidedTurns) })).json();
   assert.equal(result.isGoalReached, true);
   assert.deepEqual(result.suggestions, []);
   assert.equal(calls.sarvam, 1);
 });
 
 test('a goal with an untaught closing ends on the learner instead of opening another topic', async () => {
-  answerWith({ ...goodReply, reply: lineById('5.6'), done: true });
-  const result = await (await sendTalk({ log: completedExchanges(4) })).json();
+  answerWith({ ...goodReply, reply: lineById('35.6'), done: true });
+  const result = await (await sendTalk({ scene: fixed('market'), log: completedExchanges(talkRules.mostGuidedTurns) })).json();
   assert.equal(result.isGoalReached, true);
   assert.equal(result.reply.ml, '');
   assert.equal(calls.sarvam, 1);
@@ -422,15 +365,28 @@ test('a single offer can settle the station and target fare together', async () 
 });
 
 test('a learned price offer needs no question if its taught answer is available', async () => {
-  const dialogue = moduleById(3)!.conversation;
+  const dialogue = moduleById(10)!.conversation;
   const offer = dialogue.findIndex((turn) => turn.who === 'them' && !turn.ml.includes('?'));
   const reply = dialogue[offer];
   const hint = dialogue[offer + 1];
   assert.ok(reply && hint && offer >= 0);
   answerWith({ ...goodReply, reply, suggestions: [hint] });
-  const result = await (await sendTalk({ scene: { kind: 'fixed', id: '3' } })).json();
+  const result = await (await sendTalk({ scene: fixed('market') })).json();
   assert.equal(result.reply.ml, reply.ml);
   assert.equal(calls.sarvam, 1);
+});
+
+test('being lost in a guided call brings the explanation, then the ride goes on from the same line', async () => {
+  const opening = moduleById(4)!.conversation[0]!;
+  const facts = { scene: fixed('auto'), log: [{ isLearner: false, text: opening.ml }], lastMeaning: opening.en };
+  answerWith(driver('repeat'), helpAnswer);
+  assert.equal((await (await sendTalk({ ...facts, learnerLine: 'എന്താ?' })).json()).help, 'explain');
+  assert.equal(calls.sarvam, 2);
+  const helpTalk = [{ isLearner: true, text: 'What?' }, { isLearner: false, text: 'It means: where to?' }];
+  answerWith({ wants: 'replied', say: '' }, driver('other', true));
+  assert.equal((await (await sendTalk({ ...facts, helpTalk, learnerLine: lineById('4.1').ml })).json()).reply.ml, moduleById(4)!.conversation[2]!.ml);
+  answerWith({ wants: 'replied', say: '' }, { ...driver('other'), verdict: 'unclear' });
+  assert.equal((await (await sendTalk({ ...facts, helpTalk, learnerLine: 'മഴ കസേര' })).json()).help, 'go_on');
 });
 
 test('a good turn asks the AI once', async () => {
@@ -439,6 +395,15 @@ test('a good turn asks the AI once', async () => {
   assert.equal(response.status, 200);
   assert.equal((await response.json()).reply.ro, 'chaaya veno?');
   assert.deepEqual(calls, { sarvam: 1, gemini: 0 });
+});
+
+test('the browser accepts every kind of answer the server gives', async () => {
+  const log = [{ isLearner: false, text: 'ചായ വേണോ?' }];
+  for (const [said, answers] of [['വേണ്ട', [goodReply]], ['മനസ്സിലായില്ല', [{ wants: 'explain', say: 'It means tea.' }]], ['മനസ്സിലായില്ല', [{ wants: 'go_on', say: '' }]], ['വേണ്ട', [{ blocked: true }]]] as const) {
+    answerWith(...answers);
+    assert.ok(isTalkAnswer(await (await sendTalk({ log, learnerLine: said })).json()));
+  }
+  assert.equal(isTalkAnswer({}), false);
 });
 
 test('a turn sent twice counts once', async () => {
@@ -489,6 +454,79 @@ test('a reply with nothing to answer is asked again, and the first verdict stays
   assert.equal(calls.sarvam, 2);
 });
 
+test('an English answer is always judged as English', () => {
+  const english = readTalk({ ...goodReply, language: 'english' });
+  assert.ok(english && !english.isBlocked && english.verdict === 'english');
+});
+
+const helpAnswer = { wants: 'explain', say: 'It means "Want tea?" ചായ is tea and വേണോ is do you want.' };
+const talkedTo = { log: [{ isLearner: false, text: 'ചായ വേണോ?' }], lastMeaning: 'Want tea?' };
+
+test('a clear call for help asks the AI once, and gets an explanation that ends with "shall we go?"', async () => {
+  for (const learnerLine of ['മനസ്സിലായില്ല', "Sorry, I didn't understand what you said just now"]) {
+    calls.sarvam = 0;
+    answerWith({ ...helpAnswer, say: `${helpAnswer.say} പോവാം?` });
+    const answer = await (await sendTalk({ ...talkedTo, learnerLine })).json();
+    assert.equal(answer.help, 'explain');
+    assert.match(answer.said.ml, /^It means [^പ]*you want\. പോവാം\?$/, 'asked once, not twice');
+    assert.doesNotMatch(answer.said.ro, /[\u0d00-\u0d7f]/);
+    assert.equal(calls.sarvam, 1);
+  }
+  answerWith(goodReply);
+  const story = await (await sendTalk({ ...talkedTo, learnerLine: 'ആദ്യം വന്നപ്പോൾ എനിക്ക് ഇവിടെ ഒരു വാക്കും മനസ്സിലായില്ല' })).json();
+  assert.equal(story.help, null);
+});
+
+test('an explanation never teaches a word that nobody said', async () => {
+  answerWith({ wants: 'explain', say: 'It means: Want tea? ചത്ത means dead, ചായ is tea, വേണോ is do you want.' });
+  const { said } = await (await sendTalk({ ...talkedTo, learnerLine: 'മനസ്സിലായില്ല' })).json();
+  assert.equal(said.ml, 'It means: Want tea? ചായ is tea, വേണോ is do you want. പോവാം?');
+  answerWith({ wants: 'explain', say: 'ചത്ത means dead.' });
+  const other = await (await sendTalk({ ...talkedTo, learnerLine: 'മനസ്സിലായില്ല' })).json();
+  assert.equal(other.said.ml, 'It means: Want tea? പോവാം?');
+});
+
+test('help the code misses is caught by the AI, and never costs more than two extra calls', async () => {
+  answerWith({ ...goodReply, confused: true }, helpAnswer);
+  assert.equal((await (await sendTalk({ ...talkedTo, learnerLine: 'എന്താ?' })).json()).help, 'explain');
+  assert.equal(calls.sarvam, 2);
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  answerWith({ ...goodReply, confused: true }, 'nonsense');
+  await sendTalk({ ...talkedTo, learnerLine: 'എന്താ?' });
+  assert.ok(calls.sarvam + calls.gemini <= 3);
+});
+
+test('during help the learner can go on, or answer the line itself', async () => {
+  const helpTalk = [{ isLearner: true, text: 'What?' }, { isLearner: false, text: `${helpAnswer.say} പോവാം?` }];
+  answerWith({ wants: 'go_on', say: '' });
+  assert.equal((await (await sendTalk({ ...talkedTo, helpTalk, learnerLine: 'I got it now' })).json()).help, 'go_on');
+  assert.equal(calls.sarvam, 1);
+  answerWith({ wants: 'replied', say: '' }, { ...goodReply, reply: line('പാല് മതിയോ?') });
+  const answer = await (await sendTalk({ ...talkedTo, helpTalk, learnerLine: 'വേണ്ട' })).json();
+  assert.deepEqual([answer.help, answer.verdict], [null, 'natural']);
+  assert.equal(calls.sarvam, 3);
+  answerWith({ wants: 'replied', say: '' }, { ...goodReply, language: 'english', verdict: 'english' });
+  assert.equal((await (await sendTalk({ ...talkedTo, helpTalk, learnerLine: 'how do I answer' })).json()).help, 'go_on', 'the talk never moves on by mistake');
+});
+
+test('a stage call asks once more when a line has too many untaught words', async () => {
+  const hard = { ...goodReply, reply: line('പരിതസ്ഥിതി സങ്കീർണ്ണമാണോ?') };
+  answerWith(hard, goodReply);
+  const scene = { kind: 'fixed', id: '6' };
+  assert.equal((await (await sendTalk({ scene })).json()).reply.ro, 'chaaya veno?');
+  assert.equal(calls.sarvam, 2);
+  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  answerWith(hard);
+  assert.equal((await sendTalk({ scene })).status, 200, 'a hard line is better than no line');
+  assert.deepEqual(calls, { sarvam: 2, gemini: 0 });
+});
+
+test('only the end of a stage has a call, plus the one for skipping ahead', () => {
+  const open = Array.from({ length: 35 }, (_, index) => index + 1).filter((id) => sceneById(String(id)));
+  assert.deepEqual(open, [1, ...stageCalls.keys()]);
+  assert.deepEqual([...stageCalls.keys()], [6, 13, 20, 29, 35]);
+});
+
 test('lines with letters from another script are not used', () => {
   assert.equal(readTalk({ ...goodReply, reply: line('എ几点 തുടങ്ങും?') }), null);
   const fixed = readTalk({ ...goodReply, reply: line('വേണ്ട', 'vеnda') });
@@ -516,7 +554,7 @@ const reportRequest = {
   lines: [{ isLearner: false, text: 'ചായ വേണോ?', verdict: null, better: '' }, { isLearner: true, text: 'നന്ദി', verdict: 'textbook', better: 'thanks' },
     { isLearner: true, text: 'വേണ്ട', verdict: 'natural', better: '' }, { isLearner: true, text: 'മഴ കസേര', verdict: 'unclear', better: '' }],
 };
-const goodReport = { summary: 'You kept it going.', went_well: [{ number: 2, text: 'Praise for a textbook line' }, { number: 3, text: 'You said venda.' }], work_on: ['Less നന്ദി'], try_next: 'Say "thanks".', meanings: [{ number: 1, en: 'Not theirs' }, { number: 2, en: 'Thank you' }, { number: 4, en: 'Made up' }, { number: 9, en: 'No such line' }] };
+const goodReport = { summary: 'You kept it going.', went_well: [{ number: 2, text: 'Praise for a textbook line' }, { number: 3, text: 'You said venda.' }], work_on: ['too_long', 'Say it in Malayalam before asking for help', 'Less നന്ദി'], try_next: 'Say "thanks".', meanings: [{ number: 1, en: 'Not theirs' }, { number: 2, en: 'Thank you' }, { number: 4, en: 'Made up' }, { number: 9, en: 'No such line' }] };
 const sendReport = (part: object = {}) => send(reportRoute, JSON.stringify({ ...reportRequest, reportId: `report ${++turn}`, ...part }));
 
 test('a report asks the AI once, even when it is sent twice', async () => {

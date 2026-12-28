@@ -19,30 +19,30 @@ You can: Agree, refuse, say thanks.
 | 1.1 | say | Yes | aa · ആ | athe · അതെ |
 | 1.2 | say | No, there isn't any | illa · ഇല്ല | same |
 | 1.3 | say | I don't want it | venda · വേണ്ട | enikku venda · എനിക്ക് വേണ്ട |
-| 1.4 | say | Okay, done | set · സെറ്റ് | shari · ശരി |
-| 1.5 | say | Thank you | thanks · താങ്ക്സ് | nandi · നന്ദി |
+| 1.4 | say | Okay, done | sheri · ശരി | same |
+| 1.5 | say | Thank you | nandi · നന്ദി | same |
 | 1.6 | hear | Do you want it? | veno? · വേണോ? |  |
 | 1.7 | hear | Is that enough? | mathiyo? · മതിയോ? |  |
-| 1.8 | hear | Come, sit | vaa, irikku · വാ, ഇരിക്ക് |  |
+| 1.8 | hear | Come, sit | vaa, irikkuka · വാ, ഇരിക്കുക |  |
 
 **What would you say?**
 
 - Your friend offers a second cup. You're full. **venda · വേണ്ട**
-- A friend says "six o'clock at the beach?" and you agree. **set · സെറ്റ്**, or **aa · ആ**
+- A friend says "six o'clock at the beach?" and you agree. **sheri · ശരി**, or **aa · ആ**
 - A shopkeeper offers you a bag. You don't need it. **venda · വേണ്ട**
 
 **The conversation**
 
-- Them: vaa, irikku · വാ, ഇരിക്ക് (Come, sit)
-- **You**: thanks · താങ്ക്സ് (Thanks)
+- Them: vaa, irikkuka · വാ, ഇരിക്കുക (Come, sit)
+- **You**: nandi · നന്ദി (Thanks)
 - Them: chaaya veno? · ചായ വേണോ? (Want some tea?)
 - **You**: aa · ആ (Yeah)
 - Them: biscuit veno? · ബിസ്ക്കറ്റ് വേണോ? (Want a biscuit?)
-- **You**: venda, thanks · വേണ്ട, താങ്ക്സ് (No, thanks)
+- **You**: venda, nandi · വേണ്ട, നന്ദി (No, thanks)
 
 **Habit:** Add -o to turn a word into a question. Venam means want. Veno? asks if you want it.
 
-**Try today:** Say no to something today with just "venda, thanks".
+**Try today:** Say no to something today with just "venda, nandi".
 
 **Practice call:** Anu, your friend, at her house. Accept one thing and turn down another.
 
@@ -74,7 +74,7 @@ You can: Slow people down instead of giving up.
 - Them: itho? chirava · ഇതോ? ചിരവ (This? A coconut scraper)
 - **You**: onnoode parayaamo? · ഒന്നൂടെ പറയാമോ? (Can you say it again?)
 - Them: chirava. manassilaayo? · ചിരവ. മനസ്സിലായോ? (Chirava. Got it?)
-- **You**: aa, thanks · ആ, താങ്ക്സ് (Yes, thanks)
+- **You**: aa, nandi · ആ, നന്ദി (Yes, thanks)
 
 **Habit:** -illa means it didn't happen. Manassilaayi is "got it". Manassilaayilla is "didn't get it".
 
@@ -111,7 +111,7 @@ You can: Ask the price and pay.
 - **You**: GPay undo? · ജിപേ ഉണ്ടോ? (Do you take GPay?)
 - Them: illa. chillara undo? · ഇല്ല. ചില്ലറ ഉണ്ടോ? (No. Do you have change?)
 - **You**: chillara illa · ചില്ലറ ഇല്ല (I don't have change)
-- Them: shari, anjooru thaa · ശരി, അഞ്ഞൂറ് താ (Okay, give me 500)
+- Them: sheri, anjooru thaa · ശരി, അഞ്ഞൂറ് താ (Okay, give me 500)
 - **You**: baakki tharo? · ബാക്കി തരോ? (My change?)
 
 **Habit:** Ethra asks how much. Ethrayaa? is the price of one thing. Ethrayaayi? is what it all came to.
@@ -147,8 +147,8 @@ You can: Tell a driver, and bargain a little.
 - **You**: stationil ponam · സ്റ്റേഷനിൽ പോണം (To the station)
 - Them: noottambathu aavum · നൂറ്റമ്പത് ആവും (It'll be 150)
 - **You**: kooduthalaa. kuraykkaamo? · കൂടുതലാ. കുറയ്ക്കാമോ? (Too much. Can you bring it down?)
-- Them: shari, noottiyirupathu. kerikko · ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ (Okay, 120. Get in)
-- **You**: set, chetta · സെറ്റ്, ചേട്ടാ (Done, brother)
+- Them: sheri, noottiyirupathu. kerikko · ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ (Okay, 120. Get in)
+- **You**: sheri, chetta · ശരി, ചേട്ടാ (Done, brother)
 
 **Habit:** Put -il ponam after a place to say you need to go there: stationil ponam.
 
@@ -220,7 +220,7 @@ You can: Get people to help you in a bad moment.
 - Them: pedikkanda. evide vechaa poye? · പേടിക്കണ്ട. എവിടെ വെച്ചാ പോയേ? (Don't be scared. Where did you lose it?)
 - **You**: autoyil · ഓട്ടോയിൽ (In the auto)
 - Them: oru minute, vilikkaam · ഒരു മിനിറ്റ്, വിളിക്കാം (One minute, I'll call)
-- **You**: thanks chechi · താങ്ക്സ് ചേച്ചി (Thanks, chechi)
+- **You**: nandi chechi · നന്ദി ചേച്ചി (Thanks, chechi)
 
 **Habit:** Poyi means it went. Phone poyi: the phone is gone.
 
@@ -332,7 +332,7 @@ You can: Find the right size, colour and price.
 - Them: ithu mathiyo? · ഇത് മതിയോ? (Will this do?)
 - **You**: ithilum cheruthu undo? · ഇതിലും ചെറുത് ഉണ്ടോ? (Is there a smaller one?)
 - Them: undu. ithu edutho · ഉണ്ട്. ഇത് എടുത്തോ (There is. Take this one)
-- **You**: set. ethrayaa? · സെറ്റ്. എത്രയാ? (Done. How much?)
+- **You**: sheri. ethrayaa? · ശരി. എത്രയാ? (Done. How much?)
 
 **Habit:** Ithu is this, athu is that, ethu is which.
 
@@ -480,7 +480,7 @@ You can: Fix a time and understand "just now".
 - Them: naale eppazhaa? · നാളെ എപ്പഴാ? (When tomorrow?)
 - **You**: aaru manikku varaam · ആറ് മണിക്ക് വരാം (I'll come at six)
 - Them: njaan kurachu late aavum · ഞാൻ കുറച്ച് ലേറ്റാവും (I'll be a bit late)
-- **You**: set · സെറ്റ് (Okay)
+- **You**: sheri · ശരി (Okay)
 
 **Habit:** Pattum means can. Pattilla means can't. No grammar needed.
 
@@ -540,16 +540,16 @@ You can: Call someone and explain what's broken.
 | 15.2 | say | The power's gone | current poyi · കറന്റ് പോയി | vaidyuthi nilachu · വൈദ്യുതി നിലച്ചു |
 | 15.3 | say | Water is leaking | vellam leak aavunnundu · വെള്ളം ലീക്കാവുന്നുണ്ട് | vellam chorunnundu · വെള്ളം ചോരുന്നുണ്ട് |
 | 15.4 | say | Can you come today? | innu varaan patto? · ഇന്ന് വരാൻ പറ്റോ? | innu varaan saadhikkumo? · ഇന്ന് വരാൻ സാധിക്കുമോ? |
-| 15.5 | say | How much to fix it? | shariyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും? | ithu nannaakkaan ethra roopayaakum? · ഇത് നന്നാക്കാൻ എത്ര രൂപയാകും? |
+| 15.5 | say | How much to fix it? | sheriyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും? | ithu nannaakkaan ethra roopayaakum? · ഇത് നന്നാക്കാൻ എത്ര രൂപയാകും? |
 | 15.6 | hear | Let me look | nokkatte · നോക്കട്ടെ |  |
 | 15.7 | hear | You'll need a new one | puthiyathu vendi varum · പുതിയത് വേണ്ടി വരും |  |
-| 15.8 | hear | It's fixed | shariyaayi · ശരിയായി |  |
+| 15.8 | hear | It's fixed | sheriyaayi · ശരിയായി |  |
 
 **What would you say?**
 
 - Your whole street is dark. **current poyi · കറന്റ് പോയി**
 - There's a pool on the bathroom floor. **vellam leak aavunnundu · വെള്ളം ലീക്കാവുന്നുണ്ട്**
-- He says it's a small job and picks up his tools. **shariyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും?**
+- He says it's a small job and picks up his tools. **sheriyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും?**
 
 **The conversation**
 
@@ -558,7 +558,7 @@ You can: Call someone and explain what's broken.
 - Them: current undo? · കറന്റ് ഉണ്ടോ? (Is there power?)
 - **You**: undu. innu varaan patto? · ഉണ്ട്. ഇന്ന് വരാൻ പറ്റോ? (There is. Can you come today?)
 - Them: vaikittu varaam · വൈകിട്ട് വരാം (I'll come in the evening)
-- **You**: shariyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും? (How much to fix it?)
+- **You**: sheriyaakkaan ethrayaavum? · ശരിയാക്കാൻ എത്രയാവും? (How much to fix it?)
 
 **Habit:** -aan patto? asks "can you?": varaan patto?, can you come?
 
@@ -577,7 +577,7 @@ You can: Say hello, ask small favours.
 | 16.3 | say | Can you clean the kitchen? | kitchen onnu clean cheyyaamo? · കിച്ചൻ ഒന്ന് ക്ലീൻ ചെയ്യാമോ? | adukkala vrithiyaakkaamo? · അടുക്കള വൃത്തിയാക്കാമോ? |
 | 16.4 | say | If a parcel comes, can you take it? | parcel vannaa onnu vaangi vekko? · പാഴ്സൽ വന്നാ ഒന്ന് വാങ്ങി വെക്കോ? | ente parcel vannaal vaangi vaykkaamo? · എന്റെ പാഴ്സൽ വന്നാൽ വാങ്ങി വയ്ക്കാമോ? |
 | 16.5 | say | Where do I put the rubbish? | waste evidaa idande? · വേസ്റ്റ് എവിടാ ഇടണ്ടേ? | maalinyam evideyaanu idendathu? · മാലിന്യം എവിടെയാണ് ഇടേണ്ടത്? |
-| 16.6 | hear | All settled in? | okke set aayo? · ഒക്കെ സെറ്റായോ? |  |
+| 16.6 | hear | All settled in? | okke sheriyaayo? · ഒക്കെ ശരിയായോ? |  |
 | 16.7 | hear | Just tell me if you need anything | enthelum vene paranjaa mathi · എന്തേലും വേണേ പറഞ്ഞാ മതി |  |
 | 16.8 | hear | Where do you live? | evidaa thaamasam? · എവിടാ താമസം? |  |
 
@@ -590,7 +590,7 @@ You can: Say hello, ask small favours.
 **The conversation**
 
 - **You**: hello chechi, appurathu puthiyathaayi vannathaa · ഹലോ ചേച്ചി, അപ്പുറത്ത് പുതിയതായി വന്നതാ (Hello chechi, I've just moved in next door)
-- Them: aano! okke set aayo? · ആണോ! ഒക്കെ സെറ്റായോ? (Really! All settled in?)
+- Them: aano! okke sheriyaayo? · ആണോ! ഒക്കെ ശരിയായോ? (Really! All settled in?)
 - **You**: aa. waste evidaa idande? · ആ. വേസ്റ്റ് എവിടാ ഇടണ്ടേ? (Yes. Where do I put the rubbish?)
 - Them: thaazhe ittaa mathi · താഴെ ഇട്ടാ മതി (Just leave it downstairs)
 - **You**: parcel vannaa onnu vaangi vekko? · പാഴ്സൽ വന്നാ ഒന്ന് വാങ്ങി വെക്കോ? (If a parcel comes, can you take it?)
@@ -629,8 +629,8 @@ You can: Guide a delivery rider to your door.
 - **You**: petrol pumpinte aduthaa · പെട്രോൾ പമ്പിന്റെ അടുത്താ (Next to the petrol pump)
 - Them: ethi, thaazhekku varo? · എത്തി, താഴേക്ക് വരോ? (I'm here. Can you come down?)
 - **You**: doorinte avide vechaa mathi · ഡോറിന്റെ അവിടെ വെച്ചാ മതി (Just leave it at the door)
-- Them: set · സെറ്റ് (Okay)
-- **You**: thanks chetta · താങ്ക്സ് ചേട്ടാ (Thanks, chetta)
+- Them: sheri · ശരി (Okay)
+- **You**: nandi chetta · നന്ദി ചേട്ടാ (Thanks, chetta)
 
 **Habit:** -nte adutha means near: pumpinte aduthaa, near the pump.
 
@@ -666,7 +666,7 @@ You can: Say what's wrong and follow the instructions.
 - Them: eppazhaa thudangiye? · എപ്പഴാ തുടങ്ങിയേ? (When did it start?)
 - **You**: innale · ഇന്നലെ (Yesterday)
 - Them: doctore kaananam, ketto · ഡോക്ടറെ കാണണം, കേട്ടോ (You should see a doctor, okay?)
-- **You**: shari, thanks · ശരി, താങ്ക്സ് (Okay, thanks)
+- **You**: sheri, nandi · ശരി, നന്ദി (Okay, thanks)
 
 **Habit:** Undu at the end means you have it: paniyundu, I have a fever.
 
@@ -702,7 +702,7 @@ You can: Talk to colleagues between the emails.
 - Them: povaam. report kazhinjo? · പോവാം. റിപ്പോർട്ട് കഴിഞ്ഞോ? (Let's go. Is the report done?)
 - **You**: innu theerkkaam. oru doubt undu · ഇന്ന് തീർക്കാം. ഒരു ഡൗട്ട് ഉണ്ട് (I'll finish it today. I have a doubt)
 - Them: onnu ayachekku · ഒന്ന് അയച്ചേക്ക് (Send it across)
-- **You**: set · സെറ്റ് (Okay)
+- **You**: sheri · ശരി (Okay)
 
 **Habit:** -aalo? means how about: chaaya kudichaalo?, how about tea?
 
@@ -719,7 +719,7 @@ You can: Fix a mistake without a fight.
 | 20.1 | say | This isn't what I ordered | ithalla paranjathu · ഇതല്ല പറഞ്ഞത് | njaan aavashyappettathu ithalla · ഞാൻ ആവശ്യപ്പെട്ടത് ഇതല്ല |
 | 20.2 | say | This is spoilt or broken | ithu kedaa · ഇത് കേടാ | ithu kedaayirikkunnu · ഇത് കേടായിരിക്കുന്നു |
 | 20.3 | say | Can you change it? | maatti tharo? · മാറ്റി തരോ? | ithu maatti tharaamo? · ഇത് മാറ്റി തരാമോ? |
-| 20.4 | say | Not now, thanks | ippo venda, thanks · ഇപ്പൊ വേണ്ട, താങ്ക്സ് | ippol aavashyamilla, nandi · ഇപ്പോൾ ആവശ്യമില്ല, നന്ദി |
+| 20.4 | say | Not now, thanks | ippo venda, nandi · ഇപ്പൊ വേണ്ട, നന്ദി | ippol aavashyamilla, nandi · ഇപ്പോൾ ആവശ്യമില്ല, നന്ദി |
 | 20.5 | say | Some other day | pinne oru divasam nokkaam · പിന്നെ ഒരു ദിവസം നോക്കാം | mattoru divasam aakaam · മറ്റൊരു ദിവസം ആകാം |
 | 20.6 | hear | Sorry, there was a mix-up | sorry, maarippoyi · സോറി, മാറിപ്പോയി |  |
 | 20.7 | hear | Wait, I'll change it | nilkku, maatti tharaam · നിൽക്ക്, മാറ്റി തരാം |  |
@@ -737,7 +737,7 @@ You can: Fix a mistake without a fight.
 - Them: aano? enthaa paranje? · ആണോ? എന്താ പറഞ്ഞേ? (Is it? What did you order?)
 - **You**: oonu. maatti tharo? · ഊണ്. മാറ്റി തരോ? (Meals. Can you change it?)
 - Them: sorry, maarippoyi. chaaya veno? · സോറി, മാറിപ്പോയി. ചായ വേണോ? (Sorry, there was a mix-up. Want some tea?)
-- **You**: ippo venda, thanks · ഇപ്പൊ വേണ്ട, താങ്ക്സ് (Not now, thanks)
+- **You**: ippo venda, nandi · ഇപ്പൊ വേണ്ട, നന്ദി (Not now, thanks)
 - Them: nilkku, maatti tharaam · നിൽക്ക്, മാറ്റി തരാം (Wait, I'll change it)
 
 **Habit:** Nokkaam, "we'll see", is a soft no. Everyone understands it.
@@ -940,7 +940,7 @@ You can: Fix where, when and who.
 - Them: stationil · സ്റ്റേഷനിൽ (At the station)
 - **You**: Biju varunno? · ബിജു വരുന്നോ? (Is Biju coming?)
 - Them: ariyilla. vilichu nokku · അറിയില്ല. വിളിച്ചു നോക്ക് (Don't know. Try calling him)
-- **You**: set · സെറ്റ് (Done)
+- **You**: sheri · ശരി (Done)
 
 **Habit:** With a group, add the name: Anu varunno? Alone with her, just varunno?
 
@@ -977,7 +977,7 @@ You can: Sound awake while a friend is talking.
 - **You**: ayyo! scene aanu. ennittu? · അയ്യോ! സീനാണ്. എന്നിട്ട്? (Oh no! That's trouble. And then?)
 - Them: naale submit cheyyanam. maduthu · നാളെ സബ്മിറ്റ് ചെയ്യണം. മടുത്തു (I have to submit tomorrow. I'm fed up)
 - **You**: chill bro. ente laptop edutho · ചിൽ ബ്രോ. എന്റെ ലാപ്ടോപ്പ് എടുത്തോ (Don't worry. Take my laptop)
-- Them: sathyam? thanks! · സത്യം? താങ്ക്സ്! (Really? Thanks!)
+- Them: sathyam? nandi! · സത്യം? നന്ദി! (Really? Thanks!)
 - **You**: scene illa · സീനില്ല (No problem)
 
 **Habit:** Scene means trouble. Scene aanu: trouble. Scene illa: no problem.
@@ -1017,7 +1017,7 @@ You can: Say what you like and ask what they like.
 - **You**: ninakku ettavum ishtam ethu padaa? · നിനക്ക് ഏറ്റവും ഇഷ്ടം ഏത് പടാ? (Which film do you like most?)
 - Them: pazhaya comedy padangal · പഴയ കോമഡി പടങ്ങൾ (Old comedy films)
 - **You**: orennam para. njaan kaanaam · ഒരെണ്ണം പറ. ഞാൻ കാണാം (Name one. I'll watch it)
-- Them: set, ayakkaam · സെറ്റ്, അയക്കാം (Done, I'll send it)
+- Them: sheri, ayakkaam · ശരി, അയക്കാം (Done, I'll send it)
 
 **Habit:** Alle? at the end means "right?" Use it to pull someone in.
 
@@ -1049,7 +1049,7 @@ You can: Stay casual and still be polite.
 **The conversation**
 
 - **You**: sukhaano aunty? · സുഖാണോ ആന്റി? (How are you, aunty?)
-- Them: sukham. vaa, irikku. kazhicho? · സുഖം. വാ, ഇരിക്ക്. കഴിച്ചോ? (I'm well. Come, sit. Have you eaten?)
+- Them: sukham. vaa, irikkuka. kazhicho? · സുഖം. വാ, ഇരിക്കുക. കഴിച്ചോ? (I'm well. Come, sit. Have you eaten?)
 - **You**: illa aunty · ഇല്ല ആന്റി (No, aunty)
 - Them: ennaa kazhikku. madikkanda · എന്നാ കഴിക്ക്. മടിക്കണ്ട (Then eat. Don't be shy)
 - **You**: kurachu mathi aunty · കുറച്ച് മതി ആന്റി (Just a little, aunty)
@@ -1118,7 +1118,7 @@ You can: Tell something that happened to you.
 | 30.2 | say | I was coming home | veettilottu varuvaayirunnu · വീട്ടിലോട്ട് വരുവായിരുന്നു | njaan veettilekku varikayaayirunnu · ഞാൻ വീട്ടിലേക്ക് വരികയായിരുന്നു |
 | 30.3 | say | Suddenly the bike stopped | pettennu vandi ninnu · പെട്ടെന്ന് വണ്ടി നിന്നു | pettennu vaahanam nilachu · പെട്ടെന്ന് വാഹനം നിലച്ചു |
 | 30.4 | say | I got scared | pedichu poyi · പേടിച്ചു പോയി | njaan bhayannupoyi · ഞാൻ ഭയന്നുപോയി |
-| 30.5 | say | In the end it was all fine | avasaanam okke shariyaayi · അവസാനം ഒക്കെ ശരിയായി | oduvil ellaam shariyaayi · ഒടുവിൽ എല്ലാം ശരിയായി |
+| 30.5 | say | In the end it was all fine | avasaanam okke sheriyaayi · അവസാനം ഒക്കെ ശരിയായി | oduvil ellaam sheriyaayi · ഒടുവിൽ എല്ലാം ശരിയായി |
 | 30.6 | hear | And what happened? | pinne enthaayi? · പിന്നെ എന്തായി? |  |
 | 30.7 | hear | Oh no! | ayyo! · അയ്യോ! |  |
 | 30.8 | hear | Lucky! | bhaagyam · ഭാഗ്യം |  |
@@ -1126,7 +1126,7 @@ You can: Tell something that happened to you.
 **What would you say?**
 
 - You have good gossip and want attention. **innale enthaa undaayennu ariyo? · ഇന്നലെ എന്താ ഉണ്ടായേന്ന് അറിയോ?**
-- They ask "pinne enthaayi?" and it ended well. **avasaanam okke shariyaayi · അവസാനം ഒക്കെ ശരിയായി**
+- They ask "pinne enthaayi?" and it ended well. **avasaanam okke sheriyaayi · അവസാനം ഒക്കെ ശരിയായി**
 - You tell them about a snake in the bathroom. **pedichu poyi · പേടിച്ചു പോയി**
 
 **The conversation**
@@ -1137,7 +1137,7 @@ You can: Tell something that happened to you.
 - Them: ayyo! pinne enthaayi? · അയ്യോ! പിന്നെ എന്തായി? (Oh no! And what happened?)
 - **You**: nalla mazha. pedichu poyi · നല്ല മഴ. പേടിച്ചു പോയി (Heavy rain. I got scared)
 - Them: aarelum vanno? · ആരേലും വന്നോ? (Did anyone come?)
-- **You**: oru chettan vannu. pulli shariyaakki thannu · ഒരു ചേട്ടൻ വന്നു. പുള്ളി ശരിയാക്കി തന്നു (A man came. He fixed it for me)
+- **You**: oru chettan vannu. pulli sheriyaakki thannu · ഒരു ചേട്ടൻ വന്നു. പുള്ളി ശരിയാക്കി തന്നു (A man came. He fixed it for me)
 - Them: bhaagyam! · ഭാഗ്യം! (Lucky!)
 - **You**: aa. ninakku ingane pattiyittundo? · ആ. നിനക്ക് ഇങ്ങനെ പറ്റിയിട്ടുണ്ടോ? (Yeah. Has this ever happened to you?)
 
@@ -1179,7 +1179,7 @@ You can: Say why, and what you thought at the time.
 - Them: pinne engane manage cheythu? · പിന്നെ എങ്ങനെ മാനേജ് ചെയ്തു? (So how did you manage?)
 - **You**: koottukaaru padippichu · കൂട്ടുകാര് പഠിപ്പിച്ചു (My friends taught me)
 - Them: mone, malayaalam poliyaa! · മോനേ, മലയാളം പൊളിയാ! (Your Malayalam is great, dear!)
-- **You**: thanks chechi! chechiyude mon evidaa? · താങ്ക്സ് ചേച്ചി! ചേച്ചിയുടെ മോൻ എവിടാ? (Thanks, chechi! Where's your son?)
+- **You**: nandi chechi! chechiyude mon evidaa? · നന്ദി ചേച്ചി! ചേച്ചിയുടെ മോൻ എവിടാ? (Thanks, chechi! Where's your son?)
 
 **Habit:** Athukondaa means that's why. Pakshe turns the story around.
 
@@ -1238,14 +1238,14 @@ You can: Say how you are, and look after a friend.
 | 33.4 | say | You're okay, right? | nee okay alle? · നീ ഓക്കെ അല്ലേ? | ninakku kuzhappamonnumillallo? · നിനക്ക് കുഴപ്പമൊന്നുമില്ലല്ലോ? |
 | 33.5 | say | I'm here with you | njaan undu koode · ഞാൻ ഉണ്ട് കൂടെ | njaan ninte koodeyundu · ഞാൻ നിന്റെ കൂടെയുണ്ട് |
 | 33.6 | hear | What's wrong? | enthaa pattiye? · എന്താ പറ്റിയേ? |  |
-| 33.7 | hear | It'll all be fine | okke shariyaavum · ഒക്കെ ശരിയാവും |  |
+| 33.7 | hear | It'll all be fine | okke sheriyaavum · ഒക്കെ ശരിയാവും |  |
 | 33.8 | hear | Tell me when you feel like it | parayaan thonnumbo para · പറയാൻ തോന്നുമ്പോ പറ |  |
 
 **What would you say?**
 
 - A chatty friend has been quiet all evening. **nee okay alle? · നീ ഓക്കെ അല്ലേ?**, or **enthaa pattiye? · എന്താ പറ്റിയേ?**
 - You worked twelve hours and missed the bus. **ksheenichu · ക്ഷീണിച്ചു**, or **mood off aa · മൂഡ് ഓഫാ**
-- A friend says "scene aanu" and starts crying. **njaan undu koode · ഞാൻ ഉണ്ട് കൂടെ**, or **okke shariyaavum · ഒക്കെ ശരിയാവും**, or **parayaan thonnumbo para · പറയാൻ തോന്നുമ്പോ പറ**
+- A friend says "scene aanu" and starts crying. **njaan undu koode · ഞാൻ ഉണ്ട് കൂടെ**, or **okke sheriyaavum · ഒക്കെ ശരിയാവും**, or **parayaan thonnumbo para · പറയാൻ തോന്നുമ്പോ പറ**
 
 **The conversation**
 
@@ -1254,7 +1254,7 @@ You can: Say how you are, and look after a friend.
 - **You**: enthaa pattiye? · എന്താ പറ്റിയേ? (What's wrong?)
 - Them: joli maduthu. veettil ponam · ജോലി മടുത്തു. വീട്ടിൽ പോണം (I'm fed up with work. I want to go home)
 - **You**: manassilaayi. njaan undu koode · മനസ്സിലായി. ഞാൻ ഉണ്ട് കൂടെ (I get it. I'm here with you)
-- Them: thanks. neeyo? · താങ്ക്സ്. നീയോ? (Thanks. What about you?)
+- Them: nandi. neeyo? · നന്ദി. നീയോ? (Thanks. What about you?)
 - **You**: ksheenichu, pakshe okay · ക്ഷീണിച്ചു, പക്ഷേ ഓക്കെ (Worn out, but okay)
 - Them: naale kaanaam? · നാളെ കാണാം? (See you tomorrow?)
 - **You**: aa. chaaya kudichaalo? · ആ. ചായ കുടിച്ചാലോ? (Yes. How about some tea?)
@@ -1275,7 +1275,7 @@ You can: Be funny without hurting anyone.
 | 34.2 | say | Just kidding | chummaa paranjathaa · ചുമ്മാ പറഞ്ഞതാ | njaan thamaasha paranjathaanu · ഞാൻ തമാശ പറഞ്ഞതാണ് |
 | 34.3 | say | Oh, get lost | podaa · പോടാ | nee pokoo · നീ പോകൂ |
 | 34.4 | say | I don't think so | enikkangane thonnunnilla · എനിക്കങ്ങനെ തോന്നുന്നില്ല | njaan athinodu yojikkunnilla · ഞാൻ അതിനോട് യോജിക്കുന്നില്ല |
-| 34.5 | say | You're right | nee paranjathu shariyaa · നീ പറഞ്ഞത് ശരിയാ | ninte abhipraayam shariyaanu · നിന്റെ അഭിപ്രായം ശരിയാണ് |
+| 34.5 | say | You're right | nee paranjathu sheriyaa · നീ പറഞ്ഞത് ശരിയാ | ninte abhipraayam sheriyaanu · നിന്റെ അഭിപ്രായം ശരിയാണ് |
 | 34.6 | hear | Don't overdo it | over aakkalle · ഓവറാക്കല്ലേ |  |
 | 34.7 | hear | Oh, come off it | onnu poye · ഒന്ന് പോയേ |  |
 | 34.8 | hear | Are you serious? | serious aano? · സീരിയസ്സാണോ? |  |
@@ -1284,7 +1284,7 @@ You can: Be funny without hurting anyone.
 
 - Your joke went too far and a friend looks hurt. **chummaa paranjathaa · ചുമ്മാ പറഞ്ഞതാ**
 - An older colleague says something you don't agree with. **enikkangane thonnunnilla · എനിക്കങ്ങനെ തോന്നുന്നില്ല**
-- You argued for ten minutes, and he was correct. **nee paranjathu shariyaa · നീ പറഞ്ഞത് ശരിയാ**
+- You argued for ten minutes, and he was correct. **nee paranjathu sheriyaa · നീ പറഞ്ഞത് ശരിയാ**
 
 **The conversation**
 

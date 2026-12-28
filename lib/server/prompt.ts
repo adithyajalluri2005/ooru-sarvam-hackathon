@@ -61,7 +61,7 @@ type Lesson = {
   turnsNeeded: number;
   local: string[];
   learner: string[];
-  counter?: 'TEA' | 'LUNCH';
+  isTea: boolean;
   isAuto: boolean;
   driverExamples: string[];
 };
@@ -74,7 +74,7 @@ export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
     others: plain(facts.others, 80) || 'Nobody', twist: plain(facts.twist, 160) || 'nothing special',
     suggestion_rule: filling(lesson ? 'lesson_hints' : 'free_hints'),
     completion_rule: filling(lesson ? 'lesson_done' : 'free_done'),
-    tone: filling(`tone_${facts.tone}`),
+    tone: filling(`tone_${facts.tone}`), practice: facts.isPractice ? filling('practice') : lesson ? filling('assignment') : '',
     style_lines: bullets(facts.styleLines.slice(0, 10)), stiff_lines: bullets(facts.stiffLines.slice(0, 5)),
     known_words: listed(facts.knownWords, 'almost nothing yet'), missed_words: listed(facts.missedWords.map((word) => plain(word, 80)), 'none so far'),
     last_openings: listed(facts.lastOpenings.map((line) => plain(line, 120)), 'nothing yet'),
@@ -83,10 +83,9 @@ export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
     time: filling(hasTime ? 'time_plenty' : 'time_nearly_up'),
   };
   const intro = lesson ? part('LESSON') : part('VOICE') + part('CALL');
-  const instructions = lesson?.counter ? part(lesson.counter) + part('ORDER') + part('JUDGE')
-    : lesson?.isAuto ? part('AUTO') + part('JUDGE') : intro + part('JUDGE') + part('ANSWER');
+  const instructions = lesson?.isTea ? part('TEA') + part('ORDER') + part('JUDGE')
+    : lesson?.isAuto ? part('AUTO') + part('JUDGE') : intro + part('LOST') + part('JUDGE') + part('ANSWER');
   if (lesson) {
-    blanks.practice = filling(facts.isPractice ? 'practice' : 'assignment');
     blanks.targets = bullets(lesson.targets);
     blanks.review = bullets(lesson.review) || filling('no_review');
     blanks.turns_needed = String(lesson.turnsNeeded);
@@ -104,16 +103,16 @@ export function talkPrompt(facts: TalkFacts, lesson?: Lesson): Question {
     ask = lesson.turnsNeeded === 0 && hasTime ? 'final_answer' : 'lesson';
     if (lesson.turnsNeeded > 0 && hasTime) ask = 'continue_lesson';
     if (lesson.isAuto) ask = 'driver';
-    if (lesson.counter) ask = 'order';
+    if (lesson.isTea) ask = 'order';
   }
   return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${filling(`ask_${ask}`)}` };
 }
 
-export type AgainReason = 'dead_end' | 'repeat' | 'no_goodbye' | 'off_course';
+export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_goodbye' | 'off_course';
 /** The same question, plus a note on why the last reply didn't pass. */
-export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string): Question => ({
+export const askAgain = (question: Question, reason: AgainReason, aboutToSay: string, newWords: string[] = []): Question => ({
   ...question,
-  user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120))}`,
+  user: `${question.user}\n\n${filling(`again_${reason}`).replace('{about_to_say}', plain(aboutToSay, 120)).replace('{new_words}', plain(newWords.join(', '), 200))}`,
 });
 
 export function recoverLesson(question: Question, goal: string, locals: string[], replies: string[], hasMore: boolean): Question {
@@ -124,6 +123,15 @@ export function recoverLesson(question: Question, goal: string, locals: string[]
   const system = part('RECOVER').replace(/\{(\w+)\}/g, (whole, key: string) => fields[key] ?? whole);
   const history = question.user.slice(0, question.user.lastIndexOf('\n') + 1);
   return { system, user: history + filling('ask_recover') };
+}
+
+/** The learner is lost: the line they didn't follow, and the help so far. */
+export function explainPrompt({ line, meaning, before, couldSay, help, learnerLine }: { line: string; meaning: string; before: string[]; couldSay: { ml: string; en: string }[]; help: TalkFacts['log']; learnerLine: string }): Question {
+  const soFar = help.map((one) => `${one.isLearner ? 'Learner' : 'You'}: ${plain(one.text, 600)}`).join('\n');
+  return {
+    system: part('EXPLAIN'),
+    user: `THE TALK JUST BEFORE IT\n${before.map((one) => plain(one, 200)).join('\n') || '(nothing)'}\n\nTHE LINE THEY DIDN'T FOLLOW\n${plain(line, 200)}\n${meaning ? `It means: ${plain(meaning, 300)}\n` : ''}\nREPLIES THAT FIT IT\n${couldSay.map((one) => `${plain(one.ml, 200)}: ${plain(one.en, 200)}`).join('\n') || '(none listed)'}\n\nYOUR HELP SO FAR\n${soFar || '(nothing yet, so this is the first time)'}\n\nTHE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>`,
+  };
 }
 
 export const scenePrompt = (situation: string): Question => ({ system: part('SCENE'), user: `<situation>${plain(situation, 400)}</situation>` });

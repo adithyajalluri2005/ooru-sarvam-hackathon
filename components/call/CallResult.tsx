@@ -30,6 +30,8 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
   const improved = lines.filter((line) => line.isLearner && line.better).slice(0, 3);
   const newWords = [...new Map(lines.flatMap(({ newWord }) => (newWord ? [[newWord.ml, newWord] as const] : []))).values()];
   const hasSpoken = lines.some((line) => line.isLearner);
+  // Lines that only asked for help have no verdict.
+  const hasNatural = lines.some((line) => line.verdict === 'natural');
 
   return (
     <div className="pg">
@@ -56,7 +58,7 @@ export function CallResult({ session, onAgain, onBack }: { session: CallSession;
               ) : null)}
               <p className="dim">Saved to My words. You can practise them any time.</p>
             </>
-          ) : hasSpoken ? <h2>{ending.kind === 'patience' ? 'Next time, even one word is enough' : 'Every line sounded natural'}</h2> : <h2>You froze. It happens to everyone</h2>}
+          ) : hasSpoken ? <h2>{ending.kind === 'patience' ? 'Next time, even one word is enough' : hasNatural ? 'Every line sounded natural' : 'Asking for help is part of talking'}</h2> : <h2>You froze. It happens to everyone</h2>}
           {newWords.length ? (
             <>
               <h3>New words you heard</h3>

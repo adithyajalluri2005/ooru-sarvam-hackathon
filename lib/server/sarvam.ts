@@ -31,12 +31,12 @@ export async function hear(sound: Blob, mode: HearingMode = 'verbatim'): Promise
   return result.transcript.trim();
 }
 
-type Speech = { text: string; voice: Voice; language?: 'ml-IN' | 'en-IN'; isSlow?: boolean; speaker?: string };
+type Speech = { text: string; voice: Voice; language?: 'ml-IN' | 'en-IN'; isSlow?: boolean; speaker?: string; model?: string };
 
 /** Malayalam script in, an MP3 out. */
-export async function speak({ text, voice, language = 'ml-IN', isSlow = false, speaker }: Speech): Promise<Buffer<ArrayBuffer>> {
+export async function speak({ text, voice, language = 'ml-IN', isSlow = false, speaker, model = models.voice }: Speech): Promise<Buffer<ArrayBuffer>> {
   const result = (await callSarvam('text-to-speech', {
-    text, target_language_code: language, model: models.voice, speaker: speaker ?? speakers[voice],
+    text, target_language_code: language, model, speaker: speaker ?? speakers[voice],
     pace: isSlow ? slowPace : 1, output_audio_codec: 'mp3',
   }, timeouts.speakMs)) as { audios?: unknown };
   const parts = Array.isArray(result.audios) ? result.audios.filter((part): part is string => typeof part === 'string' && part !== '') : [];

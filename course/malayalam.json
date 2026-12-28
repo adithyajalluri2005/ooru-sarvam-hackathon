@@ -74,7 +74,7 @@
    "name": "First words",
    "can": "Agree, refuse, say thanks",
    "pattern": "Add -o to turn a word into a question. Venam means want. Veno? asks if you want it.",
-   "task": "Say no to something today with just \"venda, thanks\".",
+   "task": "Say no to something today with just \"venda, nandi\".",
    "lines": [
     {
      "id": "1.1",
@@ -116,25 +116,25 @@
      "id": "1.4",
      "kind": "say",
      "en": "Okay, done",
-     "ml": "സെറ്റ്",
-     "ro": "set",
+     "ml": "ശരി",
+     "ro": "sheri",
      "textbook": {
       "ml": "ശരി",
-      "ro": "shari"
+      "ro": "sheri"
      },
-     "note": "For friends. Shari is still fine with a shopkeeper."
+     "note": "Works with everyone, friends too."
     },
     {
      "id": "1.5",
      "kind": "say",
      "en": "Thank you",
-     "ml": "താങ്ക്സ്",
-     "ro": "thanks",
+     "ml": "നന്ദി",
+     "ro": "nandi",
      "textbook": {
       "ml": "നന്ദി",
       "ro": "nandi"
      },
-     "note": "Nandi sounds like a speech."
+     "note": "Same in books and on the street."
     },
     {
      "id": "1.6",
@@ -156,8 +156,8 @@
      "id": "1.8",
      "kind": "hear",
      "en": "Come, sit",
-     "ml": "വാ, ഇരിക്ക്",
-     "ro": "vaa, irikku",
+     "ml": "വാ, ഇരിക്കുക",
+     "ro": "vaa, irikkuka",
      "note": "Friendly, not an order."
     }
    ],
@@ -165,14 +165,14 @@
    "conversation": [
     {
      "who": "them",
-     "ml": "വാ, ഇരിക്ക്",
-     "ro": "vaa, irikku",
+     "ml": "വാ, ഇരിക്കുക",
+     "ro": "vaa, irikkuka",
      "en": "Come, sit"
     },
     {
      "who": "you",
-     "ml": "താങ്ക്സ്",
-     "ro": "thanks",
+     "ml": "നന്ദി",
+     "ro": "nandi",
      "en": "Thanks",
      "wrong": [
       "1.3",
@@ -203,8 +203,8 @@
     },
     {
      "who": "you",
-     "ml": "വേണ്ട, താങ്ക്സ്",
-     "ro": "venda, thanks",
+     "ml": "വേണ്ട, നന്ദി",
+     "ro": "venda, nandi",
      "en": "No, thanks",
      "wrong": [
       "1.2",
@@ -403,8 +403,8 @@
     },
     {
      "who": "you",
-     "ml": "ആ, താങ്ക്സ്",
-     "ro": "aa, thanks",
+     "ml": "ആ, നന്ദി",
+     "ro": "aa, nandi",
      "en": "Yes, thanks",
      "wrong": [
       "2.4",
@@ -670,7 +670,7 @@
     {
      "who": "them",
      "ml": "ശരി, അഞ്ഞൂറ് താ",
-     "ro": "shari, anjooru thaa",
+     "ro": "sheri, anjooru thaa",
      "en": "Okay, give me 500"
     },
     {
@@ -859,13 +859,13 @@
     {
      "who": "them",
      "ml": "ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ",
-     "ro": "shari, noottiyirupathu. kerikko",
+     "ro": "sheri, noottiyirupathu. kerikko",
      "en": "Okay, 120. Get in"
     },
     {
      "who": "you",
-     "ml": "സെറ്റ്, ചേട്ടാ",
-     "ro": "set, chetta",
+     "ml": "ശരി, ചേട്ടാ",
+     "ro": "sheri, chetta",
      "en": "Done, brother",
      "wrong": [
       "4.5",
@@ -1245,8 +1245,8 @@
     },
     {
      "who": "you",
-     "ml": "താങ്ക്സ് ചേച്ചി",
-     "ro": "thanks chechi",
+     "ml": "നന്ദി ചേച്ചി",
+     "ro": "nandi chechi",
      "en": "Thanks, chechi",
      "wrong": [
       "6.3",
@@ -1814,8 +1814,8 @@
     },
     {
      "who": "you",
-     "ml": "സെറ്റ്. എത്രയാ?",
-     "ro": "set. ethrayaa?",
+     "ml": "ശരി. എത്രയാ?",
+     "ro": "sheri. ethrayaa?",
      "en": "Done. How much?",
      "wrong": [
       "9.2",
@@ -2649,8 +2649,8 @@
     },
     {
      "who": "you",
-     "ml": "സെറ്റ്",
-     "ro": "set",
+     "ml": "ശരി",
+     "ro": "sheri",
      "en": "Okay",
      "wrong": [
       "13.1",
@@ -2984,7 +2984,7 @@
      "kind": "say",
      "en": "How much to fix it?",
      "ml": "ശരിയാക്കാൻ എത്രയാവും?",
-     "ro": "shariyaakkaan ethrayaavum?",
+     "ro": "sheriyaakkaan ethrayaavum?",
      "textbook": {
       "ml": "ഇത് നന്നാക്കാൻ എത്ര രൂപയാകും?",
       "ro": "ithu nannaakkaan ethra roopayaakum?"
@@ -3012,7 +3012,7 @@
      "kind": "hear",
      "en": "It's fixed",
      "ml": "ശരിയായി",
-     "ro": "shariyaayi",
+     "ro": "sheriyaayi",
      "note": "Test it before he leaves."
     }
    ],
@@ -3059,7 +3059,7 @@
     {
      "who": "you",
      "ml": "ശരിയാക്കാൻ എത്രയാവും?",
-     "ro": "shariyaakkaan ethrayaavum?",
+     "ro": "sheriyaakkaan ethrayaavum?",
      "en": "How much to fix it?",
      "wrong": [
       "15.3",
@@ -3184,9 +3184,9 @@
      "id": "16.6",
      "kind": "hear",
      "en": "All settled in?",
-     "ml": "ഒക്കെ സെറ്റായോ?",
-     "ro": "okke set aayo?",
-     "note": "Same set as before."
+     "ml": "ഒക്കെ ശരിയായോ?",
+     "ro": "okke sheriyaayo?",
+     "note": "Sheri again, now as a question."
     },
     {
      "id": "16.7",
@@ -3219,8 +3219,8 @@
     },
     {
      "who": "them",
-     "ml": "ആണോ! ഒക്കെ സെറ്റായോ?",
-     "ro": "aano! okke set aayo?",
+     "ml": "ആണോ! ഒക്കെ ശരിയായോ?",
+     "ro": "aano! okke sheriyaayo?",
      "en": "Really! All settled in?"
     },
     {
@@ -3430,14 +3430,14 @@
     },
     {
      "who": "them",
-     "ml": "സെറ്റ്",
-     "ro": "set",
+     "ml": "ശരി",
+     "ro": "sheri",
      "en": "Okay"
     },
     {
      "who": "you",
-     "ml": "താങ്ക്സ് ചേട്ടാ",
-     "ro": "thanks chetta",
+     "ml": "നന്ദി ചേട്ടാ",
+     "ro": "nandi chetta",
      "en": "Thanks, chetta",
      "wrong": [
       "17.2",
@@ -3626,8 +3626,8 @@
     },
     {
      "who": "you",
-     "ml": "ശരി, താങ്ക്സ്",
-     "ro": "shari, thanks",
+     "ml": "ശരി, നന്ദി",
+     "ro": "sheri, nandi",
      "en": "Okay, thanks",
      "wrong": [
       "18.5",
@@ -3816,8 +3816,8 @@
     },
     {
      "who": "you",
-     "ml": "സെറ്റ്",
-     "ro": "set",
+     "ml": "ശരി",
+     "ro": "sheri",
      "en": "Okay",
      "wrong": [
       "19.1",
@@ -3918,8 +3918,8 @@
      "id": "20.4",
      "kind": "say",
      "en": "Not now, thanks",
-     "ml": "ഇപ്പൊ വേണ്ട, താങ്ക്സ്",
-     "ro": "ippo venda, thanks",
+     "ml": "ഇപ്പൊ വേണ്ട, നന്ദി",
+     "ro": "ippo venda, nandi",
      "textbook": {
       "ml": "ഇപ്പോൾ ആവശ്യമില്ല, നന്ദി",
       "ro": "ippol aavashyamilla, nandi"
@@ -3999,8 +3999,8 @@
     },
     {
      "who": "you",
-     "ml": "ഇപ്പൊ വേണ്ട, താങ്ക്സ്",
-     "ro": "ippo venda, thanks",
+     "ml": "ഇപ്പൊ വേണ്ട, നന്ദി",
+     "ro": "ippo venda, nandi",
      "en": "Not now, thanks",
      "wrong": [
       "20.1",
@@ -5098,8 +5098,8 @@
     },
     {
      "who": "you",
-     "ml": "സെറ്റ്",
-     "ro": "set",
+     "ml": "ശരി",
+     "ro": "sheri",
      "en": "Done",
      "wrong": [
       "25.7",
@@ -5308,8 +5308,8 @@
     },
     {
      "who": "them",
-     "ml": "സത്യം? താങ്ക്സ്!",
-     "ro": "sathyam? thanks!",
+     "ml": "സത്യം? നന്ദി!",
+     "ro": "sathyam? nandi!",
      "en": "Really? Thanks!"
     },
     {
@@ -5532,8 +5532,8 @@
     },
     {
      "who": "them",
-     "ml": "സെറ്റ്, അയക്കാം",
-     "ro": "set, ayakkaam",
+     "ml": "ശരി, അയക്കാം",
+     "ro": "sheri, ayakkaam",
      "en": "Done, I'll send it"
     }
    ],
@@ -5690,8 +5690,8 @@
     },
     {
      "who": "them",
-     "ml": "സുഖം. വാ, ഇരിക്ക്. കഴിച്ചോ?",
-     "ro": "sukham. vaa, irikku. kazhicho?",
+     "ml": "സുഖം. വാ, ഇരിക്കുക. കഴിച്ചോ?",
+     "ro": "sukham. vaa, irikkuka. kazhicho?",
      "en": "I'm well. Come, sit. Have you eaten?"
     },
     {
@@ -6088,10 +6088,10 @@
      "kind": "say",
      "en": "In the end it was all fine",
      "ml": "അവസാനം ഒക്കെ ശരിയായി",
-     "ro": "avasaanam okke shariyaayi",
+     "ro": "avasaanam okke sheriyaayi",
      "textbook": {
       "ml": "ഒടുവിൽ എല്ലാം ശരിയായി",
-      "ro": "oduvil ellaam shariyaayi"
+      "ro": "oduvil ellaam sheriyaayi"
      },
      "note": "Avasaanam is the end."
     },
@@ -6173,7 +6173,7 @@
     {
      "who": "you",
      "ml": "ഒരു ചേട്ടൻ വന്നു. പുള്ളി ശരിയാക്കി തന്നു",
-     "ro": "oru chettan vannu. pulli shariyaakki thannu",
+     "ro": "oru chettan vannu. pulli sheriyaakki thannu",
      "en": "A man came. He fixed it for me",
      "wrong": [
       "30.1",
@@ -6409,8 +6409,8 @@
     },
     {
      "who": "you",
-     "ml": "താങ്ക്സ് ചേച്ചി! ചേച്ചിയുടെ മോൻ എവിടാ?",
-     "ro": "thanks chechi! chechiyude mon evidaa?",
+     "ml": "നന്ദി ചേച്ചി! ചേച്ചിയുടെ മോൻ എവിടാ?",
+     "ro": "nandi chechi! chechiyude mon evidaa?",
      "en": "Thanks, chechi! Where's your son?",
      "wrong": [
       "31.1",
@@ -6760,7 +6760,7 @@
      "kind": "hear",
      "en": "It'll all be fine",
      "ml": "ഒക്കെ ശരിയാവും",
-     "ro": "okke shariyaavum",
+     "ro": "okke sheriyaavum",
      "note": "Okke is everything."
     },
     {
@@ -6818,8 +6818,8 @@
     },
     {
      "who": "them",
-     "ml": "താങ്ക്സ്. നീയോ?",
-     "ro": "thanks. neeyo?",
+     "ml": "നന്ദി. നീയോ?",
+     "ro": "nandi. neeyo?",
      "en": "Thanks. What about you?"
     },
     {
@@ -6959,10 +6959,10 @@
      "kind": "say",
      "en": "You're right",
      "ml": "നീ പറഞ്ഞത് ശരിയാ",
-     "ro": "nee paranjathu shariyaa",
+     "ro": "nee paranjathu sheriyaa",
      "textbook": {
       "ml": "നിന്റെ അഭിപ്രായം ശരിയാണ്",
-      "ro": "ninte abhipraayam shariyaanu"
+      "ro": "ninte abhipraayam sheriyaanu"
      },
      "note": "Costs nothing."
     },
@@ -7401,7 +7401,7 @@
      {
       "says": {
        "ml": "ശരി, നൂറ്റിയിരുപത്. കേറിക്കോ",
-       "ro": "shari, noottiyirupathu. kerikko",
+       "ro": "sheri, noottiyirupathu. kerikko",
        "en": "Okay, 120. Get in"
       },
       "options": [
@@ -7413,13 +7413,13 @@
        },
        {
         "ml": "ശരി, പോവാം",
-        "ro": "shari, povaam",
+        "ro": "sheri, povaam",
         "en": "Okay, let's go",
         "verdict": "natural"
        },
        {
         "ml": "ശരി, നമുക്ക് പോകാം",
-        "ro": "shari, namukku pokaam",
+        "ro": "sheri, namukku pokaam",
         "en": "Okay, we can go",
         "verdict": "too_long"
        }
@@ -7455,7 +7455,7 @@
     ],
     "goodbye": {
      "ml": "ശരി, നൂറ്റിയിരുപത് രൂപ",
-     "ro": "shari, noottiyirupathu roopa",
+     "ro": "sheri, noottiyirupathu roopa",
      "en": "Okay, 120 rupees"
     },
     "switchesToEnglish": "Okay sir, main gate. I'll stop there."
@@ -7772,8 +7772,8 @@
     "turns": [
      {
       "says": {
-       "ml": "വാ, ഇരിക്ക്",
-       "ro": "vaa, irikku",
+       "ml": "വാ, ഇരിക്കുക",
+       "ro": "vaa, irikkuka",
        "en": "Come, sit"
       },
       "options": [
@@ -7781,11 +7781,11 @@
         "ml": "നന്ദി",
         "ro": "nandi",
         "en": "Thank you",
-        "verdict": "textbook"
+        "verdict": "natural"
        },
        {
-        "ml": "താങ്ക്സ് ആന്റി",
-        "ro": "thanks aunty",
+        "ml": "നന്ദി ആന്റി",
+        "ro": "nandi aunty",
         "en": "Thanks, aunty",
         "verdict": "natural"
        },

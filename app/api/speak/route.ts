@@ -6,6 +6,6 @@ export const maxDuration = 30;
 export const POST = post(async (request) => {
   const { text, voice, isEnglish } = await readJson(request);
   if (voice !== 'male' && voice !== 'female') throw new BadRequest('There is no such voice.');
-  const sound = await speak({ text: readText(text, 'The line', inputLimits.spokenCharacters), voice, language: isEnglish === true ? 'en-IN' : 'ml-IN' });
+  const sound = await speak({ text: readText(text, 'The line', inputLimits.explainedCharacters), voice, language: isEnglish === true ? 'en-IN' : 'ml-IN' });
   return new Response(sound, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
 });

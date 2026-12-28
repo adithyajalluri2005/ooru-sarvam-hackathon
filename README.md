@@ -24,4 +24,4 @@ Built for the Sarvam Year-End Hackathon, December 2026.
 
 - **Sarvam 105B** runs the conversation, judges each line and sets up your own situation
 - **Saaras v4** hears the learner
-- **Bulbul v3** speaks, in calls and in the lessons
+- **Bulbul v4 Flash** speaks, in calls and in the lessons

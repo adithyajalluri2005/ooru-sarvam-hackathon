@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AutoArt } from '@/components/AutoArt';
 import { ScreenState } from '@/components/ScreenState';
-import { assignments, isModuleDone, lessonKey, lessonsPerModule, moduleById } from '@/lib/course';
+import { assignments, isModuleDone, lessonKey, lessonsPerModule, moduleById, stageCalls } from '@/lib/course';
 import { buildLesson } from '@/lib/lessons';
 import { changeProgress, useProgress, withItem } from '@/lib/progress';
 import { LessonPlayer } from './LessonPlayer';
@@ -49,7 +49,9 @@ function LessonDone({ moduleId, part }: { moduleId: number; part: number }) {
           {isDone ? <p className="msg good"><b>One habit to keep.</b> {courseModule.pattern}</p> : null}
           {isDone && opened ? <p>New conversation open: <Link className="link" href={`/call/${opened.id}`}>{opened.name}</Link>.</p> : null}
           <div className="acts">
-            {isDone || nextPart === undefined ? <Link className="btn" href={`/call/${moduleId}`}>Use it in a call</Link> : <Link className="btn" href={`/lesson/${moduleId}/${nextPart + 1}`}>Next lesson</Link>}
+            {!isDone && nextPart !== undefined ? <Link className="btn" href={`/lesson/${moduleId}/${nextPart + 1}`}>Next lesson</Link>
+              : stageCalls.has(moduleId) ? <Link className="btn" href={`/call/${moduleId}`}>Use it all in a call</Link>
+                : <Link className="btn" href={`/lesson/${moduleId + 1}/1`}>Next module</Link>}
             <Link className="btn alt" href="/learn">All modules</Link>
           </div>
         </div>
