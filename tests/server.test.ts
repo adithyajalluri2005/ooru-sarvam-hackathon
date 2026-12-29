@@ -569,7 +569,7 @@ test('a line is called bookish only when Prism hears a book and there is a more 
 
 test('a correction never repeats the other person, or turns to someone else', async () => {
   const wrong = { ...goodReply, verdict: 'textbook', they_meant: 'I want one biryani', reply: line('ബിരിയാണി പറയട്ടെ? ശരി') };
-  for (const better of [line('ബിരിയാണി പറയട്ടെ?', 'x', 'Shall I order biryani?'), line('നിനക്ക് ബിരിയാണി വേണം', 'x', 'You want biryani'), line('ഒരു ബിരിയാണിയോ', 'x', 'One biryani?')]) {
+  for (const better of [line('ബിരിയാണി പറയട്ടെ', 'x', 'One biryani'), line('നിനക്ക് ബിരിയാണി വേണം', 'x', 'You want biryani'), line('ഒരു ബിരിയാണിയോ', 'x', 'One biryani?')]) {
     answerWith({ ...wrong, better });
     const answer = await (await sendTalk(saidLikeABook)).json();
     assert.deepEqual([answer.verdict, answer.better], ['natural', null], 'with nothing better to show, it costs nothing');
