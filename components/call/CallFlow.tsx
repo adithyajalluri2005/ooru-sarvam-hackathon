@@ -5,7 +5,7 @@ import { askHear, askSpeak, askTalk } from '@/lib/api';
 import { CallSession, type CallTools, type Ending } from '@/lib/callSession';
 import type { Course, Scene } from '@/lib/course';
 import { useCourse } from '@/lib/currentCourse';
-import { changeProgress, getProgress, withItem, withMissedWord } from '@/lib/progress';
+import { changeProgress, getProgress, withItem, withMissedWord, withToday } from '@/lib/progress';
 import { canRecord, recordLine, releaseMic } from '@/lib/recorder';
 import { playSound, stopSound, unlockSound } from '@/lib/sound';
 import { CallResult } from './CallResult';
@@ -22,7 +22,7 @@ const anyOf = (items: string[]) => items[Math.floor(Math.random() * items.length
 function saveEnding(scene: Scene, ending: Ending) {
   const isWon = ending.kind === 'goal';
   changeProgress((progress) => ({
-    ...progress,
+    ...withToday(progress),
     longestTalkMs: Math.max(progress.longestTalkMs, ending.lastedMs),
     goalsReached: progress.goalsReached + (isWon ? 1 : 0),
     doneCalls: isWon && scene.isPractice ? withItem(progress.doneCalls, Number(scene.id)) : progress.doneCalls,

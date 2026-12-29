@@ -161,6 +161,11 @@ export class CallSession {
     void this.listen();
   };
 
+  /** For a noisy place, where the mic can't hear that they've stopped. */
+  doneTalking = () => {
+    if (this.state.phase === 'listening') this.recording?.done();
+  };
+
   toggleText = () => this.change({ isTextShown: !this.state.isTextShown });
   toggleHint = () => this.change({ isHintShown: !this.state.isHintShown });
 

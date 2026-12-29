@@ -70,11 +70,10 @@ export function LessonMic({ line }: { line: CourseLine }) {
       </div>
     );
   }
-  const isBusy = mic.step === 'listening' || mic.step === 'checking';
-  const label = { ready: 'Say it, if you like', listening: 'Listening...', checking: 'Checking...', heard: 'Say it again', problem: 'Try again' }[mic.step];
+  const label = { ready: 'Say it, if you like', listening: 'Done talking', checking: 'Checking...', heard: 'Say it again', problem: 'Try again' }[mic.step];
   return (
     <div className="acts">
-      <button className={`btn alt ${mic.step === 'listening' ? 'live' : ''}`} onClick={begin} disabled={isBusy}>{label}</button>
+      <button className={`btn alt ${mic.step === 'listening' ? 'live' : ''}`} onClick={mic.step === 'listening' ? () => recording.current?.done() : begin} disabled={mic.step === 'checking'}>{label}</button>
       <span className="note" role="status"><MicNote mic={mic} line={line} /></span>
     </div>
   );
@@ -84,6 +83,7 @@ function MicNote({ mic, line }: { mic: Mic; line: CourseLine }) {
   const { code } = useCourse().language;
   if (mic.step === 'problem') return mic.text;
   if (mic.step === 'ready') return <span className="dim">Try it out loud. I tell you what I heard.</span>;
+  if (mic.step === 'listening') return 'Listening...';
   if (mic.step !== 'heard') return null;
   const { works, meaning, ro } = mic.check;
   const heard = <>Heard <b>“{ro} · <span lang={code}>{mic.heard}</span>”</b>.</>;

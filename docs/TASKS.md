@@ -133,7 +133,7 @@ The new Malayalam course, then Telugu, Tamil, Kannada and Hindi: a language choi
 **Check:** someone who speaks each language plays one lesson and one call in it, and reads its first six modules on "Check the wording".
 
 #### Task 14. Right corrections, and a strong first minute
-From an outside review of the live link. Corrections that say what the learner meant, bookish and off-topic lines noticed, no 20-second waits, characters who hold back. On the first page: "Try it now", and the book beside the street. The auto ride is open to everyone, with one friendly surprise each time.
+From an outside review of the live link. Corrections that say what the learner meant, bookish and off-topic lines noticed, no 20-second waits, characters who hold back. On the first page: "Try it now", and the book beside the street. The auto ride is open to everyone, with one friendly surprise each time. Then small things: a preview picture for shared links, "Done talking", the patience meter explained, a better lesson ending, days in a row.
 
 **Check:** someone new types a situation on the first page and is in a call within a minute. Two auto rides go differently. Ask the driver for a toilet: he isn't impressed.
 

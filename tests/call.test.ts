@@ -41,7 +41,7 @@ function makeCall(options: { sceneId?: string; isHelpOn?: boolean; talk?: (reque
       return text;
     },
     play: async (address, speed = 1) => { used.speeds.push(speed); await options.play?.(address); return 'ended'; }, stopPlaying() {}, releaseMic() {},
-    record: () => ({ result: new Promise<Heard>((resolve) => { say = resolve; }), stop: () => say({ kind: 'stopped' }) }),
+    record: () => ({ result: new Promise<Heard>((resolve) => { say = resolve; }), stop: () => say({ kind: 'stopped' }), done: () => say({ kind: 'sound', sound: new Blob(['x']) }) }),
     now: () => used.now, wait: async () => {}, newId: () => `turn ${used.talk.length}`,
   };
   const settings: CallSettings = { course, scene, twist: '', isHelpOn: options.isHelpOn ?? false, hasMic: true, knownLines: [], missedWords: [], lastOpenings: [] };
@@ -59,6 +59,16 @@ async function started(options: Parameters<typeof makeCall>[0] = {}) {
   await settle();
   return made;
 }
+
+test('"Done talking" sends what was said, and does nothing while the other person talks', async () => {
+  const { call, used } = await started();
+  call.doneTalking();
+  call.doneTalking();
+  await settle();
+  assert.equal(used.hear, 1);
+  assert.equal(used.talk.length, 2);
+  assert.equal(call.getState().lines.filter((line) => line.isLearner).length, 1);
+});
 
 test('the opening costs one talk and one voice, and a turn costs one of each', async () => {
   const { call, used, speakUp } = await started();

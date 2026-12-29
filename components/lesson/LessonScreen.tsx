@@ -7,38 +7,42 @@ import { ScreenState } from '@/components/ScreenState';
 import { isAssignmentOpen, isModuleDone, lessonKey, lessonsPerModule } from '@/lib/course';
 import { useCourse } from '@/lib/currentCourse';
 import { buildLesson } from '@/lib/lessons';
-import { changeProgress, useProgress, withItem } from '@/lib/progress';
+import { changeProgress, useProgress, withItem, withToday } from '@/lib/progress';
+import { LineText } from '../LineText';
+import { LessonMic } from './LessonMic';
 import { LessonPlayer } from './LessonPlayer';
 
 export function LessonScreen({ moduleId, part }: { moduleId: number; part: number }) {
   const router = useRouter();
   const { isReady } = useProgress();
-  const [isFinished, setFinished] = useState(false);
-  if (isFinished) return <LessonDone moduleId={moduleId} part={part} />;
+  const [learnt, setLearnt] = useState<string[] | null>(null);
+  if (learnt) return <LessonDone moduleId={moduleId} part={part} learnt={learnt} />;
   // The questions are shuffled, so they are only made in the browser.
   if (!isReady) return <main className="pg ex"><ScreenState kind="loading" /></main>;
-  return <Player moduleId={moduleId} part={part} onClose={() => router.push('/learn')} onFinish={() => setFinished(true)} />;
+  return <Player moduleId={moduleId} part={part} onClose={() => router.push('/learn')} onFinish={setLearnt} />;
 }
 
-function Player({ moduleId, part, onClose, onFinish }: { moduleId: number; part: number; onClose: () => void; onFinish: () => void }) {
+function Player({ moduleId, part, onClose, onFinish }: { moduleId: number; part: number; onClose: () => void; onFinish: (learnt: string[]) => void }) {
   const course = useCourse();
   const [exercises] = useState(() => buildLesson(course, moduleId, part));
   function finish() {
-    changeProgress((progress) => {
-      // Cards that are only heard count as learnt too.
-      const taught = exercises.flatMap((exercise) => (exercise.kind === 'card' ? [exercise.line.id] : []));
-      return { ...progress, doneLessons: withItem(progress.doneLessons, lessonKey(moduleId, part)), doneLines: [...new Set([...progress.doneLines, ...taught])] };
-    });
-    onFinish();
+    // Cards that are only heard count as learnt too.
+    const taught = exercises.flatMap((exercise) => (exercise.kind === 'card' ? [exercise.line.id] : []));
+    changeProgress((progress) => ({
+      ...withToday(progress), doneLessons: withItem(progress.doneLessons, lessonKey(moduleId, part)), doneLines: [...new Set([...progress.doneLines, ...taught])],
+    }));
+    onFinish(taught);
   }
   return <LessonPlayer exercises={exercises} onClose={onClose} onFinish={finish} />;
 }
 
-function LessonDone({ moduleId, part }: { moduleId: number; part: number }) {
+function LessonDone({ moduleId, part, learnt }: { moduleId: number; part: number; learnt: string[] }) {
   const { progress } = useProgress();
-  const { assignments, moduleById, stageCalls } = useCourse();
+  const { assignments, lineById, moduleById, stageCalls } = useCourse();
   const courseModule = moduleById(moduleId);
   if (!courseModule) return null;
+  const newLines = learnt.map(lineById);
+  const toSay = newLines.findLast((line) => line.kind === 'say');
   const isDone = isModuleDone(progress.doneLessons, moduleId);
   const opened = assignments.find((assignment) => assignment.opensAfterModule === moduleId && isAssignmentOpen(assignment, progress.doneLessons, false));
   const doneParts = Array.from({ length: lessonsPerModule }, (_, index) => lessonKey(moduleId, index)).filter((key) => progress.doneLessons.includes(key)).length;
@@ -60,6 +64,13 @@ function LessonDone({ moduleId, part }: { moduleId: number; part: number }) {
           </div>
         </div>
       </div>
+      {newLines.length ? (
+        <section className="stack">
+          <h2>What you learnt</h2>
+          <div className="g4">{newLines.map((line) => <div key={line.id} className="opt"><LineText line={line} /><span>{line.en}</span></div>)}</div>
+        </section>
+      ) : null}
+      {toSay ? <section className="card"><h2>Now say one out loud</h2><LineText line={toSay} size="big" /><p>{toSay.en}</p><LessonMic line={toSay} /></section> : null}
     </main>
   );
 }

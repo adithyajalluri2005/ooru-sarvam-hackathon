@@ -6,7 +6,7 @@
 
 ![The first page: type what you need to say, and to whom](docs/images/first-page.png)
 
-A book teaches *enikku stationilekku pokanam*. Kochi says *stationil ponam*. People who move for work learn the first one, and then freeze when the auto driver answers. DesiLingo teaches the second one, and lets you practise it out loud before you need it.
+To say "I need to go to the station", a book teaches *enikku stationilekku pokanam* (എനിക്ക് സ്റ്റേഷനിലേക്ക് പോകണം). Kochi says *stationil ponam* (സ്റ്റേഷനിൽ പോണം). People who move for work learn the first one, and then freeze when the auto driver answers. DesiLingo teaches the second one, and lets you practise it out loud before you need it.
 
 | Who you'll meet | The call | The report |
 | --- | --- | --- |

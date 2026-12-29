@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isAssignmentOpen, isModuleDone } from '../lib/course.ts';
 import { chooseLanguage } from '../lib/languageChoice.ts';
-import { changeProgress, freshProgress, getProgress, progressKey, readProgress, withMissedWord, withRightAnswer } from '../lib/progress.ts';
+import { changeProgress, freshProgress, getProgress, progressKey, readProgress, withMissedWord, withRightAnswer, withToday, daysInARow } from '../lib/progress.ts';
 import { courseIn } from '../lib/server/courses.ts';
 
 const { assignments, modules, nextLesson, stages } = courseIn('ml');
@@ -37,6 +37,19 @@ test('a missed word leaves after two right answers in a row, and a miss starts t
   progress = withRightAnswer(progress, word.ml);
   assert.equal(progress.words.length, 1);
   assert.equal(withRightAnswer(progress, word.ml).words.length, 0);
+});
+
+test('days in a row go up once a day, and a missed day starts again', () => {
+  const at = (day: number, hour = 23) => new Date(2026, 11, day, hour);
+  let progress = withToday(withToday(freshProgress, at(30, 8)), at(30));
+  assert.equal(daysInARow(progress, at(30)), 1);
+  progress = withToday(progress, at(31, 0));
+  progress = withToday(progress, new Date(2027, 0, 1));
+  assert.equal(daysInARow(progress, new Date(2027, 0, 1)), 3, 'over the new year too');
+  assert.equal(daysInARow(progress, new Date(2027, 0, 2)), 3, 'still there the next morning');
+  assert.equal(daysInARow(progress, new Date(2027, 0, 3)), 0);
+  assert.equal(daysInARow(withToday(progress, new Date(2027, 0, 3)), new Date(2027, 0, 3)), 1);
+  assert.deepEqual(readProgress(JSON.stringify({ ...progress, streak: 'nonsense' })).streak, freshProgress.streak);
 });
 
 test('saved progress survives a reload, and broken parts are dropped', () => {

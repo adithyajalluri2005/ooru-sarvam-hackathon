@@ -18,6 +18,8 @@ export type Progress = {
   isEverythingOpen: boolean;
   startModule: number;
   hasAgreedToMic: boolean;
+  /** The last day with a finished lesson or call, and how many days in a row that makes. */
+  streak: { day: string; days: number };
 };
 
 /** Malayalam came first and keeps the old name, so nobody loses their progress. */
@@ -26,7 +28,7 @@ const rightAnswersToLeave = 2;
 
 export const freshProgress: Progress = {
   doneLines: [], doneLessons: [], doneCalls: [], words: [], openings: [], corrections: {},
-  longestTalkMs: 0, goalsReached: 0, isEverythingOpen: false, startModule: 1, hasAgreedToMic: false,
+  longestTalkMs: 0, goalsReached: 0, isEverythingOpen: false, startModule: 1, hasAgreedToMic: false, streak: { day: '', days: 0 },
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -52,8 +54,22 @@ export function readProgress(saved: string | null): Progress {
     isEverythingOpen: data.isEverythingOpen === true,
     startModule: count(data.startModule, 1) || 1,
     hasAgreedToMic: data.hasAgreedToMic === true,
+    streak: isRecord(data.streak) && typeof data.streak.day === 'string' ? { day: data.streak.day, days: count(data.streak.days) } : freshProgress.streak,
   };
 }
+
+/** The learner's own calendar day, such as 2026-12-29. */
+const dayOf = (date: Date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+const dayBefore = (date: Date) => dayOf(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1));
+
+/** Finishing a lesson or a call counts for the day. */
+export function withToday(progress: Progress, now = new Date()): Progress {
+  const { day, days } = progress.streak;
+  if (day === dayOf(now)) return progress;
+  return { ...progress, streak: { day: dayOf(now), days: day === dayBefore(now) ? days + 1 : 1 } };
+}
+/** Days in a row up to today. A missed day makes it 0. */
+export const daysInARow = ({ streak }: Progress, now = new Date()) => ([dayOf(now), dayBefore(now)].includes(streak.day) ? streak.days : 0);
 
 export const withItem = <T>(list: readonly T[], item: T) => (list.includes(item) ? [...list] : [...list, item]);
 

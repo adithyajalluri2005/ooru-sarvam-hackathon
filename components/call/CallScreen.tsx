@@ -67,6 +67,7 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
             {suggestions.map((line) => <button key={line.ml} disabled={!isListening} onClick={() => session.tapLine(line)}><LineText line={line} />{isHelpOn || showsHelp ? line.en : ''}</button>)}
           </div>
         ) : null}
+        {hasMic && !isMuted && !showsHelp ? <button className="btn center done" disabled={!isListening} onClick={session.doneTalking}>Done talking</button> : null}
         <div className="ctl">
           <Control icon="mic" look={`m ${isListening && hasMic && !isMuted ? 'on' : ''}`} isPressed={isMuted} isDisabled={!hasMic} onClick={session.toggleMute}>{isMuted ? 'Unmute' : 'Mute'}</Control>
           <Control icon="play" isDisabled={!isListening} onClick={session.sayAgain}>Say again</Control>

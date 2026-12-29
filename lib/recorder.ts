@@ -2,7 +2,13 @@
 import { mic as micTimes } from './settings.ts';
 
 export type Heard = { kind: 'sound'; sound: Blob } | { kind: 'silence' } | { kind: 'blocked' } | { kind: 'stopped' };
-export type Recording = { result: Promise<Heard>; stop: () => void };
+export type Recording = {
+  result: Promise<Heard>;
+  /** Throws the recording away. */
+  stop: () => void;
+  /** The learner says they've finished, so it doesn't wait for quiet. Helps in a noisy place. */
+  done: () => void;
+};
 
 type OpenMic = { stream: MediaStream; context: AudioContext; analyser: AnalyserNode };
 let openMic: Promise<OpenMic> | null = null;
@@ -50,7 +56,7 @@ export function speechLevel(levels: number[], loudest = 0): number {
   return 0;
 }
 
-async function listen(isStopped: () => boolean, onReady: (recorder: MediaRecorder) => void): Promise<Heard> {
+async function listen(isStopped: () => boolean, isDone: () => boolean, onReady: (recorder: MediaRecorder) => void): Promise<Heard> {
   let mic: OpenMic;
   try {
     openMic ??= open();
@@ -92,20 +98,22 @@ async function listen(isStopped: () => boolean, onReady: (recorder: MediaRecorde
     }
     const hasFinished = lastLoudAt > 0 && now - lastLoudAt > micTimes.quietMs;
     const isSilent = !lastLoudAt && now - startedAt > micTimes.silenceMs;
-    if ((hasFinished || isSilent || now - startedAt > micTimes.longestMs) && recorder.state !== 'inactive') recorder.stop();
+    if ((isDone() || hasFinished || isSilent || now - startedAt > micTimes.longestMs) && recorder.state !== 'inactive') recorder.stop();
   }, micTimes.checkEveryMs);
   await ended;
   clearInterval(timer);
   if (isStopped()) return { kind: 'stopped' };
-  if (!lastLoudAt) return { kind: 'silence' };
+  if (!lastLoudAt && !isDone()) return { kind: 'silence' };
   return { kind: 'sound', sound: new Blob(parts, { type: recorder.mimeType }) };
 }
 
 export function recordLine(): Recording {
   let isStopped = false;
+  let isDone = false;
   let recorder: MediaRecorder | null = null;
   return {
-    result: listen(() => isStopped, (made) => { recorder = made; }),
+    result: listen(() => isStopped, () => isDone, (made) => { recorder = made; }),
+    done() { isDone = true; },
     stop() {
       isStopped = true;
       if (recorder && recorder.state !== 'inactive') recorder.stop();

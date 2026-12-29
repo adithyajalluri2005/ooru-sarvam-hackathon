@@ -45,6 +45,7 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 | 19 | Is the auto ride open from the start? | yes. **Aakash: approved in the plan** | a new visitor met five locked cards |
 | 20 | Can someone type a situation on the first page and start without checking the scene? | yes. "Change the scene" is still there. **Aakash: approved in the plan** | the best part was three screens away |
 | 21 | One friendly surprise per auto ride? | yes, with lines from the course only. Two of the old twists, lunch and the broken meter, are replaced. **Aakash: approved in the plan** | every ride went the same way |
+| 22 | May a sixth button, "Done talking", show while the learner speaks? | yes. **Aakash: approved in the plan** | in a noisy place the mic can't tell that they've stopped. The PRD lists five buttons |
 
 ## What we kept from the Tamil prototype
 

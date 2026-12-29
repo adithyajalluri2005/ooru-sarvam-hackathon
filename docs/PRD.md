@@ -120,12 +120,12 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 | --- | --- |
 | Landing | What DesiLingo is, language choice, "Try it now", start with lessons, skip to a conversation, book and street side by side |
 | Level | Beginner or book learner |
-| Learn | Modules grouped by stage, each with six lessons, and one call at the end of the stage. A band at the top continues where you left off |
+| Learn | Modules grouped by stage, each with six lessons, and one call at the end of the stage. A band at the top continues where you left off. Days in a row and cards to practise show once there are any |
 | Lesson | One exercise at a time, a progress bar, and a Continue button. Keys 1 to 4 pick, Enter continues |
-| Lesson done | What to try in real life today, and one speaking habit to keep |
+| Lesson done | The lines just learnt, one to say out loud, what to try in real life today, and one speaking habit to keep |
 | Talk | The assignments and "your own situation" |
-| Call setup | Who you'll meet, your goal, who else is there, help on or off |
-| Call | The person's face, who is talking, patience, and five buttons: mute, say again, text, I'm stuck, end |
+| Call setup | Who you'll meet, your goal, who else is there, start, help on or off. With help off, the patience meter and what moves it |
+| Call | The person's face, who is talking, patience, and five buttons: mute, say again, text, I'm stuck, end. "Done talking" shows while you speak |
 | Result | Time, better lines, new words to save, try again, the report and the full talk |
 | My words | Cards to practise |
 | Me | Progress and settings |
@@ -135,7 +135,7 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 ## The call
 
 - It feels like a phone call. **No chat window and no text box.**
-- The AI speaks first. The learner just talks, and it hears when they stop.
+- The AI speaks first. The learner just talks, and it hears when they stop. In a noisy place they can tap "Done talking".
 - "Text" shows what the person just said. "I'm stuck" shows what the last line means, word by word, with "Slower", "I didn't understand" and three lines the learner could say.
 - **Being lost stops the talk, and is never a mistake.** The learner asks in any language. The person steps into English, says what the whole line means and goes through its parts. The learner can ask about any word, or how to answer, as often as they like. Each explanation ends with "shall we go?" in the language alone, such as "പോവാം?" (povaam?). When the learner is ready ("sheri", "aa", "okay"), **the very same line is said again**, so they can answer it. The code holds that line, so the AI can't skip ahead. Answering the line straight away also works. Help costs no patience and doesn't count towards the three minutes.
 - The person builds lines from words the lessons have taught, with about one new word at a time. In stage calls the server counts, and asks the AI once more when a line has too many. "Skip to a conversation" opens the scene of module 1.

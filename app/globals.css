@@ -252,6 +252,13 @@ a.card:hover{border-color:var(--pink)}
 .link{text-decoration:underline;font-weight:600}
 button.link.start{justify-self:start;min-height:44px;padding:0}
 .btn.wide{width:100%}
+.card .btn.alt{background:var(--card)}
+.moves{list-style:none;padding:0;margin:0;display:grid;gap:2px 20px;font-size:15px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.moves li{display:flex;justify-content:space-between;gap:12px}
+a.pill:hover{text-decoration:underline}
+/* Keeps its place while the other person talks, so nothing jumps. */
+.call .done{min-height:46px;padding:4px 24px;background:var(--plum)}
+.call .done:disabled{visibility:hidden}
 .flat{border-radius:0}
 .share.bare{padding-top:0}
 .land .btn.plain{background:#fff;color:var(--plum)}
@@ -275,6 +282,7 @@ button.link.start{justify-self:start;min-height:44px;padding:0}
 /* Baloo pulls joined Malayalam letters apart, so whole lines in script use Anek. The other scripts use the device's own font. */
 .two b.own{font-family:"Anek Malayalam",system-ui,sans-serif;line-height:1.35}
 .beta{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:9px;background:var(--plum);color:#fff;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border-radius:20px;background:var(--soft);font-weight:600;font-size:16px}
 .chips [aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
 .side a.logo{font-family:"Baloo Chettan 2",sans-serif;font-size:34px;font-weight:800;padding:0 12px 18px}
 .side a.logo:hover{background:none}

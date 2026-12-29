@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { firstName, lessonKey, lessonsPerModule, type CourseModule } from '@/lib/course';
 import { useCourse } from '@/lib/currentCourse';
-import { useProgress } from '@/lib/progress';
+import { daysInARow, useProgress } from '@/lib/progress';
 
 const parts = Array.from({ length: lessonsPerModule }, (_, part) => part);
 
@@ -42,10 +42,17 @@ function StageCall({ moduleId, doneCalls }: { moduleId: number | undefined; done
 export default function LearnPage() {
   const { language, moduleById, modules, nextLesson, stages } = useCourse();
   const { progress } = useProgress();
+  const days = daysInARow(progress);
   const next = nextLesson(progress.doneLessons, progress.startModule) ?? nextLesson(progress.doneLessons);
   return (
     <div className="pg">
       <header><h1>Learn</h1><p className="dim">Five-minute lessons. Listen, tap, choose. {modules.length} modules, from your first day in {language.city} to real friendships.</p></header>
+      {days || progress.words.length ? (
+        <div className="chips">
+          {days ? <span className="pill">{days === 1 ? 'Day 1 done. Come back tomorrow' : `${days} days in a row`}</span> : null}
+          {progress.words.length ? <Link className="pill" href="/words">{progress.words.length === 1 ? '1 card' : `${progress.words.length} cards`} to practise</Link> : null}
+        </div>
+      ) : null}
       {next ? (
         <div className="band">
           <div><h2>{next.module.name}</h2><p>Module {next.module.id}, lesson {next.part + 1} of {lessonsPerModule}</p></div>
