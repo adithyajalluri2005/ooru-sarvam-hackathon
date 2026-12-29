@@ -2,6 +2,13 @@
 
 Newest first. Keep the last five. The shape of an entry is in `AGENTS.md` section 4.
 
+### 28 Dec, 8:13 pm - task 1, production deployment
+Done:      Deployed 087d270 from task-13-languages to https://desilingo-opal.vercel.app with functions in Mumbai. Manual CLI deployment from a clean export, no Git integration.
+Checked:   npm run check passed. Production /, /learn, /talk and a lesson MP3 returned 200. Sarvam speech returned audio. Empty requests to hear, speak and talk returned 400.
+Failed:    The saved Vercel login expired. Device login worked.
+Careful:   Only SARVAM_API_KEY was configured at first launch. No real microphone or phone test yet.
+Next:      Confirm GEMINI_API_KEY in Production, redeploy and try a full call.
+
 ### 27 Dec, 05:50 PM - tasks 5 to 7, food and tea
 Done:      Food Practice moves from the menu to ordering and packing. Tea Talk uses the tea stall dialogue and checks the quantity and sugar request before closing.
 Checked:   Live calls used five Food answers and four Tea answers. Double taps ended each call once. Ran all five recorded Food phrases through speech recognition. Tried unrelated orders, early payment and changes to quantity and sugar.
