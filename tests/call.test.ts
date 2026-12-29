@@ -97,6 +97,17 @@ test('patience follows the verdicts, stops at 100, and silence costs 15 without 
   assert.equal(used.talk.length, before);
 });
 
+test('a good line at the wrong moment moves nothing', async () => {
+  const verdicts = ['none', 'english', 'off_topic', 'off_topic'] as const;
+  let index = 0;
+  const { call, used, speakUp } = await started({ talk: () => answer({ verdict: verdicts[index++] ?? 'natural', better: null }) });
+  await speakUp();
+  await speakUp();
+  await speakUp();
+  assert.equal(call.getState().patience, 60);
+  assert.equal(used.missed.length, 0);
+});
+
 test('at zero they switch to English and the call ends once', async () => {
   const { call, used, speakUp } = await started({ talk: (request) => answer({ verdict: request.learnerLine ? 'english' : 'none' }) });
   await speakUp();

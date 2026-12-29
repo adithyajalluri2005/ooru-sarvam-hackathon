@@ -1,6 +1,7 @@
 // One course, made from its JSON file. The browser loads one language (lib/currentCourse.ts) and the server
 // has them all (lib/server/courses.ts). Line numbers mean the same thing in every language.
 import type { LanguageCode } from './languages.ts';
+import { openToEveryone } from './settings.ts';
 import { makeSpelling } from './spelling.ts';
 
 /** One line of the language: `ml` is always its own script, `ro` the same words in English letters. */
@@ -20,7 +21,7 @@ export type Situation = {
 export type ConversationTurn = Line & { who: 'them' | 'you'; wrong?: string[] };
 export type Tone = 'friend' | 'shop' | 'elder';
 export type Voice = 'male' | 'female';
-export type Face = 'auto' | 'chai' | 'market' | 'anu';
+export type Face = 'auto' | 'chai' | 'market' | 'anu' | 'rahul';
 export type PracticeCall = {
   person: string; place: string; goal: string; others: string; tone: Tone; voice: Voice; twists: string[];
 };
@@ -65,16 +66,18 @@ export const lessonKey = (moduleId: number, part: number) => `${moduleId}-${part
 const areDone = (doneLessons: readonly string[], moduleId: number, lessons: number) =>
   Array.from({ length: lessons }, (_, part) => lessonKey(moduleId, part)).every((key) => doneLessons.includes(key));
 export const isModuleDone = (doneLessons: readonly string[], moduleId: number) => areDone(doneLessons, moduleId, lessonsPerModule);
-/** A conversation needs only the first half of its module: its phrases come from there. */
+/** A conversation needs only the first half of its module: its phrases come from there. Those in `openToEveryone` need nothing. */
 export const isAssignmentOpen = (assignment: Assignment, doneLessons: readonly string[], isEverythingOpen: boolean) =>
-  isEverythingOpen || areDone(doneLessons, assignment.opensAfterModule, lessonsPerHalf);
+  isEverythingOpen || openToEveryone.includes(assignment.id) || areDone(doneLessons, assignment.opensAfterModule, lessonsPerHalf);
 
 export const firstName = (person: string) => person.split(',')[0] ?? person;
 export function faceOf(practice: PracticeCall): Face {
-  if (practice.voice === 'male') return /auto|driver|conductor/.test(practice.person) ? 'auto' : 'chai';
-  return practice.tone === 'friend' ? 'anu' : 'market';
+  // Friends are young. Everyone else is a grown-up at work, or older.
+  if (practice.tone === 'friend') return practice.voice === 'male' ? 'rahul' : 'anu';
+  if (practice.voice === 'male') return /auto|driver|conductor/i.test(practice.person) ? 'auto' : 'chai';
+  return 'market';
 }
-const voiceOfFace = (face: Face): Voice => (face === 'auto' || face === 'chai' ? 'male' : 'female');
+const voiceOfFace = (face: Face): Voice => (face === 'auto' || face === 'chai' || face === 'rahul' ? 'male' : 'female');
 
 /** What a call needs to know about who the learner meets. */
 export type Scene = Pick<PracticeCall, 'person' | 'place' | 'goal' | 'others' | 'tone' | 'twists'> & {

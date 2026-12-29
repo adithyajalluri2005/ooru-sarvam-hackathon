@@ -2,6 +2,13 @@
 
 Newest first. Keep the last five. The shape of an entry is in `AGENTS.md` section 4.
 
+### 29 Dec, 10:30 AM · task 14, right corrections and a strong first minute
+Done:      corrections say what the learner meant. Sarvam Prism helps notice bookish lines. "Good line, wrong moment" for off-topic ones. A slow AI, voice or hearing gets a second request. People hold back in your own situation, and their news comes on your second turn. First page: "Try it now", and the book beside the street. The auto ride is open to everyone, with five polite surprises. "Start the call" sits right under the scene. A young face for young men
+Checked:   `npm run check` with 108 tests. Real AI in all five languages before and after, numbers in `docs/API.md`. 25 of 25 auto rides finished. In a real browser, muted, phone and laptop size: first page to a typed situation to a call, no internet, an empty box, a double tap, back and forward
+Failed:    Prism alone called some everyday Telugu lines bookish, so it needs the other AI to agree. The AI first took "I'm from Mumbai" as off topic, until it was told what the driver had just asked
+Careful:   more than half of the bookish lines in open calls still pass, Malayalam and Kannada most. Nobody has tried any of this with a real voice. The live site is still the old version. DECISIONS 17 to 21 need Adithya's yes
+Next:      Aakash calls once with a real voice, then both agree on the merge and the live site
+
 ### 28 Dec, evening · task 13, five languages and both people's work together
 Done:      Aakash's and Adithya's calls are one app. Malayalam has six lessons a module, and Telugu, Tamil, Kannada and Hindi are in, each with its own voices and progress. The AI's instructions quote course lines by number, so no language sees another's words. Hints now lead to the learner's goal
 Checked:   `npm run check`. Real AI in all five: lost, okay, a question, natural and English lines. In a real browser, muted: the auto ride to its goal in all five, a lesson in Telugu, Malayalam (phone size), Tamil and Kannada, a call by computer-made voice in Telugu and Malayalam, a blocked mic, no internet mid-call, your own situation in Hindi
@@ -29,10 +36,3 @@ Checked:   `npm run check`. 38 sounds recorded again and the old ones removed. 2
 Failed:    nothing
 Careful:   16.6 became "okke sheriyaayo?" because "set aayo" had "set" inside it. Ask a native speaker about that one and about "irikkuka". `reference/` still has the old words, because it is the prototype
 Next:      more corrections from the "Check the wording" list
-
-### 26 Dec, 9:45 PM · task 8, the report
-Done:      after a call the AI writes a short report, and the full talk shows in Manglish, Malayalam and English. Aakash asked for it
-Checked:   `npm run check` with 34 tests. Real reports for a good, a weak and a one-line call, and two calls in a real browser
-Failed:    the first version praised a line said in English and made up a meaning for nonsense. The server now refuses both
-Careful:   it adds one AI request per call, which `docs/RULES.md` section 2 doesn't list yet (DECISIONS 9). Reports aren't saved, so they go when the page closes
-Next:      Aakash tries it with a real voice

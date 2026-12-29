@@ -1,11 +1,15 @@
 'use client';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AutoArt } from '@/components/AutoArt';
+import { BookAndStreet } from '@/components/BookAndStreet';
+import { keepForOwnPage, SituationBox } from '@/components/OwnSituation';
 import { chooseLanguage, useLanguage } from '@/lib/languageChoice';
 import { languages } from '@/lib/languages';
 import { useProgress } from '@/lib/progress';
 
 export default function LandingPage() {
+  const router = useRouter();
   const { progress } = useProgress();
   const chosen = useLanguage();
   const name = languages.find((one) => one.code === chosen)?.name;
@@ -25,12 +29,19 @@ export default function LandingPage() {
             ))}
           </div>
           <div className="acts">
-            <Link className="btn" href="/level">Start with {name}</Link>
+            <Link className="btn plain" href="/level">Start with lessons</Link>
             <Link className="btn plain" href="/call/1">Skip to a conversation</Link>
           </div>
         </div>
-        <AutoArt />
+        <div className="rt">
+          <div className="try">
+            <h2>Try it now</h2>
+            <SituationBox label={`What do you need to say in ${name}, and to whom?`} button="See who you'll meet" ideaCount={2} onScene={(scene) => { keepForOwnPage(scene); router.push('/own'); }} />
+          </div>
+          <AutoArt />
+        </div>
       </div>
+      <BookAndStreet />
     </main>
   );
 }

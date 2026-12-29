@@ -29,9 +29,10 @@ Header: `x-goog-api-key`
 {
   "language": "malayalam | mixed | english | none",
   "book_words": "",
+  "they_meant": "",
+  "better":   { "ml": "", "ro": "", "en": "" },
   "confused": false,
   "verdict": "natural | too_long | too_short | textbook | unclear | english | none",
-  "better":   { "ml": "", "ro": "", "en": "" },
   "reply":    { "ml": "", "ro": "", "en": "" },
   "words": [{ "ml": "", "ro": "", "en": "" }],
   "new_word": { "ml": "", "ro": "", "en": "" },
@@ -41,9 +42,11 @@ Header: `x-goog-api-key`
 }
 ```
 
+`they_meant` is what the learner said, in English. The AI writes it before `better`, so the correction says the same thing. The server drops a `better` that repeats the other person, turns to someone else, or turns a statement into a question.
+
 `ml` is Malayalam script, `ro` is how it sounds in English letters, `en` is the meaning. `words` explains the reply word by word, for "I'm stuck". When `confused` is true the reply is dropped and EXPLAIN is asked instead: `they_said`, `to_whom` (you, the line), `wants` (explain, go_on, replied) and `say`. A clear call for help, and everything said during the help, goes to EXPLAIN first. It answers in about 0.3 to 0.6 s.
 
-For Auto, the server opens with the first driver line from the course. The model returns a verdict, a destination flag (`station`), the latest passenger intent (`move`) and `blocked`. The driver's own lines track the fare, ride, stop and optional payment. The response can include an English `cue` describing the next situation. An empty closing line means skip speech and go straight to the result.
+For Auto, the server opens with the first driver line from the course. The model returns a verdict, a destination flag (`station`), the latest passenger intent (`move`) and `blocked`. `means` is the number of the course line that says the same as the learner did, and that line becomes the correction. The tea stall does the same. `move: elsewhere` is a good line for another moment. The driver's own lines track the fare, ride, stop and optional payment. The response can include an English `cue` describing the next situation. An empty closing line means skip speech and go straight to the result.
 
 For the tea assignment in Malayalam, the opening and all spoken replies come from the course. The model identifies the latest order (`item`), modification (`detail`) and action (`move`), plus `verdict` and `blocked`. The server uses the pending question to carry forward confirmed details. The order is two teas with exactly one unsweetened. A request for the total alone doesn't complete it. The other languages have no sample talk for this scene, so they use LESSON.
 
@@ -57,7 +60,7 @@ For the tea assignment in Malayalam, the opening and all spoken replies come fro
 | `{line 4.1}` `{book 1.4}` `{talk 4.5}` `{sound 1.3}` | A line, its book version, a turn of a module's first conversation, or a line in English letters only, by its number in the chosen course |
 | `{slang}` `{address}` `{long_no}` and others | FILLINGS lines with a language code at the end, such as `slang_te`. The check fails if a language is missing |
 | `{targets}` `{review}` `{turns_needed}` | Current speaking cards, earlier taught replies and remaining opportunities to answer. |
-| `{driver_examples}` | Module 4 and applicable learned lines for the speech classifier. |
+| `{driver_examples}` `{customer_lines}` | What the learner could say in the auto and at the tea stall, each with its number. |
 | `{choices_local}` `{choices_learner}` `{pending}` | Numbered local and learner lines for one retry, plus whether a useful exchange is still needed. |
 | `{practice}` | Practice uses the current lesson. Assignments also allow earlier learned lines. |
 | `{dialogue}` `{next_pair}` `{local}` `{learner}` | Sample dialogue, next exchange, the local's lines and the available learner replies |
@@ -116,6 +119,23 @@ Header: `api-subscription-key`
 - **v4 Flash has four voices made for Malayalam:** `anagha_ml_companion`, `nimisha_ml_companion`, `midhun_ml_companion` and `sreejith_ml_customer`. Aakash picked anagha and sreejith by ear on 26 December. They also speak the English line at the end of a failed call and the English explanations. For English with Malayalam words in it, send `en-IN`: Saaras heard those words back better than with `ml-IN`. A v3 speaker name doesn't work on v4.
 - Docs: https://docs.sarvam.ai/api-reference/text-to-speech/convert
 
+## Sarvam Prism: does it sound like a book?
+`POST https://api.sarvam.ai/v2/systemone`, JSON
+Header: `api-subscription-key`
+
+```json
+{ "model": "sarvam-prism", "state": "what the learner said", "questions": { "sounds": { "type": "choice", "instructions": "...", "criteria": { "everyday": "...", "written": "..." } } } }
+```
+
+- The answer is in `answers.sounds.probabilities`, one number from 0 to 1 for each choice. It takes 0.1 to 0.3 s.
+- It's asked about every line in a call, at the same time as the conversation, so it adds no waiting. If it fails, nothing changes.
+- 120 requests a minute, ₹4 per million input tokens.
+
+## Slow answers
+- No answer from the AI after 4.5 s: the backup is asked too, and the first good answer wins.
+- No answer from hearing or speaking after 5 s: the same request is sent once more.
+- The browser shows "Try again" after 15 s. All numbers are in `timeouts` in `lib/settings.ts`.
+
 ## Mic tips
 - Turn on `echoCancellation` and `noiseSuppression`.
 - Phones block sound until a tap. Start the audio inside the "Start the call" click.
@@ -124,7 +144,7 @@ Header: `api-subscription-key`
 
 ## Limits and prices, read on 26 December 2026
 
-Sarvam, pay as you go: 150 requests a minute for hearing and 150 for speaking. Hearing costs ₹0.49 a minute, speaking ₹2.00 per 1,000 characters. Check https://docs.sarvam.ai/api-reference-docs/ratelimits before relying on these. Gemini's limits depend on your key: read them in Google AI Studio and write them here.
+Sarvam, pay as you go: 150 requests a minute for hearing and 150 for speaking. The conversation AI allows 60 a minute. Hearing costs ₹0.49 a minute, speaking ₹2.00 per 1,000 characters. Check https://docs.sarvam.ai/api-reference-docs/ratelimits before relying on these. Gemini's limits depend on your key: read them in Google AI Studio and write them here.
 
 Saaras returns the words it heard. Its docs list no pronunciation score, so the app never shows one.
 
@@ -148,10 +168,13 @@ Real results go here, newest first. A measured result beats anything above it.
 
 | Date | Who | What was tested | Result |
 | --- | --- | --- | --- |
+| 29 Dec | Aakash | The same 135 or so typed lines before and after today's changes, all five languages | **Auto ride:** textbook lines noticed 1 of 25 before, 17 of 25 now. English noticed 0 of 5, now 5 of 5. A toilet question praised 10 of 10 times, now 0. Everyday lines right 25 of 25. **Open calls:** textbook lines noticed 9 of 42, now 17 of 42. Everyday lines right 39 of 40. **Corrections:** 36 shown, none copied from the other person, and 35 keep the meaning, going by their English. No native speaker has read them |
+| 29 Dec | Aakash | Sarvam Prism alone, textbook against everyday lines | Counting a line as written above 0.7: 82 of 120 textbook lines caught and 2 of 120 everyday lines wrong. On 206 lines it wasn't tuned on: 70 of 103 caught, 8 of 103 wrong, 6 of them Telugu. So it needs a second opinion: the conversation AI must have a more everyday line to offer |
+| 29 Dec | Aakash | Auto rides with each surprise, five languages, real AI | 25 of 25 reached the station. Answers to the surprise: 54 of 54 judged right, a toilet question among them |
 | 28 Dec | Aakash | All five languages with the real AI: lost, okay, a question, a natural and an English line, then the auto ride | All worked in each language. Help took 0.2 to 0.5 s, a stage call reply 1 to 3 s, an auto reply about 0.2 s |
 | 28 Dec | Aakash | The start of the lost-phone call, 40 times | The person said the learner's problem was their own in 6 of 40. After a clearer goal line in the prompt, 0 of 40. With the goal repeated right beside the question, the first hint is about the phone, where Hindi and Telugu used to drift into tea |
 | 28 Dec | Aakash | 40 talk requests at the same moment | Sarvam and then Gemini answered 429, and 4 learners would have seen "Try again" |
-| 28 Dec | Aakash | Verdicts on lines that differ only by being textbook, all five languages | The AI accepted 24 of 25 everyday lines but noticed only 5 of 30 textbook ones, so `natural` means "understood", not "said like a local". Showing it book and spoken pairs didn't help. A separate question called everyday lines "book" more than half the time. Neither is in the app |
+| 28 Dec | Aakash | Verdicts on lines that differ only by being textbook, all five languages | The AI accepted 24 of 25 everyday lines but noticed only 5 of 30 textbook ones, so `natural` means "understood", not "said like a local". Showing it book and spoken pairs didn't help. A separate question called everyday lines "book" more than half the time. Neither is in the app. Prism is, since 29 December |
 | 28 Dec | Aakash | New voices: 40 lines through Bulbul, then Saaras | Most came back exactly. The rest differed in a vowel or a spoken form |
 | 26 Dec | Aakash | Same ten moments, one try each (`/compare`) | Sarvam 105B: 10 of 10, usually 0.6 s. Gemini 3.5 Flash-Lite: 10 of 10, usually 2.5 s. Gemini 3.8 Flash: 0 of 10 (overloaded or too slow) |
 | 26 Dec | Aakash | Full turn in a real browser with a made-up voice | The reply appears about 1 s after the recording ends, and the voice starts about half a second later. The quiet that ends a turn adds 0.9 s |

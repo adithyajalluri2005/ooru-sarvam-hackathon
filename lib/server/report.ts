@@ -1,6 +1,6 @@
 // The report after a call: what went well, what to practise, and what each of the learner's lines meant.
 import type { Course } from '../course.ts';
-import { verdicts } from '../patience.ts';
+import { verdictNames } from '../patience.ts';
 import { timeouts } from '../settings.ts';
 import type { ReportAnswer, ReportLine, ReportRequest } from '../talkTypes.ts';
 import { think } from './gemini.ts';
@@ -20,7 +20,7 @@ const reportShape = {
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 /** Asking for help is always fine, so no tip may put anyone off it. The AI also sometimes lists a verdict, such as "too_long", where a tip should be. */
 const isAboutAskingForHelp = (tip: string) => /\bask(ing|ed)?\b.*\b(help|repeat|explain|meaning|means)\b/i.test(tip);
-const isTip = (tip: string) => !isAboutAskingForHelp(tip) && !verdicts.some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
+const isTip = (tip: string) => !isAboutAskingForHelp(tip) && !Object.keys(verdictNames).some((verdict) => verdict === tip.toLowerCase().replace(/\W+/g, '_'));
 
 export function readReport({ toLatin }: Course, value: unknown, lines: ReportLine[]): ReportAnswer | null {
   /** The report is in English letters. Most learners can't read the script, so any that slips in is spelled out. */

@@ -37,16 +37,27 @@ export const newAllowance = (): Allowance => ({ extraCalls: 2, endsAt: Date.now(
 /** An answer that isn't JSON, or isn't in the shape we asked for. */
 class BrokenAnswer extends Error {}
 
+/** True when the work is still going after this long. */
+async function isSlow(work: Promise<unknown>, ms: number): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const alarm = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(true), ms); });
+  const answer = await Promise.race([work.then(() => false, () => false), alarm]);
+  clearTimeout(timer);
+  return answer;
+}
+
 /**
  * Asks the AI and returns a checked answer. `read` returns null when the answer can't be used.
  * A broken answer is asked for once more. After that, or when the service is down, the backup gets one try.
+ * When an answer takes more than half its time, the backup is asked as well and the first good answer counts.
  */
 export async function think<Answer>(ask: Ask, read: (answer: unknown) => Answer | null, allowance: Allowance): Promise<Answer> {
   const [main, backup]: [Thinker, Thinker] = mainThinker === 'sarvam' ? [askSarvam, askGeminiBackup] : [askGemini, askSarvam];
+  const longestMs = ask.timeoutMs ?? timeouts.thinkMs;
   const attempt = async (thinker: Thinker) => {
     const timeLeftMs = allowance.endsAt - Date.now();
     if (timeLeftMs < 500) throw new Error('No time left for another try');
-    const text = await thinker(ask, Math.min(ask.timeoutMs ?? timeouts.thinkMs, timeLeftMs));
+    const text = await thinker(ask, Math.min(longestMs, timeLeftMs));
     try {
       const answer = read(JSON.parse(text));
       if (answer !== null) return answer;
@@ -58,7 +69,13 @@ export async function think<Answer>(ask: Ask, read: (answer: unknown) => Answer 
   const tries = [main];
   for (let index = 0; ; index++) {
     try {
-      return await attempt(tries[index] ?? backup);
+      const thinker = tries[index] ?? backup;
+      const work = attempt(thinker);
+      if (thinker === backup || !(await isSlow(work, longestMs / 2)) || allowance.extraCalls < 1) return await work;
+      allowance.extraCalls--;
+      tries[index] = backup;
+      console.warn(`think: ${ask.name} is slow, so the backup is asked too`);
+      return await Promise.any([work, attempt(backup)]);
     } catch (error) {
       console.warn(`think: ${error instanceof Error ? error.message : 'failed'}`);
       const isLastTry = tries[index] === backup;

@@ -6,23 +6,25 @@ import { POST as speakRoute } from '../app/api/speak/route.ts';
 import { POST as talkRoute } from '../app/api/talk/route.ts';
 import { isGuidedCall } from '../lib/course.ts';
 import { readTalk } from '../lib/server/answers.ts';
-import { firstLanguage, languages } from '../lib/languages.ts';
+import { firstLanguage, languages, type LanguageCode } from '../lib/languages.ts';
 import { courseIn } from '../lib/server/courses.ts';
 import { guidedQuestion } from '../lib/server/guidedCalls.ts';
 import { makeScene } from '../lib/server/talk.ts';
-import { speakers } from '../lib/settings.ts';
+import { speakers, timeouts } from '../lib/settings.ts';
 import { isTalkAnswer, type TalkRequest } from '../lib/talkTypes.ts';
 
 const course = courseIn('ml');
 const { assignments, lineById, moduleById, modules, sceneById, stageCalls } = course;
 const line = (ml: string, ro = 'x', en = 'x') => ({ ml, ro, en });
-const goodReply = { language: 'malayalam', book_words: '', confused: false, verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), words: [line('ചായ', 'chaaya', 'tea'), line('', '')], new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
+const goodReply = { language: 'malayalam', book_words: '', they_meant: '', confused: false, verdict: 'natural', better: line('', ''), reply: line('ചായ വേണോ?', 'chaaya veno?', 'Want tea?'), words: [line('ചായ', 'chaaya', 'tea'), line('', '')], new_word: line('', ''), suggestions: [line('ആ', 'aa', 'Yes')], done: false, blocked: false };
 const request = {
   language: 'ml', turnId: 'one', scene: { kind: 'fixed', id: '1' }, twist: '', log: [], learnerLine: 'വേണ്ട', stage: 'middle', turnsLeft: 8,
   level: 'normal', knownLines: ['1.1'], missedWords: [], lastOpenings: [],
 };
-type Answer = object | number | 'slow' | 'nonsense';
-const calls: { sarvam: number; gemini: number } = { sarvam: 0, gemini: 0 };
+type Answer = object | number | 'slow' | 'asleep' | 'nonsense';
+const calls = { sarvam: 0, gemini: 0, prism: 0 };
+/** How sure the pretend Prism is that a line sounds like a book. */
+let bookish: number | 'down' = 0.5;
 const madeUp = 'pretend-only';
 const realFetch = globalThis.fetch;
 const realWarn = console.warn;
@@ -33,6 +35,10 @@ let printed: string[] = [];
 function answerWith(...answers: Answer[]) {
   let index = 0;
   globalThis.fetch = async (address, options) => {
+    if (String(address).endsWith('systemone')) {
+      calls.prism++;
+      return bookish === 'down' ? new Response('down', { status: 503 }) : Response.json({ answers: { sounds: { probabilities: { everyday: 1 - bookish, written: bookish } } } });
+    }
     const isGemini = String(address).includes('google');
     calls[isGemini ? 'gemini' : 'sarvam']++;
     if (String(address).endsWith('speech-to-text')) return Response.json({ transcript: 'വേണ്ട' });
@@ -40,18 +46,22 @@ function answerWith(...answers: Answer[]) {
     const answer = answers[Math.min(index++, answers.length - 1)];
     if (typeof answer === 'number') return new Response('down', { status: answer });
     if (answer === 'slow') throw new DOMException('Too slow', 'TimeoutError');
+    if (answer === 'asleep') return new Promise<Response>(() => {});
     assert.ok(options?.signal, 'every outside call has a time limit');
     const text = answer === 'nonsense' ? 'I think...' : JSON.stringify(answer);
     return Response.json(isGemini ? { candidates: [{ content: { parts: [{ text }] } }] } : { choices: [{ message: { content: text } }] });
   };
 }
+let sends = 0;
+/** A new visitor every 50 requests, so the tests don't run into the limit for one visitor. */
 const send = (route: (request: Request) => Promise<Response>, body: BodyInit, headers: Record<string, string> = {}, language = 'ml') =>
-  route(new Request(`http://localhost/api/x?language=${language}`, { method: 'POST', body, headers: { host: 'localhost', ...headers } }));
+  route(new Request(`http://localhost/api/x?language=${language}`, { method: 'POST', body, headers: { host: 'localhost', 'x-forwarded-for': `tests ${Math.floor(sends++ / 50)}`, ...headers } }));
 let turn = 0;
 const sendTalk = (part: object = {}) => send(talkRoute, JSON.stringify({ ...request, turnId: `turn ${++turn}`, ...part }));
 
 beforeEach(() => {
-  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
+  bookish = 0.5;
   process.env.SARVAM_API_KEY = madeUp;
   process.env.GEMINI_API_KEY = madeUp;
   printed = [];
@@ -200,7 +210,7 @@ test('a blocked or malformed response cannot approve a tea order', async () => {
   answerWith({ ...goodReply, done: true });
   const response = await sendTalk({ scene: fixed('chai'), learnerLine: lineById('5.1').ml });
   assert.equal(response.status, 502);
-  assert.deepEqual(calls, { sarvam: 3, gemini: 1 });
+  assert.deepEqual(calls, { sarvam: 3, gemini: 1, prism: 2 });
 });
 
 test('a direct combined tea order can skip questions the learner already answered', async () => {
@@ -254,6 +264,78 @@ test('the fare is one step. The ride continues through the turn and the stop', a
     assert.equal(arrival.isGoalReached, true);
     assert.deepEqual(arrival.suggestions, []);
   }
+});
+
+test('in the auto ride a correction says the same thing, in the words of the course', async () => {
+  const log = [{ isLearner: false, text: moduleById(4)!.conversation[0]!.ml }];
+  const say = async (said: object, learnerLine: string) => {
+    answerWith({ ...driver('other', true), ...said });
+    return (await sendTalk({ scene: fixed('auto'), learnerLine, log })).json();
+  };
+  const book = await say({ verdict: 'textbook', means: '4.1' }, lineById('4.1').textbook!.ml);
+  assert.deepEqual([book.verdict, book.better.ml], ['textbook', lineById('4.1').ml]);
+  assert.notEqual(book.better.ml, book.suggestions[0].ml, 'the next line to say is not a correction');
+  assert.equal((await say({ verdict: 'textbook', means: '99.9' }, 'ഞാൻ')).better, null, 'only lines we gave the AI');
+  assert.equal((await say({ language: 'english', means: '4.1' }, 'ഐ വാണ്ട് ടു ഗോ')).verdict, 'english');
+});
+
+test('a good line about something else is not praised, and the driver asks again', async () => {
+  const opening = moduleById(4)!.conversation[0]!;
+  answerWith(driver('elsewhere'));
+  const answer = await (await sendTalk({ scene: fixed('auto'), learnerLine: 'ടോയ്‌ലറ്റ് എവിടെയാ?', log: [{ isLearner: false, text: opening.ml }] })).json();
+  assert.deepEqual([answer.verdict, answer.better, answer.reply.ml], ['off_topic', null, opening.ml]);
+  assert.match(answer.cue, /isn't about your ride/);
+});
+
+/** A ride with one twist. What the driver hears is given by its move, because the AI is pretend. */
+async function ride(code: LanguageCode, twist: string, moves: string[]) {
+  const log: { isLearner: boolean; text: string }[] = [{ isLearner: false, text: courseIn(code).moduleById(4)!.conversation[0]!.ml }];
+  const turns = [];
+  for (const [index, move] of moves.entries()) {
+    answerWith(move === 'unclear' ? { ...driver('other'), verdict: 'unclear' } : move === 'station' ? driver('other', true) : driver(move));
+    const learnerLine = courseIn(code).lineById(`4.${index + 1}`).ml;
+    const answer = await (await sendTalk({ language: code, scene: fixed('auto'), twist, learnerLine, log })).json();
+    log.push({ isLearner: true, text: learnerLine }, { isLearner: false, text: answer.reply.ml });
+    turns.push(answer);
+  }
+  return turns;
+}
+
+test('every twist of the auto ride happens once, in lines of the course, and the ride can still be finished', async () => {
+  const [talkedDown, onTheWay] = [['other', 'lower'], ['other', 'lower', 'left', 'other', 'stop']];
+  const plans: Record<string, { moves: string[]; at: number; line: string }> = {
+    'He says no to the first bargain': { moves: [...talkedDown, 'lower', 'left', 'stop'], at: 1, line: '4.8' },
+    'He has no change': { moves: [...talkedDown, 'left', 'stop', 'digital'], at: 3, line: '3.7' },
+    "There's a big traffic block near the station": { moves: onTheWay, at: 2, line: '4.14' },
+    'It has started to rain': { moves: onTheWay, at: 2, line: '21.5' },
+    'He wants to know where the learner is from': { moves: onTheWay, at: 2, line: '7.7' },
+  };
+  for (const { code } of languages) {
+    const own = courseIn(code);
+    const { twists } = own.assignments.find((one) => one.id === 'auto')!;
+    assert.deepEqual([...twists].sort(), Object.keys(plans).sort(), code);
+    for (const twist of twists) {
+      const { moves: [, ...rest], at, line: id } = plans[twist]!;
+      const turns = await ride(code, twist, ['station', ...rest]);
+      const surprise = turns[at];
+      assert.equal(surprise.reply.ml, own.lineById(id).ml, `${code}: ${twist}`);
+      assert.ok(surprise.cue && surprise.suggestions.length, `${code}: ${twist} can be answered`);
+      assert.equal(turns.filter((turn) => turn.cue === surprise.cue).length, 1, `${code}: ${twist} happens once`);
+      assert.deepEqual(turns.map((turn) => turn.isGoalReached), turns.map((_, index) => index === turns.length - 1), `${code}: ${twist}`);
+      assert.equal(turns.at(-1).reply.ml, own.lineById('1.4').ml, 'he says okay at the end, even to a new visitor');
+    }
+  }
+});
+
+test('the driver waits for an answer when they were unclear or talked about something else', async () => {
+  const twist = 'He wants to know where the learner is from';
+  const turns = await ride('ml', twist, ['station', 'lower', 'other', 'unclear', 'elsewhere', 'other']);
+  assert.deepEqual(turns.map((turn) => turn.reply.ml).slice(2), ['7.7', '7.7', '7.7', '4.16'].map((id) => lineById(id).ml));
+  assert.equal((await ride('ml', twist, ['station', 'lower', 'left', 'other', 'paid'])).at(-1).isGoalReached, true, 'thanking him at the station ends the ride');
+  // "I'm from Mumbai" was once taken as off topic, because the AI wasn't told what he had just asked.
+  const asked = (text: string) => questionFor({ scene: fixed('auto'), twist, log: [{ isLearner: false, text }], learnerLine: lineById('7.2').ml }).question.user;
+  assert.match(asked(lineById('7.7').ml), /you just said .*Where are you from/);
+  assert.doesNotMatch(asked(lineById('4.8').ml), /you just said/);
 });
 
 test('Talk uses the earlier fare and payment cards in context when available', async () => {
@@ -404,7 +486,7 @@ test('a good turn asks the AI once', async () => {
   const response = await sendTalk();
   assert.equal(response.status, 200);
   assert.equal((await response.json()).reply.ro, 'chaaya veno?');
-  assert.deepEqual(calls, { sarvam: 1, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 1, gemini: 0, prism: 1 });
 });
 
 test('the browser accepts every kind of answer the server gives', async () => {
@@ -425,20 +507,96 @@ test('a turn sent twice counts once', async () => {
 test('a broken answer is asked again, then goes to the backup, and never beyond two extra calls', async () => {
   answerWith('nonsense', goodReply);
   assert.equal((await sendTalk()).status, 200);
-  assert.deepEqual(calls, { sarvam: 2, gemini: 0 });
-  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 2, gemini: 0, prism: 1 });
+  Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
   answerWith('nonsense');
   assert.equal((await sendTalk()).status, 502);
-  assert.deepEqual(calls, { sarvam: 2, gemini: 1 });
+  assert.deepEqual(calls, { sarvam: 2, gemini: 1, prism: 1 });
 });
 
 test('when the main AI is down or slow, the backup answers', async () => {
   for (const trouble of [503, 'slow'] as const) {
-    Object.assign(calls, { sarvam: 0, gemini: 0 });
+    Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
     answerWith(trouble, goodReply);
     assert.equal((await sendTalk()).status, 200);
-    assert.deepEqual(calls, { sarvam: 1, gemini: 1 });
+    assert.deepEqual(calls, { sarvam: 1, gemini: 1, prism: 1 });
   }
+});
+
+test('an AI that takes too long gets company, and the first good answer counts', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  answerWith('asleep', goodReply);
+  const response = sendTalk();
+  for (let step = 0; step < 20; step++) await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(calls, { sarvam: 1, gemini: 0, prism: 1 }, 'the backup is not asked too early');
+  t.mock.timers.tick(timeouts.thinkMs / 2);
+  assert.equal((await response).status, 200);
+  assert.deepEqual(calls, { sarvam: 1, gemini: 1, prism: 1 });
+});
+
+test('slow hearing and a slow voice are each sent once more', async () => {
+  for (const [route, body, headers] of [
+    [hearRoute, new Blob(['sound']), { 'content-type': 'audio/webm' }], [speakRoute, JSON.stringify({ language: 'ml', text: 'ചായ', voice: 'female' }), {}],
+  ] as const) {
+    answerWith();
+    const working = globalThis.fetch;
+    let sent = 0;
+    globalThis.fetch = async (...asked) => {
+      if (++sent === 1) throw new DOMException('Too slow', 'TimeoutError');
+      return working(...asked);
+    };
+    assert.equal((await send(route, body, headers)).status, 200);
+    assert.equal(sent, 2);
+  }
+});
+
+const saidLikeABook = { learnerLine: 'എനിക്ക് ചായ വേണ്ട' };
+test('a line is called bookish only when Prism hears a book and there is a more everyday way to say it', async () => {
+  const everyday = { ...goodReply, they_meant: "I don't want tea", better: line('ചായ വേണ്ട', 'chaaya venda', "I don't want tea"), reply: line('പിന്നെ എന്താ വേണ്ടേ?') };
+  const verdictOf = async (sure: number | 'down', said: object) => {
+    bookish = sure;
+    answerWith(said);
+    const { verdict, better } = await (await sendTalk(saidLikeABook)).json();
+    return [verdict, better?.ml ?? null];
+  };
+  assert.deepEqual(await verdictOf(0.9, everyday), ['textbook', 'ചായ വേണ്ട']);
+  assert.deepEqual(await verdictOf(0.6, everyday), ['natural', null]);
+  assert.deepEqual(await verdictOf('down', everyday), ['natural', null], 'our failure is never their mistake');
+  assert.deepEqual(await verdictOf(0.9, { ...everyday, better: line(saidLikeABook.learnerLine) }), ['natural', null], 'nothing better to offer');
+  assert.deepEqual(await verdictOf(0.1, { ...everyday, verdict: 'textbook' }), ['natural', null], 'Prism is sure it is everyday');
+  assert.deepEqual(await verdictOf(0.1, { ...everyday, verdict: 'too_long' }), ['too_long', 'ചായ വേണ്ട']);
+});
+
+test('a correction never repeats the other person, or turns to someone else', async () => {
+  const wrong = { ...goodReply, verdict: 'textbook', they_meant: 'I want one biryani', reply: line('ബിരിയാണി പറയട്ടെ? ശരി') };
+  for (const better of [line('ബിരിയാണി പറയട്ടെ?', 'x', 'Shall I order biryani?'), line('നിനക്ക് ബിരിയാണി വേണം', 'x', 'You want biryani'), line('ഒരു ബിരിയാണിയോ', 'x', 'One biryani?')]) {
+    answerWith({ ...wrong, better });
+    const answer = await (await sendTalk(saidLikeABook)).json();
+    assert.deepEqual([answer.verdict, answer.better], ['natural', null], 'with nothing better to show, it costs nothing');
+  }
+});
+
+test('in their own situation the other person holds back, and has news on the second turn', async () => {
+  const own = { kind: 'own', scene: { person: 'Suresh, your landlord', place: 'the door', goal: 'Get one more week to pay the rent', others: 'Nobody', tone: 'shop', voice: 'male', twists: [] } };
+  const asked: string[] = [];
+  const askWith = async (turns: number, scene: object) => {
+    answerWith(goodReply);
+    const working = globalThis.fetch;
+    globalThis.fetch = async (address, options) => {
+      if (String(address).includes('chat')) asked.push(JSON.parse(String(options?.body)).messages[1].content);
+      return working(address, options);
+    };
+    const log = Array.from({ length: turns }, (_, index) => [{ isLearner: false, text: `ചോദ്യം ${index}?` }, { isLearner: true, text: 'ആ' }]).flat();
+    assert.equal((await sendTalk({ scene, twist: 'He is late for a wedding', log })).status, 200);
+    return asked.at(-1) ?? '';
+  };
+  const [holdsBack, news] = [/never offer it/, /late for a wedding/];
+  const first = await askWith(0, own);
+  assert.match(first, holdsBack);
+  assert.doesNotMatch(first, news);
+  assert.match(await askWith(1, own), news);
+  assert.doesNotMatch(await askWith(3, own), holdsBack);
+  assert.doesNotMatch(await askWith(1, { kind: 'fixed', id: '1' }), holdsBack, "a beginner's call stays easy");
 });
 
 test('a failed turn can be tried again with the same id', async () => {
@@ -457,7 +615,7 @@ test('a repeated line is asked for once more, then a course line is used', async
 });
 
 test('a reply with nothing to answer is asked again, and the first verdict stays', async () => {
-  answerWith({ ...goodReply, verdict: 'textbook', better: line('വേണ്ട', 'venda', 'No'), reply: line('ശരി', 'shari', 'Okay') }, goodReply);
+  answerWith({ ...goodReply, verdict: 'textbook', better: line('മതി', 'mathi', "That's enough"), reply: line('ശരി', 'shari', 'Okay') }, goodReply);
   const answer = await (await sendTalk()).json();
   assert.equal(answer.verdict, 'textbook');
   assert.equal(answer.reply.ro, 'chaaya veno?');
@@ -500,7 +658,7 @@ test('help the code misses is caught by the AI, and never costs more than two ex
   answerWith({ ...goodReply, confused: true }, helpAnswer);
   assert.equal((await (await sendTalk({ ...talkedTo, learnerLine: 'എന്താ?' })).json()).help, 'explain');
   assert.equal(calls.sarvam, 2);
-  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
   answerWith({ ...goodReply, confused: true }, 'nonsense');
   await sendTalk({ ...talkedTo, learnerLine: 'എന്താ?' });
   assert.ok(calls.sarvam + calls.gemini <= 3);
@@ -525,10 +683,10 @@ test('a stage call asks once more when a line has too many untaught words', asyn
   const scene = { kind: 'fixed', id: '6' };
   assert.equal((await (await sendTalk({ scene })).json()).reply.ro, 'chaaya veno?');
   assert.equal(calls.sarvam, 2);
-  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
   answerWith(hard);
   assert.equal((await sendTalk({ scene })).status, 200, 'a hard line is better than no line');
-  assert.deepEqual(calls, { sarvam: 2, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 2, gemini: 0, prism: 1 });
 });
 
 test('only the end of a stage has a call, plus the one for skipping ahead', () => {
@@ -582,10 +740,10 @@ test('a report asks the AI once, even when it is sent twice', async () => {
 test('a report that fails says so, and a call without the learner costs nothing', async () => {
   answerWith(503);
   assert.equal((await sendReport()).status, 502);
-  assert.deepEqual(calls, { sarvam: 1, gemini: 1 });
-  Object.assign(calls, { sarvam: 0, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 1, gemini: 1, prism: 0 });
+  Object.assign(calls, { sarvam: 0, gemini: 0, prism: 0 });
   assert.equal((await sendReport({ lines: reportRequest.lines.slice(0, 1) })).status, 400);
-  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0, prism: 0 });
 });
 
 test('bad input is refused before it costs anything', async () => {
@@ -600,7 +758,7 @@ test('bad input is refused before it costs anything', async () => {
   assert.equal((await send(hearRoute, '', { 'content-type': 'audio/webm' })).status, 400);
   assert.equal((await send(speakRoute, JSON.stringify({ language: 'ml', text: 'x', voice: 'robot' }))).status, 400);
   assert.equal((await send(talkRoute, JSON.stringify(request), { origin: 'https://elsewhere.example' })).status, 403);
-  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0, prism: 0 });
 });
 
 test('failures never print a key or what the learner said', async () => {
@@ -660,7 +818,7 @@ test('a language we don\'t teach is refused before it costs anything', async () 
     assert.equal((await send(speakRoute, JSON.stringify({ language, text: 'x', voice: 'female' }))).status, 400);
   }
   assert.equal((await send(hearRoute, new Blob(['sound']), { 'content-type': 'audio/webm' }, 'fr')).status, 400);
-  assert.deepEqual(calls, { sarvam: 0, gemini: 0 });
+  assert.deepEqual(calls, { sarvam: 0, gemini: 0, prism: 0 });
   assert.equal(firstLanguage, 'ml');
 });
 

@@ -14,7 +14,7 @@ async function send(language: LanguageCode, path: string, body: Blob | object): 
   try {
     response = await fetch(`/api/${path}${isSound ? `?language=${language}` : ''}`, {
       method: 'POST',
-      signal: AbortSignal.timeout(timeouts.browserMs),
+      signal: AbortSignal.timeout(path === 'report' ? timeouts.browserReportMs : timeouts.browserMs),
       headers: { 'Content-Type': isSound ? body.type : 'application/json' },
       body: isSound ? body : JSON.stringify({ ...body, language }),
     });

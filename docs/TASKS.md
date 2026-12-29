@@ -22,6 +22,7 @@
 | 11 | Fix the wording | - | todo |
 | 12 | Submit | - | todo |
 | 13 | Five languages, twice the lessons | Aakash | try |
+| 14 | Right corrections, and a strong first minute | Aakash | try |
 
 **Suggested split, to agree together:** do 1 and 2 first, because everything stands on them. Then one person takes the lessons (3, 4, 8) and the other takes the calls (5, 6, 7, 9). They touch different files, so you rarely collide. Do 10, 11 and 12 together.
 
@@ -130,6 +131,11 @@ Aakash pastes in the corrections his Malayali friends copied from "Check the wor
 The new Malayalam course, then Telugu, Tamil, Kannada and Hindi: a language choice, a voice for each, and separate progress. New wording stays marked beta until someone who grew up with the language has checked it.
 
 **Check:** someone who speaks each language plays one lesson and one call in it, and reads its first six modules on "Check the wording".
+
+#### Task 14. Right corrections, and a strong first minute
+From an outside review of the live link. Corrections that say what the learner meant, bookish and off-topic lines noticed, no 20-second waits, characters who hold back. On the first page: "Try it now", and the book beside the street. The auto ride is open to everyone, with one friendly surprise each time.
+
+**Check:** someone new types a situation on the first page and is in a call within a minute. Two auto rides go differently. Ask the driver for a toilet: he isn't impressed.
 
 #### Task 12. Submit
 README with a screenshot, the live link, how to run it, and which Sarvam products it uses. Test the live link in a private window on a laptop and a phone. Then help Aakash with a script for a short demo video that shows a real call.

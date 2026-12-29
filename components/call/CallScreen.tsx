@@ -55,8 +55,8 @@ export function CallScreen({ session, onLeft }: { session: CallSession; onLeft: 
           {showsHelp ? null : showsMine && mine ? <><LineText line={mine.line} size="big" /><p>You</p></> : theirs && isTextShown ? <><LineText line={theirs.line} size="big" />{isHelpOn ? <p>{theirs.line.en}</p> : null}</> : null}
         </div>
         {notice && phase !== 'thinking' ? <p className="nud">{notice}</p> : null}
-        {isHelpOn && mine?.better && mine.verdict && phase !== 'thinking' ? (
-          <div className="nud"><b>{verdictNames[mine.verdict]}</b> Another way: {mine.better.ro} · <span lang={session.settings.course.language.code}>{mine.better.ml}</span></div>
+        {isHelpOn && mine?.verdict && mine.verdict !== 'natural' && phase !== 'thinking' ? (
+          <div className="nud"><b>{verdictNames[mine.verdict]}</b>{mine.better ? <> Another way: {mine.better.ro} · <span lang={session.settings.course.language.code}>{mine.better.ml}</span></> : null}</div>
         ) : null}
       </div>
       <div className="stack">

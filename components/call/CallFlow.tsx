@@ -30,7 +30,7 @@ function saveEnding(scene: Scene, ending: Ending) {
 }
 
 /** Setup, then the call, then the result. One page, so nothing gets lost in between. */
-export function CallFlow({ scene, onBack }: { scene: Scene; onBack: () => void }) {
+export function CallFlow({ scene, onBack, onChange }: { scene: Scene; onBack: () => void; onChange?: () => void }) {
   const course = useCourse();
   const [session, setSession] = useState<CallSession | null>(null);
   const [isOver, setOver] = useState(false);
@@ -73,7 +73,7 @@ export function CallFlow({ scene, onBack }: { scene: Scene; onBack: () => void }
   if (session && !isOver) return <CallScreen session={session} onLeft={backToSetup} />;
   return (
     <AppShell>
-      {session ? <CallResult session={session} onAgain={start} onBack={onBack} /> : <CallSetup scene={scene} isHelpOn={isHelpOn} onHelp={setHelpOn} onStart={start} onBack={onBack} />}
+      {session ? <CallResult session={session} onAgain={start} onBack={onBack} /> : <CallSetup scene={scene} isHelpOn={isHelpOn} onHelp={setHelpOn} onStart={start} onBack={onBack} onChange={onChange} />}
     </AppShell>
   );
 }

@@ -5,6 +5,7 @@ const looks: Record<Face, { shirt: string; hair: string; moustache: string; hasL
   chai: { shirt: '#0b6fa8', hair: '#eee', moustache: 'M20 33q6-5 12 0', hasLongHair: false },
   market: { shirt: '#d81b60', hair: '#33102d', moustache: '', hasLongHair: true },
   anu: { shirt: '#0b6fa8', hair: '#33102d', moustache: '', hasLongHair: true },
+  rahul: { shirt: '#d81b60', hair: '#33102d', moustache: '', hasLongHair: false },
 };
 
 export function FaceArt({ face }: { face: Face }) {

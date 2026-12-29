@@ -6,7 +6,7 @@ import { CourseContext, loadCourse } from '@/lib/currentCourse';
 import { useLanguage } from '@/lib/languageChoice';
 import { ScreenState } from './ScreenState';
 
-/** Every screen but the first one needs the course, so this waits for it. */
+/** Every screen needs the course, so this waits for it. The first page shows at once, and gets the course when it's there. */
 export function CourseGate({ children }: { children: ReactNode }) {
   const isLanding = usePathname() === '/';
   const code = useLanguage();
@@ -16,7 +16,6 @@ export function CourseGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let isGone = false;
-    // On the first page this gets a head start, so the next screen opens at once.
     loadCourse(code).then((loaded) => {
       if (!isGone) setCourse(loaded);
     }, (error: unknown) => {
@@ -26,8 +25,8 @@ export function CourseGate({ children }: { children: ReactNode }) {
     return () => { isGone = true; };
   }, [code, tries]);
 
-  if (isLanding) return children;
-  if (course?.language.code === code) return <CourseContext.Provider value={course}>{children}</CourseContext.Provider>;
+  const ready = course?.language.code === code ? course : null;
+  if (ready || isLanding) return <CourseContext.Provider value={ready}>{children}</CourseContext.Provider>;
   return (
     <main className="pg">
       {failedCode === code

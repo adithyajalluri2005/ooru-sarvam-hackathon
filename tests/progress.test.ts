@@ -16,14 +16,16 @@ test('the course has 35 modules in five stages', () => {
 });
 
 test('a module is done after its six lessons, and its first three open its assignment', () => {
-  const auto = assignments.find((scene) => scene.id === 'auto');
-  assert.ok(auto);
+  const [auto, tea] = ['auto', 'chai'].map((id) => assignments.find((scene) => scene.id === id));
+  assert.ok(auto && tea);
   const firstHalf = ['4-0', '4-1', '4-2'];
+  const teaLessons = firstHalf.map((key) => key.replace('4', String(tea.opensAfterModule)));
   assert.equal(isModuleDone(firstHalf, 4), false);
   assert.equal(isModuleDone([...firstHalf, '4-3', '4-4', '4-5'], 4), true);
-  assert.equal(isAssignmentOpen(auto, ['4-0', '4-1'], false), false);
-  assert.equal(isAssignmentOpen(auto, firstHalf, false), true, 'open before the course doubled, so still open');
-  assert.equal(isAssignmentOpen(auto, [], true), true);
+  assert.equal(isAssignmentOpen(tea, teaLessons.slice(0, 2), false), false);
+  assert.equal(isAssignmentOpen(tea, teaLessons, false), true, 'open before the course doubled, so still open');
+  assert.equal(isAssignmentOpen(tea, [], true), true);
+  assert.deepEqual(assignments.filter((one) => isAssignmentOpen(one, [], false)).map((one) => one.id), [auto.id], 'a new visitor can take the auto ride');
   assert.deepEqual([nextLesson(['1-0'])?.module.id, nextLesson(['1-0'])?.part], [1, 1]);
 });
 

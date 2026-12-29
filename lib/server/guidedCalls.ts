@@ -1,26 +1,32 @@
 // The calls in Talk: an auto ride, a tea stall, a market, a plan and a visit. Each has one errand and ends when it's done.
 // The other person speaks lines from the course, so everything can be answered with words the lessons taught.
 import { isInFirstHalf, moduleOfLine, type Course, type CourseModule, type Line, type Scene } from '../course.ts';
-import { verdicts } from '../patience.ts';
+import type { Verdict } from '../patience.ts';
 import type { ReplyAnswer, TalkRequest } from '../talkTypes.ts';
-import { fairVerdict, isNearlySame, isRecord, readTalk, shapeOf, talkShape, verdictShape, type Blocked, type Judged } from './answers.ts';
+import { fairVerdict, isNearlySame, isRecord, languageShape, readTalk, readVerdict, shapeOf, talkShape, text, verdictShape, type Blocked, type Judged } from './answers.ts';
 import { think, type Allowance } from './gemini.ts';
 import { askAgain, recoverLesson, talkPrompt, type AgainReason, type Question } from './prompt.ts';
+import { rideTwists } from './rideTwists.ts';
 
-const driverMoves = ['other', 'price', 'objection', 'lower', 'left', 'stop', 'repeat', 'digital', 'no_change', 'paid'] as const;
-const driverShape = shapeOf({ station: { type: 'boolean' }, move: { type: 'string', enum: driverMoves }, verdict: verdictShape, blocked: { type: 'boolean' } });
+const driverMoves = ['other', 'price', 'objection', 'lower', 'left', 'stop', 'repeat', 'digital', 'no_change', 'paid', 'elsewhere'] as const;
+/** Looking at the learner's line first makes the AI judge it better. `means` is the number of the course line that says the same. */
+const lookFirst = ({ language }: Course) => ({ language: languageShape(language.name), book_words: text, means: text });
+const driverShape = (course: Course) => shapeOf({ ...lookFirst(course), station: { type: 'boolean' }, move: { type: 'string', enum: driverMoves }, verdict: verdictShape, blocked: { type: 'boolean' } });
 const orderItems = ['none', 'meal', 'two_teas', 'wrong'] as const;
 const orderDetails = ['none', 'parcel', 'one_without', 'wrong'] as const;
-const orderMoves = ['other', 'menu', 'veg', 'mild', 'person', 'price', 'decline', 'thanks', 'repeat'] as const;
-const orderShape = shapeOf({
-  item: { type: 'string', enum: orderItems }, detail: { type: 'string', enum: orderDetails },
+const orderMoves = ['other', 'menu', 'veg', 'mild', 'person', 'price', 'decline', 'thanks', 'repeat', 'elsewhere'] as const;
+const orderShape = (course: Course) => shapeOf({
+  ...lookFirst(course), item: { type: 'string', enum: orderItems }, detail: { type: 'string', enum: orderDetails },
   move: { type: 'string', enum: orderMoves }, verdict: verdictShape, blocked: { type: 'boolean' },
 });
 const choiceShape = shapeOf({ done: { type: 'boolean' }, local: { type: 'integer' }, hint: { type: 'integer' } });
 
+/** A line the learner could say, with the number the AI calls it by. */
+type Choice = Line & { id: string };
 const emptyLine: Line = { ml: '', ro: '', en: '' };
 const plainLine = ({ ml, ro, en }: Line): Line => ({ ml, ro, en });
 const describe = (line: Line) => [line.ml, line.ro, line.en].join(' | ');
+const withNumber = (line: Choice) => `${line.id} - ${describe(line)}`;
 const onceEach = (lines: Line[]) => [...new Map(lines.map((line) => [line.ml, plainLine(line)])).values()];
 const spokenWords = (ml: string) => ml.normalize().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 
@@ -80,44 +86,63 @@ export function guidedQuestion(course: Course, request: TalkRequest, scene: Scen
   const plannedTurns = (tea?.turns.length ?? targets.length) + Math.min(3, review.length);
   const hasMore = exchanges < plannedTurns && request.stage !== 'closing' && request.stage !== 'last';
   const vocabulary = new Set([...local, ...dialogue, ...answers].flatMap((line) => spokenWords(line.ml)));
-  const driverExamples = isAuto ? [...targets, ...earlier.filter((line) => line.id === '3.6' || line.kind === 'say')] : [];
+  const twist = isAuto ? rideTwists.get(request.twist) : undefined;
+  const twistHints = (twist?.hints ?? []).map(course.lineById);
+  const onTheWay = twist?.when === 'ride' ? course.lineById(twist.line) : null;
+  // "I'm from Mumbai" has nothing to do with the ride, unless he has just asked.
+  const sideTalk = onTheWay && request.log.findLast((past) => !past.isLearner)?.text === onTheWay.ml ? onTheWay : null;
+  const driverExamples: Choice[] = isAuto ? [...new Set([...targets, ...twistHints, ...earlier.filter((line) => line.id === '3.6' || line.kind === 'say')])] : [];
+  const customerLines: Choice[] = tea ? [...tea.turns.map(({ hint }, index) => ({ ...plainLine(hint), id: `tea ${index + 1}` })), ...review] : [];
   const step = lessonStep(dialogue, request);
   const partners = onceEach([...local, ...dialogue.filter((line) => line.who === 'them')]);
   const question = talkPrompt(course, {
     ...scene, twist: request.twist, log: request.log, learnerLine: request.learnerLine,
     stage: request.stage, turnsLeft: request.turnsLeft, level: request.level,
     styleLines: [], stiffLines: [], knownWords: [], missedWords: request.missedWords, lastOpenings: request.lastOpenings,
+    nudges: sideTalk ? ['side_talk'] : [],
   }, {
     dialogue: dialogue.map((line) => `${line.who === 'them' ? 'You' : 'Learner'}: ${describe(line)}`),
     nextPair: step ? [describe(step.reply), describe(step.hint)] : [],
     targets: targets.map(describe), review: review.map(describe), local: local.map(describe),
     learner: current.filter((line) => !targets.some((target) => target.ml === line.ml)).map(describe),
-    driverExamples: driverExamples.map((line) => `${line.id} - ${describe(line)}`),
+    driverExamples: driverExamples.map(withNumber), customerLines: customerLines.map(withNumber),
     turnsNeeded: hasMore ? plannedTurns - exchanges : 0,
-    isTea: tea !== null, isAuto: useDriverMoves && isAuto,
+    pending: sideTalk ? describe(sideTalk) : '', isTea: tea !== null, isAuto: useDriverMoves && isAuto,
   });
-  return { question, lesson, answers, vocabulary, step, hasMore, partners, goal: scene.goal, tea };
+  return { question, lesson, choices: [...driverExamples, ...customerLines], answers, vocabulary, step, hasMore, partners, goal: scene.goal, tea };
 }
 type Facts = ReturnType<typeof guidedQuestion>;
 
-function readDriver(value: unknown) {
+/** The course line that says what the learner said. Only lines we gave the AI count. */
+const sameInCourse = (choices: Choice[], means: unknown): Line | null => {
+  const line = choices.find((one) => one.id === means);
+  return line ? plainLine(line) : null;
+};
+/** Which line was it, and did it belong here? */
+const judged = (value: Record<string, unknown>): Verdict | undefined => {
+  const verdict = readVerdict(value);
+  return value.move === 'elsewhere' && verdict !== 'english' ? 'off_topic' : verdict;
+};
+
+function readDriver(value: unknown, choices: Choice[]) {
   if (!isRecord(value)) return null;
   if (value.blocked === true) return { isBlocked: true } as const;
-  const verdict = verdicts.find((one) => one === value.verdict);
+  const verdict = judged(value);
   const move = driverMoves.find((one) => one === value.move);
   if (typeof value.station !== 'boolean' || !move || !verdict) return null;
-  return { isBlocked: false, station: value.station, move, verdict } as const;
+  return { isBlocked: false, station: value.station, move, verdict, better: sameInCourse(choices, value.means) } as const;
 }
 
 /** Only the driver speaks from the script. The AI decides what the passenger meant. */
-async function driverTurn({ lineById }: Course, request: TalkRequest, { question, lesson }: Facts, allowance: Allowance): Promise<Turn> {
+async function driverTurn(course: Course, request: TalkRequest, { question, lesson, choices }: Facts, allowance: Allowance): Promise<Turn> {
   const [destination, station, fare, bargain, agreement] = lesson.conversation;
   if (!destination || !station || !fare || !bargain || !agreement) throw new Error('The auto dialogue is incomplete');
-  const opening = { verdict: 'none' as const, station: false, move: 'other' as const, isBlocked: false as const };
-  const decision = request.learnerLine === null ? opening : await think({ name: 'talk', ...question, shape: driverShape, temperature: 0 }, readDriver, allowance);
+  const { lineById } = course;
+  const opening = { verdict: 'none' as const, station: false, move: 'other' as const, better: null, isBlocked: false as const };
+  const decision = request.learnerLine === null ? opening : await think({ name: 'talk', ...question, shape: driverShape(course), temperature: 0 }, (value) => readDriver(value, choices), allowance);
   if (decision.isBlocked) return decision;
 
-  const { move, verdict } = decision;
+  const { move, verdict, better } = decision;
   if (move === 'repeat') return 'lost';
   const known = new Set(request.knownLines);
   const learned = (id: string) => (known.has(id) ? [lineById(id)] : []);
@@ -126,34 +151,48 @@ async function driverTurn({ lineById }: Course, request: TalkRequest, { question
   // Recover the step from the driver's own lines. Retries replay the same step.
   const spoken = new Set(request.log.filter((line) => !line.isLearner).map((line) => line.text));
   const said = (line: Line) => spoken.has(line.ml);
+  const timesSaid = (line: Line) => request.log.filter((past) => !past.isLearner && past.text === line.ml).length;
+  const twist = rideTwists.get(request.twist);
+  // Nothing they said moves the ride on, so the driver waits for an answer.
+  const isWaiting = move === 'elsewhere' || verdict === 'unclear';
   const say = (reply: Line, hints: Line[], cue: string, isGoalReached = false): Turn => {
     const suggestions = isGoalReached ? [] : onceEach(hints).slice(0, 3);
-    const isWeak = verdict !== 'natural' && verdict !== 'none';
     const answer = fairVerdict<ReplyAnswer>({
-      isBlocked: false, help: null, verdict, better: isWeak ? suggestions[0] ?? null : null,
-      reply: plainLine(reply), cue, words: [], newWord: null, isGoalReached, suggestions,
+      isBlocked: false, help: null, verdict, better,
+      reply: plainLine(reply), cue: move === 'elsewhere' ? `That isn't about your ride. ${cue}` : cue, words: [], newWord: null, isGoalReached, suggestions,
     }, request.learnerLine);
     return needsHelp(answer, request) ?? answer;
   };
-  const finish = () => say(learned('1.4')[0] ?? emptyLine, [], '', true);
+  const finish = () => say(lineById('1.4'), [], '', true);
+  const surprise = (one: NonNullable<typeof twist>) => say(lineById(one.line), [...one.hints.map(lineById), ...(one.when === 'bargain' ? learned('3.6') : [])], one.cue);
   const quote = () => say(fare, [tooMuch, ...learned('3.6'), ...learned('2.2'), reduce, bargain], 'The driver wants ₹150. Your limit is ₹120.');
   const agreed = () => say(agreement, [left, ...learned('1.4'), ...learned('1.1')], 'You are on the way. A left turn leads to the station.');
   const arrive = () => say(left, [stop], 'The driver repeats your direction. The station is just ahead.');
   const pay = () => say(fareDue, [...learned('3.3'), ...learned('1.5'), ...learned('1.4')], 'The auto has stopped. Time to pay the agreed fare.');
   const payCash = () => say(change, [...learned('3.4'), ...learned('1.1'), ...learned('1.2')], 'The driver asks about cash.');
 
+  if (twist?.when === 'pay' && said(change)) return isWaiting ? surprise(twist) : finish();
   if (said(change)) return move === 'no_change' || move === 'paid' ? finish() : payCash();
   if (said(fareDue)) {
     if (move === 'digital' && known.has('3.7') && known.has('3.4')) return payCash();
     return move === 'paid' || move === 'digital' || move === 'no_change' ? finish() : pay();
   }
   if (said(agreement)) {
+    if (move === 'stop' && twist?.when === 'pay') return surprise(twist);
     if (move === 'stop') return known.has('3.6') && (known.has('3.3') || known.has('1.5') || known.has('1.4')) ? pay() : finish();
+    if (twist?.then) {
+      const [happened, after] = [said(lineById(twist.line)), lineById(twist.then.line)];
+      // "Okay, thanks" when they are there is as good as "stop here".
+      if (said(after) && move === 'paid') return finish();
+      if (said(after) || (happened && !isWaiting)) return say(after, [stop], twist.then.cue);
+      if (happened || !isWaiting) return surprise(twist);
+    }
     if (move === 'left' || said(left)) return arrive();
     if (move === 'paid') return say(getIn, [left], 'The ride begins. The station is to the left.');
     return agreed();
   }
   if (said(fare) || said(getIn) || decision.station) {
+    if (twist?.when === 'bargain' && timesSaid(fare) === 1 && (move === 'lower' || move === 'objection')) return surprise(twist);
     if (move === 'lower') return agreed();
     if (move === 'objection') return say(fare, [reduce, ...learned('3.6'), bargain], 'The driver holds his price. Ask for a lower fare.');
     if (!said(fare) && known.has('3.1') && move !== 'price') {
@@ -164,23 +203,24 @@ async function driverTurn({ lineById }: Course, request: TalkRequest, { question
   return say(destination, [station], 'You need a ride to the station.');
 }
 
-function readOrder(value: unknown) {
+function readOrder(value: unknown, choices: Choice[]) {
   if (!isRecord(value)) return null;
   if (value.blocked === true) return { isBlocked: true } as const;
-  const verdict = verdicts.find((one) => one === value.verdict);
+  const verdict = judged(value);
   const item = orderItems.find((one) => one === value.item);
   const detail = orderDetails.find((one) => one === value.detail);
   const move = orderMoves.find((one) => one === value.move);
   if (!verdict || !item || !detail || !move) return null;
-  return { isBlocked: false, item, detail, move, verdict } as const;
+  return { isBlocked: false, item, detail, move, verdict, better: sameInCourse(choices, value.means) } as const;
 }
 
 /** The AI interprets speech. The server chooses the stall owner's line and checks the order. */
-async function teaTurn({ lineById }: Course, request: TalkRequest, question: Question, tea: NonNullable<Facts['tea']>, allowance: Allowance): Promise<Turn> {
-  const opening = { isBlocked: false, verdict: 'none', item: 'none', detail: 'none', move: 'other' } as const;
-  const decision = request.learnerLine === null ? opening : await think({ name: 'talk', ...question, shape: orderShape, temperature: 0 }, readOrder, allowance);
+async function teaTurn(course: Course, request: TalkRequest, { question, choices }: Facts, tea: NonNullable<Facts['tea']>, allowance: Allowance): Promise<Turn> {
+  const { lineById } = course;
+  const opening = { isBlocked: false, verdict: 'none', item: 'none', detail: 'none', move: 'other', better: null } as const;
+  const decision = request.learnerLine === null ? opening : await think({ name: 'talk', ...question, shape: orderShape(course), temperature: 0 }, (value) => readOrder(value, choices), allowance);
   if (decision.isBlocked) return decision;
-  const { item, detail, move, verdict } = decision;
+  const { item, detail, move, verdict, better } = decision;
   if (move === 'repeat') return 'lost';
   const [order, sugar, who, snacks] = tea.turns;
   if (!order || !sugar || !who || !snacks) throw new Error('Incomplete tea dialogue');
@@ -188,7 +228,7 @@ async function teaTurn({ lineById }: Course, request: TalkRequest, question: Que
   const learned = (id: string) => (request.knownLines.includes(id) ? [lineById(id)] : []);
   const say = (reply: Line, hints: Line[], cue: string, isGoalReached = false): Turn => {
     const answer = fairVerdict<ReplyAnswer>({
-      isBlocked: false, help: null, verdict, better: null, reply: plainLine(reply), cue, words: [], newWord: null,
+      isBlocked: false, help: null, verdict, better, reply: plainLine(reply), cue: move === 'elsewhere' ? `That isn't about your order. ${cue}` : cue, words: [], newWord: null,
       isGoalReached, suggestions: isGoalReached ? [] : onceEach(hints).slice(0, 3),
     }, request.learnerLine);
     return needsHelp(answer, request) ?? answer;
@@ -251,7 +291,7 @@ async function lessonTurn(course: Course, request: TalkRequest, facts: Facts, al
     const echoes = suggestions.some((line) => line.ml === result.reply.ml);
     const isWrongRole = !partnerLines.has(result.reply.ml) && (echoes || (result.reply.ml.includes('?') && taught.has(result.reply.ml)));
     return {
-      ...result, better: (result.better && taught.get(result.better.ml)) ?? null, newWord: null,
+      ...result, better: result.better && (taught.get(result.better.ml) ?? result.better), newWord: null,
       suggestions: isWrongRole && !isGoalReached ? [] : suggestions, isGoalReached,
     };
   };
@@ -292,6 +332,6 @@ async function lessonTurn(course: Course, request: TalkRequest, facts: Facts, al
 
 export async function guidedTurn(course: Course, request: TalkRequest, scene: Scene, allowance: Allowance): Promise<Turn> {
   const facts = guidedQuestion(course, request, scene, true);
-  if (facts.tea) return teaTurn(course, request, facts.question, facts.tea, allowance);
+  if (facts.tea) return teaTurn(course, request, facts, facts.tea, allowance);
   return scene.id === 'auto' ? driverTurn(course, request, facts, allowance) : lessonTurn(course, request, facts, allowance);
 }

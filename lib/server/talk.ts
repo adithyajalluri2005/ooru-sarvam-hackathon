@@ -1,9 +1,10 @@
 // The brain: one turn of a call, a typed situation turned into a scene, and the lesson mic check.
 import { isGuidedCall, sceneFromOwn, type Course, type CourseLine, type Line, type OwnScene, type Scene } from '../course.ts';
-import { talkRules } from '../settings.ts';
+import { ownCall, talkRules } from '../settings.ts';
 import { likeness } from '../similar.ts';
 import type { CheckAnswer, HelpAnswer, ReplyAnswer, SceneAnswer, TalkAnswer, TalkRequest } from '../talkTypes.ts';
 import { fairVerdict, isNearlySame, isRecord, readTalk, shapeOf, talkShape, text, words, type Judged } from './answers.ts';
+import { settled, soundsLikeABook } from './bookish.ts';
 import { newAllowance, think, type Allowance } from './gemini.ts';
 import { guidedQuestion, guidedTurn, needsHelp, type Turn } from './guidedCalls.ts';
 import { askAgain, checkPrompt, explainPrompt, scenePrompt, talkPrompt, type AgainReason, type Question } from './prompt.ts';
@@ -109,6 +110,13 @@ function courseLine(lines: CourseLine[], request: TalkRequest): Line | null {
   return found && { ml: found.ml, ro: found.ro, en: found.en };
 }
 
+/** Their own situation is worth practising only if the other person doesn't hand them the goal. */
+function nudgesFor({ scene, stage, log }: TalkRequest): string[] {
+  if (scene.kind !== 'own' || stage !== 'middle') return [];
+  const turn = log.filter((line) => line.isLearner).length + 1;
+  return [...(turn <= ownCall.turnsHoldingBack ? ['hold_back'] : []), ...(turn === ownCall.twistOnTurn ? ['bring_twist'] : [])];
+}
+
 function openQuestion(course: Course, request: TalkRequest, scene: Scene) {
   const lines = course.modulesFor(scene.id).flatMap((one) => one.lines);
   // What the learner has done comes first, newest first. The rest of the stage fills what's left.
@@ -120,7 +128,7 @@ function openQuestion(course: Course, request: TalkRequest, scene: Scene) {
     styleLines: lines.filter((_, index) => index % styleStep === 0).map((line) => line.ml),
     stiffLines: lines.flatMap((line) => (line.textbook && line.textbook.ml !== line.ml ? [line.textbook.ml] : [])),
     knownWords: [...new Set(known.map((line) => line.ml))].slice(0, talkRules.mostKnownLines),
-    missedWords: request.missedWords, lastOpenings: request.lastOpenings,
+    missedWords: request.missedWords, lastOpenings: request.lastOpenings, nudges: nudgesFor(request),
   });
   return { question, lines };
 }
@@ -164,6 +172,11 @@ export function questionFor(course: Course, request: TalkRequest): Question {
 }
 
 export async function talk(course: Course, request: TalkRequest): Promise<TalkAnswer> {
+  const [answer, bookish] = await Promise.all([answerTo(course, request), soundsLikeABook(course, request.learnerLine)]);
+  return answer.isBlocked || answer.help ? answer : settled(answer, request, bookish);
+}
+
+async function answerTo(course: Course, request: TalkRequest): Promise<TalkAnswer> {
   const scene = sceneOf(course, request);
   const allowance = newAllowance();
   if (request.learnerLine !== null && (request.helpTalk || isAskingForHelp(course, request.learnerLine))) {

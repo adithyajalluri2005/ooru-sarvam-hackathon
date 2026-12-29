@@ -40,6 +40,11 @@ Nobody builds on these until both have said yes. Then move the row up, with both
 | 14 | Five languages instead of one? | yes, with the four new ones marked beta. **Aakash: yes** | it was "later" in the PRD. Changes `AGENTS.md`: the first lines, and section 5, which says the course lives only in `course/malayalam.json` and names Manglish and Malayalam script |
 | 15 | When does a conversation in Talk open, now that a module has six lessons? | after the first three. **Aakash: approved in the plan** | nothing that was open closes again |
 | 16 | Which voices for the new languages? | one woman and one man made for each, listed in `lib/settings.ts`. **Aakash: "use your picks"** | nobody has compared them by ear yet |
+| 17 | May each turn ask Sarvam Prism one more small question, and may a slow request be sent twice? | yes. **Aakash: approved in the plan** | it triples the textbook lines noticed, and nobody waits 20 seconds. Changes the call budget in `docs/RULES.md` section 2, which has no row for either |
+| 18 | Is a good line at the wrong moment its own result? | yes, "Good line, wrong moment", worth 0. **Aakash: approved in the plan** | asking an auto driver for a toilet was praised |
+| 19 | Is the auto ride open from the start? | yes. **Aakash: approved in the plan** | a new visitor met five locked cards |
+| 20 | Can someone type a situation on the first page and start without checking the scene? | yes. "Change the scene" is still there. **Aakash: approved in the plan** | the best part was three screens away |
+| 21 | One friendly surprise per auto ride? | yes, with lines from the course only. Two of the old twists, lunch and the broken meter, are replaced. **Aakash: approved in the plan** | every ride went the same way |
 
 ## What we kept from the Tamil prototype
 

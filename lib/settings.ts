@@ -8,6 +8,8 @@ export const models = {
   sarvamTalk: 'sarvam-105b-conversations',
   gemini: 'gemini-3.8-flash',
   geminiBackup: 'gemini-3.5-flash-lite',
+  /** Answers one small question about the learner's line. See lib/server/bookish.ts. */
+  sounds: 'sarvam-prism',
   hearing: 'saaras:v4',
   voice: 'bulbul:v4-flash',
 } as const;
@@ -26,7 +28,7 @@ export const slowReplay = 0.7;
 export const patience = {
   start: 100,
   max: 100,
-  change: { natural: 15, too_long: -10, too_short: -10, silent: -15, textbook: -25, unclear: -30, english: -40 },
+  change: { natural: 15, off_topic: 0, too_long: -10, too_short: -10, silent: -15, textbook: -25, unclear: -30, english: -40 },
 } as const;
 
 export const call = {
@@ -41,6 +43,9 @@ export const call = {
   linesInReport: 60,
 } as const;
 
+/** Calls in Talk that are open from the start, so a new visitor can try one. The others open through lessons. */
+export const openToEveryone: readonly string[] = ['auto'];
+
 /** What the server allows in a reply. */
 export const talkRules = {
   /** More untaught words than this in one line, and the AI is asked for an easier one. */
@@ -48,6 +53,13 @@ export const talkRules = {
   /** The longest stage has 144 lines. The learner's own lines are sent first. */
   mostKnownLines: 80,
 } as const;
+
+/** How sure Prism must be that a line sounds written. docs/API.md has the numbers behind it.
+ *  Below `notABook` it overrules the other AI. */
+export const hearingBook = { leastSure: 0.7, notABook: 0.4 } as const;
+
+/** In the learner's own situation: how many turns the person holds back, and when their news comes in. */
+export const ownCall = { turnsHoldingBack: 3, twistOnTurn: 2 } as const;
 
 export const mic = {
   checkEveryMs: 50,
@@ -65,7 +77,12 @@ export const mic = {
   silenceMs: 8_000,
 } as const;
 
-export const timeouts = { hearMs: 12_000, thinkMs: 9_000, speakMs: 12_000, turnMs: 20_000, reportMs: 15_000, browserMs: 28_000 } as const;
+/** Halfway through its time, a slow answer gets company: the backup AI is asked too, and hearing or speaking is sent once more. */
+export const timeouts = {
+  hearMs: 10_000, thinkMs: 9_000, speakMs: 10_000, soundsMs: 2_000, turnMs: 13_000, reportMs: 15_000,
+  /** How long the browser waits before it shows "Try again". A report may take longer than a turn. */
+  browserMs: 15_000, browserReportMs: 28_000,
+} as const;
 
 export const inputLimits = {
   soundBytes: 2_000_000,

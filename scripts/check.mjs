@@ -96,7 +96,7 @@ function checkCourse(course, name) {
 }
 
 function checkPrompt() {
-  const known = new Set(['choices_local', 'choices_learner', 'pending', 'driver_examples', 'targets', 'review', 'turns_needed', 'dialogue', 'next_pair', 'local', 'learner', 'suggestion_rule', 'completion_rule', 'time', 'about_to_say', 'new_words', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
+  const known = new Set(['choices_local', 'choices_learner', 'pending', 'driver_examples', 'customer_lines', 'targets', 'review', 'turns_needed', 'dialogue', 'next_pair', 'local', 'learner', 'suggestion_rule', 'completion_rule', 'time', 'about_to_say', 'new_words', 'person', 'place', 'goal', 'others', 'twist', 'practice', 'tone', 'style_lines', 'stiff_lines', 'known_words',
     'missed_words', 'already_said', 'last_openings', 'turns_left', 'stage', 'level']);
   const [sent] = read('prompts/ooru-prompt.md').replaceAll('\r\n', '\n').split('=== NOTES ===');
   for (const part of ['VOICE', 'CALL', 'LESSON', 'LOST', 'RECOVER', 'TEA', 'ORDER', 'AUTO', 'JUDGE', 'ANSWER', 'SCENE', 'CHECK', 'REPORT', 'EXPLAIN', 'FILLINGS']) if (!sent.includes(`=== ${part} ===`)) fail('Prompt', `the ${part} part is missing`);

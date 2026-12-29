@@ -200,7 +200,7 @@ export class CallSession {
 
   private makeRequest(learnerLine: string | null): TalkRequest {
     const { settings, state } = this;
-    const verdictsSoFar = state.lines.flatMap((line) => (line.verdict ? [line.verdict === 'natural'] : []));
+    const verdictsSoFar = state.lines.flatMap((line) => (line.verdict && line.verdict !== 'off_topic' ? [line.verdict === 'natural'] : []));
     const lastTwoWeak = verdictsSoFar.length > 1 && verdictsSoFar.slice(-2).every((isGood) => !isGood);
     const lastThreeGood = verdictsSoFar.length > 2 && verdictsSoFar.slice(-3).every(Boolean);
     const past = learnerLine === null ? state.lines : state.lines.slice(0, -1);

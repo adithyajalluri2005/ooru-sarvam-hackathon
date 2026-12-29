@@ -4,23 +4,28 @@ import { TopBar } from '@/components/TopBar';
 import type { Scene } from '@/lib/course';
 import { useCourse } from '@/lib/currentCourse';
 
-type Props = { scene: Scene; isHelpOn: boolean; onHelp: (isOn: boolean) => void; onStart: () => void; onBack: () => void };
+type Props = { scene: Scene; isHelpOn: boolean; onHelp: (isOn: boolean) => void; onStart: () => void; onBack: () => void; onChange?: () => void };
 
-export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack }: Props) {
+export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack, onChange }: Props) {
   const { askForHelp, language } = useCourse();
   return (
     <div className="pg">
       <TopBar title={scene.name} onBack={onBack} />
       <div className="g2">
-        <div className="card">
-          <div className="person"><FaceArt face={scene.face} /><div><h2 className="h3">{scene.person}</h2><p className="dim">Where: {scene.place}</p></div></div>
-          <div><p className="dim">Your goal</p><h2>{scene.goal}</h2></div>
-          <div><p className="dim">Who else is here</p><p>{scene.others}</p></div>
+        <div className="stack">
+          <div className="card">
+            <div className="person"><FaceArt face={scene.face} /><div><h2 className="h3">{scene.person}</h2><p className="dim">Where: {scene.place}</p></div></div>
+            <div><p className="dim">Your goal</p><h2>{scene.goal}</h2></div>
+            <div><p className="dim">Who else is here</p><p>{scene.others}</p></div>
+            {onChange ? <button className="link start" onClick={onChange}>Change the scene</button> : null}
+          </div>
+          <button className="btn wide" onClick={onStart}>Start the call</button>
+          <PrivacyNote />
         </div>
         <div className="stack roomy">
           {scene.isPractice ? <p>A three-minute chat that leans on the words from your lessons. There&apos;s no patience meter, so take your time.</p> : (
             <div className="stack">
-              {scene.id !== 'own' ? <p>Try phrases from this module and earlier lessons in the same conversation.</p> : null}
+              {scene.id !== 'own' ? <p>Use phrases from your lessons. None yet? <b>I&apos;m stuck</b> also shows lines you could say.</p> : null}
               <h3>Help</h3>
               <div className="seg" role="group" aria-label="Help">
                 <button aria-pressed={isHelpOn} onClick={() => onHelp(true)}>Help on</button>
@@ -31,8 +36,6 @@ export function CallSetup({ scene, isHelpOn, onHelp, onStart, onBack }: Props) {
           )}
           <p>Lost? Tap <b>I&apos;m stuck</b> to see what they said word by word, or just say <b>{askForHelp.ro}</b> (<span lang={language.code}>{askForHelp.ml}</span>) and they&apos;ll explain. It never costs patience.</p>
           <p>You talk, they talk back. Your browser will ask to use your mic. Without one, you tap the line you&apos;d say.</p>
-          <PrivacyNote />
-          <button className="btn" onClick={onStart}>Start the call</button>
         </div>
       </div>
     </div>

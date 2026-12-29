@@ -72,6 +72,8 @@ export type TalkFacts = {
   stage: CallStage; turnsLeft: number; level: 'easy' | 'normal' | 'quick';
   /** Null when the AI opens the call. */
   learnerLine: string | null;
+  /** Extra fillings for this turn only, such as "hold_back". */
+  nudges?: string[];
 };
 export type Question = { system: string; user: string };
 
@@ -86,9 +88,12 @@ type Lesson = {
   turnsNeeded: number;
   local: string[];
   learner: string[];
+  customerLines: string[];
   isTea: boolean;
   isAuto: boolean;
   driverExamples: string[];
+  /** The driver's last line, when it was about something else than the ride. */
+  pending: string;
 };
 
 export function talkPrompt(course: Course, facts: TalkFacts, lesson?: Lesson): Question {
@@ -118,7 +123,9 @@ export function talkPrompt(course: Course, facts: TalkFacts, lesson?: Lesson): Q
     blanks.next_pair = lesson.nextPair.length ? bullets(lesson.nextPair) : filling('dialogue_end');
     blanks.local = bullets(lesson.local);
     blanks.learner = bullets(lesson.learner);
+    blanks.customer_lines = bullets(lesson.customerLines);
     blanks.driver_examples = bullets(lesson.driverExamples);
+    blanks.pending = lesson.pending;
   }
   const system = render(course, instructions, blanks);
   const past = facts.log.slice(-call.linesOfMemory).map((line) => `${line.isLearner ? 'Learner' : 'You'}: ${plain(line.text, 200)}`).join('\n');
@@ -130,7 +137,7 @@ export function talkPrompt(course: Course, facts: TalkFacts, lesson?: Lesson): Q
     if (lesson.isAuto) ask = 'driver';
     if (lesson.isTea) ask = 'order';
   }
-  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${render(course, filling(`ask_${ask}`), blanks)}` };
+  return { system, user: `THE CALL SO FAR\n${past || '(nothing yet)'}\n\n${said}${[`ask_${ask}`, ...(facts.nudges ?? [])].map((name) => render(course, filling(name), blanks)).join('\n')}` };
 }
 
 export type AgainReason = 'dead_end' | 'repeat' | 'new_words' | 'no_goodbye' | 'off_course';
@@ -158,6 +165,12 @@ export function explainPrompt(course: Course, { line, meaning, before, couldSay,
     user: `THE TALK JUST BEFORE IT\n${before.map((one) => plain(one, 200)).join('\n') || '(nothing)'}\n\nTHE LINE THEY DIDN'T FOLLOW\n${plain(line, 200)}\n${meaning ? `It means: ${plain(meaning, 300)}\n` : ''}\nREPLIES THAT FIT IT\n${couldSay.map((one) => `${plain(one.ml, 200)}: ${plain(one.en, 200)}`).join('\n') || '(none listed)'}\n\nYOUR HELP SO FAR\n${soFar || '(nothing yet, so this is the first time)'}\n\nTHE LEARNER JUST SAID\n<learner>${plain(learnerLine, 300)}</learner>`,
   };
 }
+
+export type SoundsQuestion = { line: string; question: string; everyday: string; written: string };
+export const soundsPrompt = (course: Course, line: string): SoundsQuestion => {
+  const [question = '', everyday = '', written = ''] = ['question', 'everyday', 'written'].map((name) => render(course, filling(`sounds_${name}`)));
+  return { line: plain(line, 300), question, everyday, written };
+};
 
 export const scenePrompt = (course: Course, situation: string): Question => ({ system: render(course, part('SCENE')), user: `<situation>${plain(situation, 400)}</situation>` });
 

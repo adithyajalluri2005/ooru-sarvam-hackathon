@@ -8,10 +8,11 @@ export const text = { type: 'string' };
 export const shapeOf = (properties: Record<string, object>) => ({ type: 'object', properties, required: Object.keys(properties) });
 export const verdictShape = { type: 'string', enum: verdicts };
 const lineShape = shapeOf({ ml: text, ro: text, en: text });
+export const languageShape = (name: string) => ({ type: 'string', enum: [name.toLowerCase(), 'mixed', 'english', 'none'] });
 export const talkShape = ({ language }: Course) => shapeOf({
-  // The first three come first on purpose: naming them makes the AI look at the learner's line before it judges.
-  language: { type: 'string', enum: [language.name.toLowerCase(), 'mixed', 'english', 'none'] }, book_words: text, confused: { type: 'boolean' },
-  verdict: verdictShape, better: lineShape, reply: lineShape, words: { type: 'array', items: lineShape }, new_word: lineShape,
+  // The first few come first on purpose: naming them makes the AI look at the learner's line before it judges.
+  language: languageShape(language.name), book_words: text, they_meant: text, better: lineShape, confused: { type: 'boolean' },
+  verdict: verdictShape, reply: lineShape, words: { type: 'array', items: lineShape }, new_word: lineShape,
   suggestions: { type: 'array', items: lineShape }, done: { type: 'boolean' }, blocked: { type: 'boolean' },
 });
 
@@ -40,8 +41,20 @@ function readLine(course: Course, value: unknown): Line | null {
 const readLines = (course: Course, value: unknown) => (Array.isArray(value) ? value : []).map((one) => readLine(course, one)).filter((line): line is Line => line !== null);
 
 export type Blocked = { isBlocked: true };
-/** What the AI answered, plus whether it thinks the learner is lost. */
+/** What the AI answered, plus whether it thinks the learner is lost. `better` is still there for every line: settled() decides whether it's shown. */
 export type Judged = Blocked | (ReplyAnswer & { isConfused: boolean });
+
+/** "I came from Mumbai" once became "You came from Mumbai", and "it wasn't" became "wasn't it?". Such a correction is no use. */
+const saysYou = (english: string) => /\byou(r|rs)?\b/i.test(english);
+const isAsking = (english: string) => english.trim().endsWith('?');
+const aboutTheSame = (better: Line | null, meant: string) =>
+  (better && meant && ((saysYou(better.en) && !saysYou(meant)) || (isAsking(better.en) && !isAsking(meant))) ? null : better);
+
+/** The AI sometimes names the language as English and then calls the line natural anyway. */
+export function readVerdict({ verdict, language }: Record<string, unknown>): (typeof verdicts)[number] | undefined {
+  const named = verdicts.find((one) => one === verdict);
+  return named === 'natural' && language === 'english' ? 'english' : named;
+}
 
 export function readTalk(course: Course, value: unknown): Judged | null {
   if (!isRecord(value)) return null;
@@ -50,13 +63,10 @@ export function readTalk(course: Course, value: unknown): Judged | null {
   const isConfused = value.confused === true;
   const newWord = readLine(course, value.new_word);
   // Asking for help is never a mistake, whatever language it was in.
-  const named = verdicts.find((one) => one === value.verdict);
-  // The AI sometimes names the language as English and then calls the line natural anyway.
-  const verdict = isConfused ? 'none' : named === 'natural' && value.language === 'english' ? 'english' : named;
-  const isNatural = verdict === 'natural' || verdict === 'none';
+  const verdict = isConfused ? 'none' : readVerdict(value);
   if (!reply || !verdict || !Array.isArray(value.suggestions)) return null;
   return {
-    isBlocked: false, help: null, verdict, isConfused, better: isNatural ? null : readLine(course, value.better), reply,
+    isBlocked: false, help: null, verdict, isConfused, better: aboutTheSame(readLine(course, value.better), words(value.they_meant, 260)), reply,
     words: readLines(course, value.words).filter((line) => line.en !== '').slice(0, 20),
     newWord: newWord && newWord.ml.split(' ').length < 3 ? newWord : null,
     suggestions: readLines(course, value.suggestions).slice(0, 3), isGoalReached: value.done === true,
@@ -68,7 +78,7 @@ export function fairVerdict<Answer extends Blocked | (ReplyAnswer & { isConfused
   if (answer.isBlocked || answer.isConfused || learnerLine === null) return answer;
   if (answer.verdict === 'none') return { ...answer, verdict: 'unclear' };
   const isOneWord = learnerLine.trim().split(/\s+/).length === 1;
-  return answer.verdict === 'english' && isOneWord ? { ...answer, verdict: 'natural', better: null } : answer;
+  return answer.verdict === 'english' && isOneWord ? { ...answer, verdict: 'natural' } : answer;
 }
 
 const nearlyTheSame = 0.85;

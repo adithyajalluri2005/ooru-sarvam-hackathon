@@ -99,6 +99,19 @@ kbd{font:600 14px "Anek Malayalam",sans-serif;border:2px solid var(--line);borde
 .lp button{background:#fff;border-radius:22px;padding:10px 20px;min-height:62px;text-align:start;border:3px solid #fff;font-size:15px}
 .lp button b{display:block;font-size:21px}
 .lp .on{border-color:var(--pink)}
+/* The box is always light, because the page behind it is always yellow. */
+.lg .try{background:#fff;color:#33102d;border-radius:28px;padding:18px 20px;display:grid;gap:8px;color-scheme:light;position:relative;z-index:1}
+.lg .rt{display:grid;gap:22px;align-self:end}
+.lg .rt .try{margin-inline-end:clamp(16px,5vw,72px);justify-self:end;width:min(100%,520px)}
+.lg .try p{font-size:16px;max-width:none}
+.lg .try textarea{height:54px;resize:none}
+.lg .try .chips button{font-size:15px;padding:4px 14px}
+.versus{background:var(--bg);color:var(--ink);padding:clamp(32px,6vw,72px) clamp(16px,5vw,72px);display:grid;gap:20px}
+.versus>h2{font-size:clamp(26px,3vw,36px)}
+.versus .g2{align-items:stretch}
+.versus .spk{justify-content:start}
+.versus .book b{color:var(--dim)}
+.versus .street{border-color:var(--pink)}
 .lp button:disabled{background:rgb(255 255 255/.4);border-color:transparent;cursor:default;color:var(--plum)}
 
 /* voice call */
@@ -237,6 +250,8 @@ a.card:hover{border-color:var(--pink)}
 .note{flex:1 1 260px;font-size:16px}
 .big-text{font-size:19px}
 .link{text-decoration:underline;font-weight:600}
+button.link.start{justify-self:start;min-height:44px;padding:0}
+.btn.wide{width:100%}
 .flat{border-radius:0}
 .share.bare{padding-top:0}
 .land .btn.plain{background:#fff;color:var(--plum)}
@@ -301,3 +316,17 @@ a.card:hover{border-color:var(--pink)}
 /* Six lessons fit on one row: the first conversation is after the third, the second after the sixth. */
 .mod .pips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .mod .pips a{min-width:0;padding:0}
+/* On a phone the box comes right after the language, before the other two buttons. */
+@media(max-width:760px){
+  .lg{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding-inline:16px}
+  .lg .tx,.lg .rt{display:contents}
+  .lg .rt .try{order:1;margin:0;width:auto;justify-self:stretch}
+  .lg .acts{order:2}
+  .lg svg{order:3;width:calc(100% + 32px);margin-inline:-16px}
+  .land>header{padding-block:14px 8px}
+  .lg p{font-size:18px}
+  .lp{gap:8px}
+  .lp button{min-height:52px;padding:4px 12px;border-radius:18px;font-size:14px}
+  .lp button b{font-size:18px}
+  .lp .beta{margin-inline-start:4px;padding:0 6px}
+}

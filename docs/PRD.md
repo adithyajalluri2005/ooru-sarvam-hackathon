@@ -78,6 +78,8 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | ID | What it does |
 | --- | --- |
 | S1 | Landing page, then "complete beginner" or "I learnt it from books". No sign-up |
+| S3 | "Try it now" on the landing page: type a situation, see who you'll meet and your goal, start |
+| S4 | The same line from a book and from the street, side by side on the landing page |
 | L1 | New line card in Manglish and Malayalam, with the book version in small, and a speaker at normal and slow speed |
 | L2 | "Say it, if you like": optional mic practice. It says what it heard, and never blocks |
 | L3 | The tap exercises in the table above. A missed one comes back at the end of the lesson |
@@ -85,7 +87,7 @@ A wrong tap shows what fits, and the question comes back at the end of the lesso
 | L5 | A practice call at the end of each stage, after modules 6, 13, 20, 29 and 35 |
 | T1 | A live voice call. The AI speaks first, you answer out loud, it hears when you've finished |
 | T2 | Assignments with a fixed scene and a new talk each time |
-| T3 | Your own situation: type it, check the scene the AI made, start |
+| T3 | Your own situation: type it, see the scene the AI made, start. Changing the scene is optional |
 | T5 | Help off: a patience meter. At zero the local switches to English and the call ends |
 | R1 | Result page: goal reached or not, how long you lasted, up to three better lines |
 | R4 | A short AI report after each call: what went well, what to practise, what to try next, and the full talk in Manglish, Malayalam and English |
@@ -116,7 +118,7 @@ The app fills the browser window. A sidebar holds Learn, Talk, My words and Me. 
 
 | Screen | What's on it |
 | --- | --- |
-| Landing | What DesiLingo is, language choice, start button |
+| Landing | What DesiLingo is, language choice, "Try it now", start with lessons, skip to a conversation, book and street side by side |
 | Level | Beginner or book learner |
 | Learn | Modules grouped by stage, each with six lessons, and one call at the end of the stage. A band at the top continues where you left off |
 | Lesson | One exercise at a time, a progress bar, and a Continue button. Keys 1 to 4 pick, Enter continues |
@@ -141,7 +143,10 @@ Look: marigold yellow, plum and pink, big friendly type. `reference/index.html` 
 - **Any wording that a local would understand counts.** The AI judges the meaning. Code never compares what was said with a stored line.
 - If the mic doesn't work, the learner taps the line they'd say.
 - **The five calls in Talk are guided.** Each has one errand and ends when it's done. The other person says lines from the course, and brings back as many earlier learned phrases as fit. The auto ride goes on after the fare: directions, stopping and, when learned, payment. A short English cue says where things stand.
+- **Each auto ride has one friendly surprise:** the driver says no to the first bargain, has no change, meets traffic, talks about the rain, or asks where you're from. He still says only lines from the course. The cue shows his mood.
+- **A good line at the wrong moment,** such as asking an auto driver for a toilet, earns nothing and costs nothing. The other person asks again.
 - **All other calls are open chats:** the end of a stage, "Skip to a conversation" and the learner's own situation. They run for at least three minutes, then get up to two more turns and a goodbye.
+- **In your own situation the other person holds back.** They never offer what you came for, and they don't say yes the first time. Their news comes on your second turn. Beginner calls stay easy.
 
 ### Patience
 
@@ -150,6 +155,7 @@ It starts at 100, never goes above 100, and applies only when help is off.
 | Verdict | What the learner did | Change |
 | --- | --- | --- |
 | `natural` | Said it like a local | +15 |
+| `off_topic` | A fine line for another moment (code decides this, in the auto ride and the tea stall) | 0 |
 | `too_long` | Kept words people drop, such as *nee* | −10 |
 | `too_short` | Nobody can tell who they mean | −10 |
 | `silent` | Said nothing for 8 seconds (code decides this, not the AI) | −15 |
@@ -159,11 +165,13 @@ It starts at 100, never goes above 100, and applies only when help is off.
 
 English words locals use, such as "station" or "left", cost nothing.
 
+A line counts as `textbook` only when there's a more everyday way to show. "Another way" always says what the learner meant, never what the other person said.
+
 ### Unlocking and learning
 
 - A module is done when its six lessons are finished. Lessons and practice calls are never locked.
-- Each assignment opens after the first three lessons of the module in its `opensAfterModule`. That is what a whole module used to be, so nothing that was open has closed.
-- "Your own situation" is always open.
+- Each other assignment opens after the first three lessons of the module in its `opensAfterModule`. That is what a whole module used to be, so nothing that was open has closed.
+- "Your own situation" and the auto ride are always open, so a new visitor can try both (`openToEveryone` in `lib/settings.ts`).
 - A missed word goes into My words, and leaves after two right answers in a row.
 
 ## How DesiLingo sounds: young, not uncle
