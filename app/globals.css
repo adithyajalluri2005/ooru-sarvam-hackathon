@@ -1,0 +1,340 @@
+/* Fonts live in the repo, so the build needs no internet. Both are under the Open Font License. */
+@font-face{font-family:"Anek Malayalam";font-weight:400 700;font-display:swap;src:url(./fonts/anek-malayalam.woff2) format("woff2");unicode-range:U+0307,U+0323,U+0951-0952,U+0964-0965,U+0D00-0D7F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Anek Malayalam";font-weight:400 700;font-display:swap;src:url(./fonts/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Baloo Chettan 2";font-weight:600 800;font-display:swap;src:url(./fonts/baloo-malayalam.woff2) format("woff2");unicode-range:U+0307,U+0323,U+0951-0952,U+0964-0965,U+0D00-0D7F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Baloo Chettan 2";font-weight:600 800;font-display:swap;src:url(./fonts/baloo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#240a20);--card:light-dark(#fff,#34122e);--soft:light-dark(#fff1c9,#451a3e);--ink:light-dark(#33102d,#fff3dc);--dim:light-dark(#74516d,#d0b0c6);--line:light-dark(#ecd9e4,#5c2f54);--pink:#d81b60;--pinkt:light-dark(#c2185b,#ff86ae);--sky:light-dark(#0b6fa8,#62c1ee);--skyb:light-dark(#dff2fc,#173e55);--sun:#ffc21a;--plum:#33102d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Anek Malayalam",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ml,.big,.logo{font-family:"Baloo Chettan 2","Anek Malayalam",sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,4vw,46px);font-weight:800}
+h2{font-size:26px}
+h3{font-size:21px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.dim{color:var(--dim);font-size:15px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* shell */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.shell.bare{grid-template-columns:minmax(0,1fr)}
+.side{background:var(--sun);color:var(--plum);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:34px;font-weight:800;padding:0 12px 18px}
+.side button{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 14px;border-radius:16px;font-weight:600;font-size:17px;text-align:start}
+.side button svg{width:23px;height:23px;flex:none}
+.side button:hover{background:rgb(255 255 255/.4)}
+.side [aria-current=true]{background:var(--plum)!important;color:#fff}
+.side .lang{margin-top:auto;padding:12px 14px;background:rgb(255 255 255/.45);border-radius:16px;font-size:15px}
+.pg{padding:clamp(24px,4vw,48px) clamp(16px,4vw,56px) 90px;max-width:1180px;margin:auto;width:100%;display:grid;gap:22px;align-content:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stack{display:grid;gap:14px;align-content:start}
+
+/* parts */
+.ic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.top{display:flex;align-items:center;gap:14px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:6px;transition:width .4s}
+.btn{min-height:52px;border-radius:26px;background:var(--pink);color:#fff;font-weight:700;padding:6px 30px;justify-self:start}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opt{display:block;width:100%;text-align:start;padding:14px 18px;border-radius:20px;border:2px solid var(--line);background:var(--card);min-height:62px}
+button.opt:not(:disabled):hover,.card:not(:disabled):hover{border-color:var(--pink)}
+.opt .ml{display:block;font-size:21px;font-weight:700}
+.opt span{display:block;font-size:15px;color:var(--dim)}
+.opt:disabled{cursor:default;color:inherit}
+.opt.ok{border-color:var(--sky);background:var(--skyb)}
+.opt.no{border-color:var(--pink);background:light-dark(#fde3ec,#5a1536)}
+.card{display:grid;gap:12px;align-content:start;text-align:start;background:var(--soft);border:2px solid transparent;border-radius:28px;padding:22px}
+.card:disabled{cursor:default;color:inherit}
+.card:disabled>*{opacity:.6}
+.card .go{color:var(--pinkt);font-weight:700;display:flex;gap:6px;align-items:center;margin-top:auto}
+.go svg{width:18px;height:18px}
+.card .hd{display:flex;justify-content:space-between;align-items:center}
+.card .ic{background:var(--card)}
+.band{background:var(--pink);color:#fff;border-radius:28px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.band .btn{background:var(--sun);color:var(--plum)}
+.spk{display:flex;gap:10px;justify-content:center}
+.spk button{background:var(--sky);color:var(--bg);min-height:48px;border-radius:24px;padding:0 20px;font-weight:700;display:flex;gap:8px;align-items:center}
+.spk button+button{background:var(--skyb);color:var(--sky)}
+.spk svg{width:20px;height:20px}
+@keyframes p{50%{box-shadow:0 0 0 16px rgb(216 27 96/.25)}}
+.msg{border-radius:18px;padding:14px 18px}
+.msg.good{background:var(--skyb)}
+.msg.bad{background:light-dark(#fde3ec,#5a1536)}
+.face{width:64px;height:64px;border-radius:50%;flex:none;background:var(--sun)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:22px;padding:4px}
+.seg button{min-height:46px;border-radius:18px;font-weight:600}
+.seg [aria-pressed=true]{background:var(--card);color:var(--pinkt)}
+.seg button:disabled{opacity:.5}
+label{font-weight:600;display:grid;gap:4px;font-size:15px}
+input,textarea{width:100%;font-size:17px;border:2px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--card);min-height:52px;resize:vertical}
+::placeholder{color:var(--dim);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--line);border-radius:22px;min-height:44px;padding:4px 16px;font-size:16px;text-align:start}
+kbd{font:600 14px "Anek Malayalam",sans-serif;border:2px solid var(--line);border-radius:8px;padding:0 7px}
+
+/* landing */
+.land{background:var(--sun);color:var(--plum);min-height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.land>header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,72px)}
+.land .logo{padding:0}
+.land .lnk{font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;background:var(--plum);color:#fff}
+.lg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}
+.lg .tx{padding:0 0 clamp(40px,9vh,110px) clamp(16px,5vw,72px);display:grid;gap:18px;align-self:center}
+.lg h1{font-size:clamp(42px,5.6vw,76px)}
+.lg p{font-size:20px;max-width:34ch}
+.lg svg{width:100%;display:block;overflow:visible}
+.lg .tx{position:relative;z-index:1}
+.lp{display:flex;flex-wrap:wrap;gap:10px}
+.lp button{background:#fff;border-radius:22px;padding:10px 20px;min-height:62px;text-align:start;border:3px solid #fff;font-size:15px}
+.lp button b{display:block;font-size:21px}
+.lp .on{border-color:var(--pink)}
+/* The box is always light, because the page behind it is always yellow. */
+.lg .try{background:#fff;color:#33102d;border-radius:28px;padding:18px 20px;display:grid;gap:8px;color-scheme:light;position:relative;z-index:1}
+.lg .rt{display:grid;gap:22px;align-self:end}
+.lg .rt .try{margin-inline-end:clamp(16px,5vw,72px);justify-self:end;width:min(100%,520px)}
+.lg .try p{font-size:16px;max-width:none}
+.lg .try textarea{height:54px;resize:none}
+.lg .try .chips button{font-size:15px;padding:4px 14px}
+.versus{background:var(--bg);color:var(--ink);padding:clamp(32px,6vw,72px) clamp(16px,5vw,72px);display:grid;gap:20px}
+.versus>h2{font-size:clamp(26px,3vw,36px)}
+.versus .g2{align-items:stretch}
+.versus .spk{justify-content:start}
+.versus .book b{color:var(--dim)}
+.versus .street{border-color:var(--pink)}
+.lp button:disabled{background:rgb(255 255 255/.4);border-color:transparent;cursor:default;color:var(--plum)}
+
+/* voice call */
+.call{min-height:100vh;min-height:100dvh;background:var(--sun);color:var(--plum);display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(16px,4vw,48px) 24px;gap:14px;text-align:center}
+.call header{display:flex;justify-content:space-between;gap:16px;text-align:start;font-weight:600}
+.call header p{font-size:16px}
+.mood{width:min(210px,38vw);text-align:end}
+.mood .bar{background:rgb(255 255 255/.55);margin-top:5px}
+.who{align-self:center;display:grid;justify-items:center;gap:12px}
+.av{width:clamp(150px,28vh,250px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
+.av .face{width:88%;height:88%}
+.av::before{content:"";position:absolute;inset:0;border-radius:50%}
+.talk .av::before{animation:w 1.3s infinite}
+.listen .av{background:var(--pink)}
+@keyframes w{0%{box-shadow:0 0 0 0 rgb(255 255 255/.8)}100%{box-shadow:0 0 0 46px rgb(255 255 255/0)}}
+.who h1{font-size:34px}
+.stt{font-size:18px;font-weight:600;min-height:26px}
+.cap{max-width:640px;min-height:88px}
+.cap .ml{font-size:clamp(26px,3.4vw,38px);font-weight:700}
+.cap p{font-size:17px}
+.nud{background:#fff;color:#33102d;border-radius:20px;padding:8px 18px;font-size:16px}
+.nud b{color:#c2185b}
+.lines{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:auto}
+.lines button{background:#fff;color:#33102d;border-radius:22px;padding:8px 20px;min-height:56px;font-size:15px}
+.lines b{display:block;font-size:19px}
+.lines button:hover{outline:3px solid var(--pink)}
+.help{background:#fff;color:#33102d;border-radius:28px;padding:16px 22px;max-width:760px;width:100%;margin:auto;display:grid;gap:10px;justify-items:center;text-align:center}
+.help .two b{color:#33102d}
+.help ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:0}
+/* The panel is always light, so its boxes are too. */
+.help li{background:#fff1c9;color:#33102d;border-radius:16px;padding:6px 14px;display:grid;justify-items:center;font-size:15px}
+.help .acts{justify-content:center}
+.lines button:disabled{opacity:.5;cursor:default}
+.stage-call{grid-template-columns:1fr auto;align-items:center}
+.ctl{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);align-items:start}
+.ctl button{display:grid;justify-items:center;gap:5px;font-weight:600;font-size:15px;width:84px}
+.ctl i{width:62px;height:62px;border-radius:50%;background:#fff;color:#33102d;display:grid;place-items:center}
+.ctl svg{width:26px;height:26px}
+.ctl .m i{background:var(--pink);color:#fff}
+.ctl .m.on i{animation:p 1.2s infinite}
+.ctl .e i{background:var(--plum);color:#fff}
+.ctl [aria-pressed=true]:not(.m) i{background:var(--plum);color:#fff}
+details.tr{border:2px solid var(--line);border-radius:20px;padding:12px 18px}
+.tr summary{cursor:pointer;font-weight:600;min-height:32px}
+.tr p{padding:6px 0}
+.share{background:var(--sun);color:var(--plum);border-radius:32px;padding:32px 28px 0;overflow:hidden;font-size:19px}
+.share .big{font-size:clamp(52px,6vw,78px);font-weight:800}
+.share svg{display:block;width:calc(100% + 56px);margin:10px -28px 0}
+.stat .big{font-size:50px;font-weight:800;display:block}
+@media(max-width:1080px){
+  .shell:not(.bare){grid-template-columns:180px minmax(0,1fr)}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+}
+@media(max-width:760px){
+  .shell:not(.bare){display:block}
+  .side{position:fixed;inset:auto 0 0;height:auto;z-index:4;flex-direction:row;padding:6px;justify-content:space-around}
+  .side .logo,.side .lang{display:none}
+  .side button{flex-direction:column;gap:2px;font-size:14px;padding:6px 12px;min-height:56px;justify-content:center}
+  .pg{padding-bottom:150px}
+  .g2,.g3,.g4,.lg{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:1fr 1fr}
+  .lg .tx{padding-inline:16px}
+  .mood{font-size:15px}
+  .ctl button{width:62px;font-size:14px}
+  .ctl i{width:54px;height:54px}
+  .shell:not(.bare) .pg{padding-bottom:24px}
+  .bare .pg{padding-bottom:24px}
+}
+
+/* one line, always both ways: English letters and its own script */
+.two{display:block}
+.two b{display:block;font-family:"Baloo Chettan 2","Anek Malayalam",sans-serif;font-weight:700;line-height:1.2;color:var(--ink)}
+.two b+b{font-weight:600;opacity:.82}
+.t1 b{font-size:20px}
+.t2 b{font-size:clamp(28px,3.8vw,42px)}
+.call .two b,.lines .two b{color:#33102d}
+.pg.ex{max-width:760px;min-height:100vh;grid-template-rows:auto 1fr auto;gap:20px}
+.ex h1{font-size:clamp(26px,3.2vw,36px)}
+.ask{background:var(--soft);border-radius:28px;padding:24px;display:grid;gap:14px;justify-items:start}
+.opts{display:grid;gap:12px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.pair{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:10px 14px;min-height:70px;text-align:start}
+.pair:disabled{opacity:.35;cursor:default}
+.pair.on{border-color:var(--sky);background:var(--skyb)}
+.pair.no{border-color:var(--pink)}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:14px 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:2px solid var(--line)}
+.foot .msg{flex:1 1 300px}
+.foot .btn{min-width:150px}
+.bub{display:flex;gap:12px;align-items:end}
+.bub>div{background:var(--soft);border-radius:22px 22px 22px 4px;padding:12px 18px}
+.bub.me{flex-direction:row-reverse}
+.bub.me>div{background:var(--skyb);border-radius:22px 22px 4px 22px}
+.bub .face{width:52px;height:52px}
+.stage{border-radius:28px;padding:20px 24px;color:var(--plum);background:var(--sun);margin-top:14px}
+.stage.s1{background:#ff8fb3}
+.stage.s2{background:#7fcdf0}
+.stage.s3{background:#ff9d5c}
+.stage.s4{background:#c9a4f2}
+.mod{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.mod.now{border-color:var(--pink)}
+.mod h3 small{color:var(--dim);font-size:15px}
+.pips{display:flex;gap:8px;flex-wrap:wrap}
+.pips button{min-width:48px;min-height:48px;border-radius:24px;background:var(--soft);font-weight:700;padding:0 14px;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.pips .y{background:var(--sky);color:var(--card)}
+.pips .n{background:var(--pink);color:#fff}
+.pips svg{width:18px;height:18px}
+.fix{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+@media(max-width:760px){
+  .fix{grid-template-columns:1fr}
+  .pg.ex{padding-bottom:0}
+  .opts.c2{gap:8px}
+  .pair{padding:8px 10px}
+  .foot{padding-bottom:22px}
+}
+
+/* links that look like the prototype's buttons */
+a{color:inherit;text-decoration:none}
+.side a{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 14px;border-radius:16px;font-weight:600;font-size:17px}
+.side a svg{width:23px;height:23px;flex:none}
+.side a:hover{background:rgb(255 255 255/.4)}
+a.btn{display:inline-flex;align-items:center;justify-content:center}
+.pips a{min-width:48px;min-height:48px;border-radius:24px;background:var(--soft);font-weight:700;padding:0 14px;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.pips a.y{background:var(--sky);color:var(--card)}
+.pips a.n{background:var(--pink);color:#fff}
+a.card:hover{border-color:var(--pink)}
+.card.shut{opacity:.6}
+.land .lnk{display:inline-flex;align-items:center}
+@media(max-width:760px){
+  .side a{flex-direction:column;gap:2px;font-size:14px;padding:6px 12px;min-height:56px;justify-content:center}
+}
+
+/* small helpers the app adds to the prototype */
+.narrow{max-width:940px}
+.roomy{gap:20px}
+.middle{align-items:center}
+.note{flex:1 1 260px;font-size:16px}
+.big-text{font-size:19px}
+.link{text-decoration:underline;font-weight:600}
+button.link.start{justify-self:start;min-height:44px;padding:0}
+.btn.wide{width:100%}
+.card .btn.alt{background:var(--card)}
+.moves{list-style:none;padding:0;margin:0;display:grid;gap:2px 20px;font-size:15px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.moves li{display:flex;justify-content:space-between;gap:12px}
+a.pill:hover{text-decoration:underline}
+/* Keeps its place while the other person talks, so nothing jumps. */
+.call .done{min-height:46px;padding:4px 24px;background:var(--plum)}
+.call .done:disabled{visibility:hidden}
+.flat{border-radius:0}
+.share.bare{padding-top:0}
+.land .btn.plain{background:#fff;color:var(--plum)}
+.lp a{background:#fff;border-radius:22px;padding:10px 20px;min-height:62px;border:3px solid #fff;font-size:15px}
+.lp a b{display:block;font-size:21px}
+.lp a.on{border-color:var(--pink)}
+.btn.live{animation:p 1.2s infinite}
+.top .ic{color:inherit}
+.h3{font-size:21px}
+.person{display:flex;gap:16px;align-items:center}
+.apart{justify-content:space-between}
+.apart>div{flex:1 1 300px}
+.center{justify-self:center}
+.clock{opacity:.8}
+.opt span.strong{color:var(--ink)}
+.opt span.inline{display:inline;font-size:inherit}
+.better{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.chips button:disabled{opacity:.6;cursor:default}
+.ctl button:disabled{opacity:.45;cursor:default}
+.shell main .pg.ex{min-height:0}
+/* Baloo pulls joined Malayalam letters apart, so whole lines in script use Anek. The other scripts use the device's own font. */
+.two b.own{font-family:"Anek Malayalam",system-ui,sans-serif;line-height:1.35}
+.beta{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:9px;background:var(--plum);color:#fff;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border-radius:20px;background:var(--soft);font-weight:600;font-size:16px}
+.chips [aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
+.side a.logo{font-family:"Baloo Chettan 2",sans-serif;font-size:34px;font-weight:800;padding:0 12px 18px}
+.side a.logo:hover{background:none}
+/* The five call buttons must always be on the screen, even on a short laptop. */
+.call .t2 b{font-size:clamp(22px,min(3.4vw,4.6vh),40px)}
+.call .av{width:clamp(96px,24vh,250px)}
+@media(max-height:760px){
+  .call{gap:8px;padding-block:14px}
+  .call .who{gap:6px}
+  .call .who h1{font-size:26px}
+  .call .cap{min-height:64px}
+  .ctl i{width:54px;height:54px}
+}
+@media(max-width:760px){
+  .side a.logo{display:none}
+}
+.pg.wide{max-width:1400px}
+.call .ctl{position:sticky;bottom:0;background:var(--sun);padding:10px 0 4px}
+@media(max-width:760px){
+  .shell:not(.bare) .pg{padding-bottom:110px}
+  .call .av{width:clamp(84px,17vh,150px)}
+  .call .who h1{font-size:26px}
+  .lines button{padding:6px 16px}
+}
+.call:has(.lines) .av{width:clamp(72px,11vh,130px)}
+.said-note{font-size:15px;margin-top:6px}
+.pg .bub{max-width:760px}
+.pg .bub.me{justify-self:end}
+.call:has(.help) :is(.av,.cap){display:none}
+.call:has(.help) .who{gap:4px}
+.stage-call{border-color:var(--pink)}
+.help .btn{min-height:46px;padding:6px 20px}
+@media(max-width:760px){
+  .help{padding:12px;gap:8px}
+  .help li{padding:4px 10px;font-size:14px}
+  .help li b{font-size:15px}
+}
+.help .explained{font-size:15px;border-top:2px solid #fff1c9;padding-top:8px;max-width:60ch}
+/* Six lessons fit on one row: the first conversation is after the third, the second after the sixth. */
+.mod .pips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mod .pips a{min-width:0;padding:0}
+/* On a phone the box comes right after the language, before the other two buttons. */
+@media(max-width:760px){
+  .lg{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding-inline:16px}
+  .lg .tx,.lg .rt{display:contents}
+  .lg .rt .try{order:1;margin:0;width:auto;justify-self:stretch}
+  .lg .acts{order:2}
+  .lg svg{order:3;width:calc(100% + 32px);margin-inline:-16px}
+  .land>header{padding-block:14px 8px}
+  .lg p{font-size:18px}
+  .lp{gap:8px}
+  .lp button{min-height:52px;padding:4px 12px;border-radius:18px;font-size:14px}
+  .lp button b{font-size:18px}
+  .lp .beta{margin-inline-start:4px;padding:0 6px}
+}

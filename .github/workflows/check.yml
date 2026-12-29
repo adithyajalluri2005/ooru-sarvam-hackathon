@@ -1,0 +1,22 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Repo rules
+        run: node scripts/check.mjs
+      - name: App checks, once the app exists
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.check ? 0 : 1)" 2>/dev/null; then
+            npm ci
+            npm run check
+          else
+            echo "No app yet (task 1)."
+          fi

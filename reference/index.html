@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ooru app prototype</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Clickable prototype of Ooru, a web app that teaches spoken Malayalam. People learn a few words with audio and quizzes, then hold set conversations in an auto, a chai shop and a market, or describe their own situation and talk with an AI. Marigold yellow with a sidebar, wide cards and a voice call screen with a talking character. A Duolingo-like language web app mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Baloo+Chettan+2:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#240a20);--card:light-dark(#fff,#34122e);--soft:light-dark(#fff1c9,#451a3e);--ink:light-dark(#33102d,#fff3dc);--dim:light-dark(#74516d,#d0b0c6);--line:light-dark(#ecd9e4,#5c2f54);--pink:#d81b60;--pinkt:light-dark(#c2185b,#ff86ae);--sky:light-dark(#0b6fa8,#62c1ee);--skyb:light-dark(#dff2fc,#173e55);--sun:#ffc21a;--plum:#33102d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Anek Malayalam",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ml,.big,.logo{font-family:"Baloo Chettan 2","Anek Malayalam",sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,4vw,46px);font-weight:800}h2{font-size:26px}h3{font-size:21px}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}.dim{color:var(--dim);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* shell */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.shell.bare{grid-template-columns:minmax(0,1fr)}
+.side{background:var(--sun);color:var(--plum);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:34px;font-weight:800;padding:0 12px 18px}
+.side button{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 14px;border-radius:16px;font-weight:600;font-size:17px;text-align:start}.side button svg{width:23px;height:23px;flex:none}
+.side button:hover{background:rgb(255 255 255/.4)}.side [aria-current=true]{background:var(--plum)!important;color:#fff}.side .lang{margin-top:auto;padding:12px 14px;background:rgb(255 255 255/.45);border-radius:16px;font-size:15px}
+.pg{padding:clamp(24px,4vw,48px) clamp(16px,4vw,56px) 90px;max-width:1180px;margin:auto;width:100%;display:grid;gap:22px;align-content:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stack{display:grid;gap:14px;align-content:start}
+/* parts */
+.ic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.ic svg{width:22px;height:22px}
+.top{display:flex;align-items:center;gap:14px}.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--pink);border-radius:6px;transition:width .4s}
+.btn{min-height:52px;border-radius:26px;background:var(--pink);color:#fff;font-weight:700;padding:6px 30px;justify-self:start}.btn:hover{filter:brightness(1.08)}.btn.alt{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.45;cursor:default;filter:none}.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opt{display:block;width:100%;text-align:start;padding:14px 18px;border-radius:20px;border:2px solid var(--line);background:var(--card);min-height:62px}button.opt:not(:disabled):hover,.card:not(:disabled):hover{border-color:var(--pink)}
+.opt .ml{display:block;font-size:21px;font-weight:700}.opt span{display:block;font-size:15px;color:var(--dim)}.opt:disabled{cursor:default;color:inherit}
+.opt.ok{border-color:var(--sky);background:var(--skyb)}.opt.no{border-color:var(--pink);background:light-dark(#fde3ec,#5a1536)}
+.card{display:grid;gap:12px;align-content:start;text-align:start;background:var(--soft);border:2px solid transparent;border-radius:28px;padding:22px}.card:disabled{cursor:default;color:inherit}.card:disabled>*{opacity:.6}.card .go{color:var(--pinkt);font-weight:700;display:flex;gap:6px;align-items:center;margin-top:auto}.go svg{width:18px;height:18px}
+.card .hd{display:flex;justify-content:space-between;align-items:center}.card .ic{background:var(--card)}.wl{display:flex;flex-wrap:wrap;gap:6px}.wl i{font-style:normal;font-size:14px;padding:3px 10px;border-radius:12px;background:var(--card)}.wl .y{background:var(--sky);color:var(--card)}
+.band{background:var(--pink);color:#fff;border-radius:28px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}.band .btn{background:var(--sun);color:var(--plum)}
+.word{background:var(--soft);border-radius:32px;padding:34px 26px;display:grid;gap:18px;text-align:center}.say .ml{font-size:clamp(40px,5vw,62px);font-weight:800}.say span{font-size:22px}.tb{padding-bottom:18px;border-bottom:2px dashed var(--line)}.tb .ml{font-size:25px}
+.spk{display:flex;gap:10px;justify-content:center}.spk button{background:var(--sky);color:var(--bg);min-height:48px;border-radius:24px;padding:0 20px;font-weight:700;display:flex;gap:8px;align-items:center}.spk button+button{background:var(--skyb);color:var(--sky)}.spk svg{width:20px;height:20px}
+.mic{width:104px;height:104px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;margin:auto}.mic svg{width:42px;height:42px}.mic.live{animation:p 1s infinite}@keyframes p{50%{box-shadow:0 0 0 16px rgb(216 27 96/.25)}}
+.mock{color:var(--dim);font-size:15px;min-height:44px;text-decoration:underline}
+.msg{border-radius:18px;padding:14px 18px}.msg.good{background:var(--skyb)}.msg.bad{background:light-dark(#fde3ec,#5a1536)}
+.face{width:64px;height:64px;border-radius:50%;flex:none;background:var(--sun)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:22px;padding:4px}.seg button{min-height:46px;border-radius:18px;font-weight:600}.seg [aria-pressed=true]{background:var(--card);color:var(--pinkt)}.seg button:disabled{opacity:.5}
+label{font-weight:600;display:grid;gap:4px;font-size:15px}input,textarea{width:100%;font-size:17px;border:2px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--card);min-height:52px;resize:vertical}::placeholder{color:var(--dim);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid var(--line);border-radius:22px;min-height:44px;padding:4px 16px;font-size:16px;text-align:start}
+.ppl{display:flex;gap:8px;color:var(--pink)}.ppl svg{width:38px;height:42px}kbd{font:600 14px "Anek Malayalam",sans-serif;border:2px solid var(--line);border-radius:8px;padding:0 7px}
+/* landing */
+.land{background:var(--sun);color:var(--plum);min-height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}.land>header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,72px)}.land .logo{padding:0}.land .lnk{font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;background:var(--plum);color:#fff}
+.lg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}.lg .tx{padding:0 0 clamp(40px,9vh,110px) clamp(16px,5vw,72px);display:grid;gap:18px;align-self:center}.lg h1{font-size:clamp(42px,5.6vw,76px)}.lg p{font-size:20px;max-width:34ch}.lg svg{width:100%;display:block;overflow:visible}.lg .tx{position:relative;z-index:1}
+.lp{display:flex;flex-wrap:wrap;gap:10px}.lp button{background:#fff;border-radius:22px;padding:10px 20px;min-height:62px;text-align:start;border:3px solid #fff;font-size:15px}.lp button b{display:block;font-size:21px}.lp .on{border-color:var(--pink)}.lp button:disabled{background:rgb(255 255 255/.4);border-color:transparent;cursor:default;color:var(--plum)}
+/* voice call */
+.call{min-height:100vh;min-height:100dvh;background:var(--sun);color:var(--plum);display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(16px,4vw,48px) 24px;gap:14px;text-align:center}
+.call header{display:flex;justify-content:space-between;gap:16px;text-align:start;font-weight:600}.call header p{font-size:16px}.mood{width:min(210px,38vw);text-align:end}.mood .bar{background:rgb(255 255 255/.55);margin-top:5px}
+.who{align-self:center;display:grid;justify-items:center;gap:12px}.av{width:clamp(150px,28vh,250px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}.av .face{width:88%;height:88%}
+.av::before{content:"";position:absolute;inset:0;border-radius:50%}.talk .av::before{animation:w 1.3s infinite}.listen .av{background:var(--pink)}@keyframes w{0%{box-shadow:0 0 0 0 rgb(255 255 255/.8)}100%{box-shadow:0 0 0 46px rgb(255 255 255/0)}}
+.who h1{font-size:34px}.stt{font-size:18px;font-weight:600;min-height:26px}.cap{max-width:640px;min-height:88px}.cap .ml{font-size:clamp(26px,3.4vw,38px);font-weight:700}.cap p{font-size:17px}
+.nud{background:#fff;color:#33102d;border-radius:20px;padding:8px 18px;font-size:16px}.nud b{color:#c2185b}
+.lines{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:auto}.lines button{background:#fff;color:#33102d;border-radius:22px;padding:8px 20px;min-height:56px;font-size:15px}.lines b{display:block;font-size:19px}.lines button:hover{outline:3px solid var(--pink)}
+.ctl{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);align-items:start}.ctl button{display:grid;justify-items:center;gap:5px;font-weight:600;font-size:15px;width:84px}.ctl i{width:62px;height:62px;border-radius:50%;background:#fff;color:#33102d;display:grid;place-items:center}.ctl svg{width:26px;height:26px}.ctl .m i{background:var(--pink);color:#fff}.ctl .m.on i{animation:p 1.2s infinite}.ctl .e i{background:var(--plum);color:#fff}.ctl [aria-pressed=true]:not(.m) i{background:var(--plum);color:#fff}
+details.tr{border:2px solid var(--line);border-radius:20px;padding:12px 18px}.tr summary{cursor:pointer;font-weight:600;min-height:32px}.tr p{padding:6px 0}
+.share{background:var(--sun);color:var(--plum);border-radius:32px;padding:32px 28px 0;overflow:hidden;font-size:19px}.share .big{font-size:clamp(52px,6vw,78px);font-weight:800}.share svg{display:block;width:calc(100% + 56px);margin:10px -28px 0}
+.stat .big{font-size:50px;font-weight:800;display:block}
+.rev{position:fixed;right:16px;bottom:16px;z-index:5;max-width:min(400px,calc(100vw - 32px))}.rev summary{list-style:none;cursor:pointer;margin-left:auto;width:max-content;background:var(--plum);color:#fff;border:2px solid #fff5;border-radius:24px;padding:10px 18px;font-weight:600;font-size:15px}.rev summary::-webkit-details-marker{display:none}.rev>div{background:var(--plum);color:#ffe9b0;border:2px solid #fff3;border-radius:24px;padding:18px;margin-bottom:8px;max-height:70vh;overflow-y:auto}.rev[open]{display:flex;flex-direction:column-reverse}.rev nav{display:flex;flex-wrap:wrap;gap:6px}.rev nav button{background:#5c2f54;border-radius:20px;min-height:44px;padding:0 13px;font-size:15px}.rev small{display:block;font-size:14px;margin-top:12px}
+@media(max-width:1080px){.shell:not(.bare){grid-template-columns:180px minmax(0,1fr)}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+@media(max-width:760px){.shell:not(.bare){display:block}.side{position:fixed;inset:auto 0 0;height:auto;z-index:4;flex-direction:row;padding:6px;justify-content:space-around}.side .logo,.side .lang{display:none}.side button{flex-direction:column;gap:2px;font-size:14px;padding:6px 12px;min-height:56px;justify-content:center}.pg{padding-bottom:150px}
+.g2,.g3,.g4,.lg{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:1fr 1fr}.lg .tx{padding-inline:16px}.mood{font-size:15px}.ctl button{width:62px;font-size:14px}.ctl i{width:54px;height:54px}
+.rev{position:static;max-width:none;padding:16px 16px 96px}.shell:not(.bare) .pg{padding-bottom:24px}.bare .pg{padding-bottom:24px}}
+/* one line, always both ways: Manglish and Malayalam */
+.two{display:block}.two b{display:block;font-family:"Baloo Chettan 2","Anek Malayalam",sans-serif;font-weight:700;line-height:1.2;color:var(--ink)}.two b+b{font-weight:600;opacity:.82}.t1 b{font-size:20px}.t2 b{font-size:clamp(28px,3.8vw,42px)}.call .two b,.lines .two b{color:#33102d}
+.pg.ex{max-width:760px;min-height:100vh;grid-template-rows:auto 1fr auto;gap:20px}.ex h1{font-size:clamp(26px,3.2vw,36px)}.ask{background:var(--soft);border-radius:28px;padding:24px;display:grid;gap:14px;justify-items:start}
+.opts{display:grid;gap:12px}.opts.c2{grid-template-columns:1fr 1fr}.pair{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:10px 14px;min-height:70px;text-align:start}.pair:disabled{opacity:.35;cursor:default}.pair.on{border-color:var(--sky);background:var(--skyb)}.pair.no{border-color:var(--pink)}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:14px 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:2px solid var(--line)}.foot .msg{flex:1 1 300px}.foot .btn{min-width:150px}
+.bub{display:flex;gap:12px;align-items:end}.bub>div{background:var(--soft);border-radius:22px 22px 22px 4px;padding:12px 18px}.bub.me{flex-direction:row-reverse}.bub.me>div{background:var(--skyb);border-radius:22px 22px 4px 22px}.bub .face{width:52px;height:52px}
+.stage{border-radius:28px;padding:20px 24px;color:var(--plum);background:var(--sun);margin-top:14px}.stage.s1{background:#ff8fb3}.stage.s2{background:#7fcdf0}.stage.s3{background:#ff9d5c}.stage.s4{background:#c9a4f2}
+.mod{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px;display:grid;gap:12px;align-content:start}.mod.now{border-color:var(--pink)}.mod h3 small{color:var(--dim);font-size:15px}.pips{display:flex;gap:8px;flex-wrap:wrap}.pips button{min-width:48px;min-height:48px;border-radius:24px;background:var(--soft);font-weight:700;padding:0 14px;display:inline-flex;gap:6px;align-items:center;justify-content:center}.pips .y{background:var(--sky);color:var(--card)}.pips .n{background:var(--pink);color:#fff}.pips svg{width:18px;height:18px}
+.fix{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+@media(max-width:760px){.fix{grid-template-columns:1fr}.pg.ex{padding-bottom:0}.opts.c2{gap:8px}.pair{padding:8px 10px}.foot{padding-bottom:22px}.rev{margin-top:0}}
+</style></head><body>
+<div id="app"></div>
+<details class="rev" id="rev"><summary>Jump to a screen</summary><div><nav id="jump" aria-label="Jump to a screen"></nav><small>For testing only. What's mocked: the voice is a robot placeholder, the mic works in Chrome through the browser's own speech recognition, and set scenes use a sample talk unless you switch on live AI. Live AI here is Claude standing in for Gemini, using the same prompt file. All Malayalam is a draft for a native speaker to check.</small></div></details>
+<script src="course.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={back:'M15 5l-7 7 7 7',x:'M6 6l12 12M18 6L6 18',play:'M4 10v4h4l5 4V6L8 10zM17 9q2 3 0 6',mic:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4',lock:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',ok:'M5 13l4 4L19 7',learn:'M4 5h7v14H4zM13 5h7v14h-7z',talk:'M4 5h16v11H10l-5 4v-4H4z',words:'M5 4h14v16l-7-4-7 4z',me:'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21q0-7 8-7t8 7',go:'M9 5l7 7-7 7'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const AUTO=`<svg viewBox="0 0 350 190" role="img" aria-label="A yellow and black auto-rickshaw under palm trees"><path d="M-420 190Q-120 176 0 120Q90 70 180 108T350 88V190H0z" fill="#f2960c"/><g fill="none" stroke="#33102d" stroke-width="6" stroke-linecap="round"><path d="M312 168Q300 100 318 40"/><path d="M318 40Q290 22 268 44M318 40Q340 16 352 34M318 40Q296 50 290 74M318 40Q344 46 346 72M318 40Q312 14 294 8"/></g><path d="M-900 164H350V190H-900z" fill="#33102d"/><path d="M70 150V74Q72 40 108 38H196Q216 40 226 64L240 104Q262 108 266 130V150z" fill="#33102d"/><path d="M62 72Q66 28 108 28H200Q222 30 232 58L226 66H80z" fill="#fff"/><path d="M104 66H150V150H104z" fill="#7a3a22"/><path d="M104 112H150V122H104z" fill="#ffc21a"/><path d="M160 66H214L228 104H160z" fill="#bfe8fb"/><circle cx="186" cy="84" r="12" fill="#8a4b2d"/><path d="M168 108q2-14 18-14t18 14z" fill="#e9d9a8"/><path d="M174 80q0-12 13-11 12 1 11 10-12-5-24 1z" fill="#33102d"/><path d="M70 118H104V132H70zM150 118H262Q266 124 266 132H150z" fill="#d81b60"/><circle cx="256" cy="116" r="7" fill="#fff1c9"/><path d="M232 140q14-14 30 0z" fill="#d81b60"/><g fill="#33102d" stroke="#fff" stroke-width="5"><circle cx="92" cy="156" r="16"/><circle cx="247" cy="158" r="14"/></g></svg>`;
+const face=k=>{const[s,h,t]={auto:['#d9c38a','#33102d','M20 33q6-5 12 0'],chai:['#0b6fa8','#eee','M20 33q6-5 12 0'],market:['#d81b60','#33102d',''],anu:['#0b6fa8','#33102d','']}[k]||['#0b6fa8','#33102d',''];
+ return `<svg class="face" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 52q2-14 20-14t20 14z" fill="${s}"/>${k=='market'||k=='anu'?`<path d="M12 26q0-18 14-18t14 18v12H12z" fill="${h}"/>`:''}<circle cx="26" cy="26" r="12" fill="#8a4b2d"/><path d="M13 24q0-15 13-15t13 15q-5-7-13-7t-13 7z" fill="${h}"/><circle cx="22" cy="26" r="1.6"/><circle cx="30" cy="26" r="1.6"/><path d="${t}" fill="none" stroke="${h}" stroke-width="3"/><path d="M22 34q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`};
+const ALL=Object.values(LINE),two=(ml,ro,c='t1')=>`<span class="two ${c}"><b lang="ml-Latn">${esc(ro||ml)}</b>${ro?`<b lang="ml">${esc(ml)}</b>`:''}</span>`;
+const fresh=()=>({v:'welcome',done:[],parts:{},mods:[],all:false,mine:[],calls:[],pend:null,best:0,wins:0,talks:0,fix:{}});
+let S=fresh();try{const o=JSON.parse(localStorage.ooru2||'null');if(o&&o.done)S={...S,...o,v:o.v=='welcome'?'welcome':'home'}}catch{}
+const save=()=>{try{localStorage.ooru2=JSON.stringify(S)}catch{}};
+let L=null,Q=null,T=null,C=null,own={text:''},review=null;
+let sample=null,srv={brain:false,voice:false},hosted=!!window.claude;const AI=()=>!!(sample||srv.brain);
+window.claude?.use?.('sample').then(x=>{sample=x;if(x&&T&&!T.ph&&(T.wasLive||!T.s.turns))T.live=true;if(S.v=='intro')draw()}).catch(()=>{});
+const api=async(p,b,h)=>{const q=await fetch('api/'+p,{method:'POST',body:b,headers:h||{'Content-Type':'application/json'},signal:AbortSignal.timeout(28000)});if(!q.ok)throw{code:q.status==429?'rate_limited':'failed'};return q};
+/* one door to the AI. The words of the prompt live in prompts/ooru-prompt.md */
+const brain=async(kind,c)=>{if(!sample)return(await api(kind,JSON.stringify(c))).json();
+  const m=await import('./prompt.js'),t=await(await fetch('prompts/ooru-prompt.md')).text(),p=kind=='talk'?m.talkPrompt(t,c):m.scenePrompt(t,c.text);
+  return sample.json(p.system+'\n\n'+p.user+'\n\nReturn only JSON in this shape: '+JSON.stringify(kind=='talk'?m.TALK_SHAPE:m.SCENE_SHAPE),{cache:false})};
+
+let clips={};fetch('audio.json').then(r=>r.json()).then(j=>clips=j).catch(()=>{});
+const au=new Audio(),said=new Map();
+const sound=async(x,o={})=>{if(!srv.voice)return clips[x]||null;if(clips[x]&&!o.who)return clips[x];const k=x+JSON.stringify(o);if(!said.has(k))said.set(k,api('speak',JSON.stringify({text:x,...o})).then(q=>q.blob()).then(b=>URL.createObjectURL(b)).catch(()=>{said.delete(k);return null}));return said.get(k)};
+let turn=0;const put=(u,rate=1)=>new Promise(r=>{au.onended=au.onerror=au.onpause=null;au.pause();au.src=u;au.playbackRate=rate;au.onended=au.onerror=au.onpause=r;au.play().catch(()=>setTimeout(r,1200))});
+const play=async(ml,slow)=>{const n=++turn,u=await sound(ml);if(u&&n==turn)put(u,slow?.7:1)};
+/* a click has to start the sound once, or phones keep it blocked */
+const wake=()=>{try{au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';au.play().catch(()=>{})}catch{}};
+const spk=ml=>`<div class="spk"><button data-a="play" data-p="${esc(ml)}">${ic('play')}Listen</button><button data-a="slow" data-p="${esc(ml)}">Slow</button></div>`;
+const top=(t,b='home',i='back')=>`<header class="top"><button class="ic" data-a="go" data-p="${b}" aria-label="Back">${ic(i)}</button><h1>${esc(t)}</h1></header>`;
+const nav=()=>`<nav class="side" aria-label="App"><div class="logo">Ooru</div>${[['home','learn','Learn'],['talk','talk','Talk'],['words','words','My words'],['me','me','Me']].map(([v,i,n])=>`<button data-a="go" data-p="${v}" aria-current="${({intro:'talk',own:'talk',preview:'talk',result:'talk',moddone:'home',fixes:'me'}[S.v]||S.v)==v}">${ic(i)}${n}</button>`).join('')}<div class="lang"><b class="ml">മലയാളം</b><br>Learning Malayalam</div></nav>`;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const open=s=>S.all||S.mods.includes(s.need);
+const addMine=(ml,ro,en,why)=>{if(ml&&!S.mine.some(w=>w.ml==ml))S.mine.unshift({ml,ro,en,why})};
+
+/* LESSONS: tap and choose. No typing, no single perfect sentence. If two replies work, both are right. */
+const opt=w=>({ml:w.st[0],ro:w.st[1],en:w.en,id:w.id});
+const others=(w,n,pool)=>shuffle((pool||ALL.filter(x=>x.mod<=Math.max(w.mod,2))).filter(x=>x.id!=w.id&&x.en!=w.en&&x.st[0]!=w.st[0])).slice(0,n);
+const X={
+ card:w=>({k:'card',w}),
+ mean:w=>({k:'mean',w,q:'What does this mean?',o:shuffle([{...opt(w),ok:1},...others(w,2).map(opt)]),why:w.note}),
+ pick:w=>({k:'pick',w,q:`How do you say “${w.en}”`+(/[?!]$/.test(w.en)?'':'?'),o:shuffle([{...opt(w),ok:1},...others(w,2,ALL.filter(x=>x.mod==w.mod)).map(opt)]),why:w.note}),
+ local:w=>({k:'local',w,q:'Both are correct. Which one sounds like a friend?',sub:w.en,o:shuffle([{...opt(w),ok:1},{ml:w.tb[0],ro:w.tb[1],en:'Book version'}]),why:w.note}),
+ match:ws=>({k:'match',q:'Tap the pairs',l:shuffle(ws.map(opt)),r:shuffle(ws.map(opt)),got:[]}),
+ sit:(s,m)=>({k:'sit',q:s.q,o:shuffle(s.options?s.options.map((o,i)=>({...o,ok:i==s.answer})):[...s.right.map(i=>({...opt(LINE[i]),ok:1})),...s.wrong.map(i=>opt(LINE[i]))]),why:s.why||''}),
+ chat:(m,i)=>{const y=m.conversation[i],a=m.conversation[i-1];return{k:'chat',m,i,q:a?'Which reply fits?':`You go first. Say “${y.en}”`,o:shuffle([{ml:y.ml,ro:y.ro,en:y.en,ok:1},...y.wrong.map(x=>opt(LINE[x]))]),why:''}}};
+const plan=(m,p)=>{const w=m.words.map(x=>LINE[x.id]),old=shuffle(ALL.filter(x=>x.mod<m.id));
+ if(p==2)return[...m.situations.map(s=>X.sit(s,m)),...(m.lookUp.length?[X.match(shuffle(m.lookUp).slice(0,4).map(x=>({st:[x.ml,x.ro],en:x.en})))]:[]),...m.conversation.map((t,i)=>t.who=='you'?X.chat(m,i):0).filter(Boolean)];
+ const g=(p?[3,4,6,7]:[0,1,2,5]).map(i=>w[i]),differ=g.filter(x=>x.tb[0]!=x.st[0]&&x.kind=='say');
+ return[...g.flatMap((x,i)=>[X.card(x),i%2?X.pick(x):X.mean(x)]),X.match(g),...(differ[0]?[X.local(differ[0])]:[]),...old.slice(0,p?2:1).map(x=>X.mean(x))]};
+const start=(id,p)=>{const m=MODULES[id-1];L={m,p,steps:plan(m,p),i:0,right:0,n:0};step()};
+const step=()=>{const s=L.steps[L.i];if(!s)return finish();Q=s;Q.pick=null;Q.sel=null;L.mic='';S.v='lesson';draw();
+ if(s.k=='card'||s.k=='mean')play(s.w.st[0]);if(s.k=='chat'&&s.i)play(s.m.conversation[s.i-1].ml)};
+const finish=()=>{if(L.end)return L.end();const a=S.parts[L.m.id]=S.parts[L.m.id]||[];if(!a.includes(L.p))a.push(L.p);if(a.length==3&&!S.mods.includes(L.m.id))S.mods.push(L.m.id);S.v='moddone';draw()};
+const solved=()=>Q.k=='card'||(Q.k=='match'?Q.got.length==Q.l.length:Q.pick!=null);
+const optHtml=()=>`<div class="opts">${Q.o.map((o,i)=>{const d=Q.pick!=null;return`<button class="opt ${d&&o.ok?'ok':d&&i==Q.pick?'no':''}" data-a="pick" data-p="${i}" ${d?'disabled':''}><kbd>${i+1}</kbd> ${Q.k=='mean'?`<b style="font-size:20px">${esc(o.en)}</b>`:two(o.ml,o.ro)+(d&&o.en?`<span>${esc(o.en)}</span>`:'')}</button>`}).join('')}</div>`;
+const exHtml=()=>{const w=Q.w;
+ if(Q.k=='card')return`<h1>${esc(w.en)}</h1><div class="ask">${two(w.st[0],w.st[1],'t2')}${spk(w.st[0])}<p>${esc(w.note)}</p>${w.kind=='hear'?'<p class="dim">You\'ll hear this one. You don\'t have to say it.</p>':w.tb[0]!=w.st[0]?`<p class="dim">In a book: ${esc(w.tb[1])} · ${esc(w.tb[0])}</p>`:''}</div>
+ ${w.kind=='say'&&canHear()?`<div class="acts"><button class="btn alt" data-a="mic">${L.mic=='live'?'Listening...':'Say it, if you like'}</button><span class="dim" role="status">${L.mic=='good'?'Got it. That works.':L.mic=='bad'?'Heard you. Everyone says it a bit differently, so just carry on.':'Practice only. It\'s never marked wrong.'}</span></div>`:''}`;
+ if(Q.k=='match')return`<h1>${Q.q}</h1><div class="opts c2">${Q.l.map((o,i)=>[['l',i,o],['r',i,Q.r[i]]].map(([c,j,x])=>`<button class="pair ${Q.sel==c+j?'on':''} ${Q.miss==c+j?'no':''}" data-a="pair" data-p="${c+j}" ${Q.got.includes(x.en)?'disabled':''}>${c=='l'?two(x.ml,x.ro):`<b style="font-size:18px">${esc(x.en)}</b>`}</button>`).join('')).join('')}</div>`;
+ if(Q.k=='chat'){const c=Q.m.conversation.slice(Math.max(0,Q.i-3),Q.i),f=PRACTICE[Q.m.id].face;return`<h1>${esc(Q.q)}</h1><div class="stack">${c.map(t=>`<div class="bub ${t.who=='you'?'me':''}">${t.who=='you'?'':face(f)}<div>${two(t.ml,t.ro)}<span class="dim">${esc(t.en)}</span></div></div>`).join('')}</div>${optHtml()}`}
+ return`<h1>${esc(Q.q)}</h1>${Q.k=='mean'?`<div class="ask">${two(w.st[0],w.st[1],'t2')}${spk(w.st[0])}</div>`:Q.sub?`<p>${esc(Q.sub)}</p>`:''}${optHtml()}`};
+const verdict=()=>{if(Q.k=='card'||Q.k=='match'||Q.pick==null)return'';const g=Q.o[Q.pick].ok,also=Q.o.filter((o,i)=>o.ok&&i!=Q.pick);return`<p class="msg ${g?'good':'bad'}" role="status"><b>${g?'That works.':Q.k=='local'?'That\'s the book version.':'Not here.'}</b> ${g&&also.length?`So does “${esc(also[0].ro)}”. `:''}${!g?(Q.k=='mean'?`It means “${esc(Q.w.en)}”. `:`This fits: “${esc(Q.o.filter(o=>o.ok).map(o=>o.ro).join('” or “'))}”. `):''}${esc(Q.why)}</p>`};
+const lessonTop=()=>`<header class="top"><button class="ic" data-a="go" data-p="${L.back||'home'}" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${L.i/L.steps.length*100}%"></i></div></header>`;
+const nextUp=()=>{for(const m of MODULES)for(const p of[0,1,2])if(!(S.parts[m.id]||[]).includes(p))return{m,p};return null};
+
+const V={
+welcome:()=>`<div class="land"><header><div class="logo">Ooru</div>${S.done.length||S.talks?`<button class="lnk" data-a="go" data-p="home">Continue learning</button>`:''}</header><div class="lg"><div class="tx"><h1>Talk like you're from the ooru</h1><p>Learn the few words you need, then talk with an AI local who speaks the way people really do.</p><div class="lp"><button class="on" data-a="go" data-p="level"><b class="ml">മലയാളം</b>Malayalam</button><button disabled><b class="ml">தமிழ்</b>Tamil, coming later</button></div><button class="btn" data-a="go" data-p="level">Start with Malayalam</button></div>${AUTO}</div></div>`,
+level:()=>`<div class="pg" style="max-width:940px">${top('Where are you now?','welcome')}<div class="g2"><button class="card" data-a="begin"><h2>I'm a complete beginner</h2><p>Start with what you need on your first day in Kerala.</p><span class="go">Start learning ${ic('go')}</span></button><button class="card" data-a="check"><h2>I learnt it from books</h2><p>I know words but freeze when I talk. Tap through six questions and skip what you know.</p><span class="go">Take the check ${ic('go')}</span></button></div></div>`,
+checked:()=>`<div class="pg">${top(`You knew ${L.right} of ${L.n}`,'level')}<p>${L.right>4?'You know the basics, so every conversation is open. Start with the lessons on making friends.':'Start from day 1. You\'ll move fast through what you know.'}</p><div class="acts"><button class="btn" data-a="less" data-p="${L.right>4?'21,0':'1,0'}">Start here</button><button class="btn alt" data-a="go" data-p="home">See all modules</button></div></div>`,
+home:()=>{const nx=nextUp();return`<div class="pg"><header><h1>Learn</h1><p class="dim">Five-minute lessons. Listen, tap, choose. 35 modules, from your first day in Kerala to real friendships.</p></header>
+${nx?`<div class="band"><div><h2>${esc(nx.m.name)}</h2><p>Module ${nx.m.id}, lesson ${nx.p+1} of 3</p></div><button class="btn" data-a="less" data-p="${nx.m.id},${nx.p}">${S.done.length?'Continue':'Start'}</button></div>`:''}
+${STAGES.map((g,i)=>`<section class="stack"><div class="stage s${i}"><h2>${esc(g.name)}</h2><p>${esc(g.can)}</p></div><div class="g3">${g.modules.map(id=>{const m=MODULES[id-1],d=S.parts[id]||[];return`<div class="mod ${nx?.m==m?'now':''}"><div><h3><small>${id}</small> ${esc(m.name)}</h3><p class="dim">${esc(m.can)}</p></div><div class="pips">${[0,1,2].map(p=>`<button data-a="less" data-p="${id},${p}" class="${d.includes(p)?'y':nx?.m==m&&nx.p==p?'n':''}" aria-label="Lesson ${p+1}${d.includes(p)?', done':''}">${d.includes(p)?ic('ok'):p+1}</button>`).join('')}<button data-a="practice" data-p="${id}" class="${S.calls.includes(id)?'y':''}">${ic('mic')}Call</button></div></div>`}).join('')}</div></section>`).join('')}</div>`},
+talk:()=>`<div class="pg"><header><h1>Talk</h1><p class="dim">The scene is fixed, the talk isn't. Reach your goal without switching to English.</p></header>${scenes()}<div class="band"><div><h2>Your own situation</h2><p>Describe anything. The AI plays the other person.</p></div><button class="btn" data-a="go" data-p="own">Describe it</button></div></div>`,
+lesson:()=>`<div class="pg ex">${lessonTop()}<div class="stack" style="gap:20px;align-content:start">${exHtml()}</div><div class="foot">${verdict()||`<span class="dim">${Q.k=='card'?'':Q.k=='match'?`${Q.got.length} of ${Q.l.length}`:'Pick one'}</span>`}<button class="btn" data-a="next" ${solved()?'':'disabled'}>Continue</button></div></div>`,
+moddone:()=>{const all=(S.parts[L.m.id]||[]).length==3,sc=SCENES.find(x=>x.need==L.m.id);return`<div class="pg"><div class="g2" style="align-items:center"><div class="share" style="padding-top:0">${AUTO}</div><div class="stack"><h1>${all?`${esc(L.m.name)}: done`:`Lesson ${L.p+1} done`}</h1><p>${all?`Try this today: ${esc(L.m.task)}`:'Two or three more minutes and this module is yours.'}</p>${all?`<p class="msg good"><b>One habit to keep.</b> ${esc(L.m.pattern)}</p>`:''}${all&&sc?`<p>New conversation open: ${esc(sc.name)}.</p>`:''}<div class="acts">${all?`<button class="btn" data-a="practice" data-p="${L.m.id}">Use it in a call</button>`:`<button class="btn" data-a="less" data-p="${L.m.id},${[0,1,2].find(p=>!(S.parts[L.m.id]||[]).includes(p))}">Next lesson</button>`}<button class="btn alt" data-a="go" data-p="home">All modules</button></div></div></div></div>`},
+fixes:()=>{const n=Object.keys(S.fix).length;return`<div class="pg">${top('Check the wording','me')}<p>For Malayali friends. If you wouldn't say it like this to a friend, type how you'd say it. Leave the rest.</p><div class="acts"><button class="btn" data-a="copyfix" ${n?'':'disabled'}>${S.copied?'Copied':`Copy my ${n||''} change${n==1?'':'s'}`}</button><span class="dim">Then paste it in WhatsApp.</span></div>${MODULES.map(m=>`<details class="tr"><summary>${m.id}. ${esc(m.name)}</summary>${m.words.map(w=>`<div class="fix"><span>${esc(w.en)}</span>${two(w.st[0],w.st[1])}<input data-fix="${w.id}" aria-label="Better way to say ${esc(w.en)}" placeholder="I'd say..." value="${esc(S.fix[w.id]||'')}"></div>`).join('')}</details>`).join('')}</div>`},
+intro:()=>{const s=T.s;return`<div class="pg">${top(s.name,s.id=='own'?'own':s.mod?'home':'talk')}${T.note?`<p class="msg good">${T.note}</p>`:''}<div class="g2"><div class="card"><div style="display:flex;gap:16px;align-items:center">${face(s.face)}<div><h3>${esc(s.person)}</h3><p class="dim">At ${esc(s.place)}</p></div></div><div><p class="dim">Your goal</p><h2>${esc(s.goal)}</h2></div><div><p class="dim">Who else is here</p><p>${esc(s.others)}</p></div></div>
+<div class="stack" style="gap:20px">${s.mod?`<p>A one-minute call using only the words you just learnt. There's no meter, so take your time.</p>`:`<div><h3 style="margin-bottom:8px">Help</h3><div class="seg"><button data-a="help" data-p="1" aria-pressed="${T.help}">Help on</button><button data-a="help" data-p="" aria-pressed="${!T.help}">Help off</button></div><p class="dim" style="margin-top:6px">${T.help?'You see what each reply means, and nobody loses patience.':'No meanings, and there\'s a patience meter. At zero they switch to English.'}</p></div>
+${s.turns?`<div><h3 style="margin-bottom:8px">Conversation</h3><div class="seg"><button data-a="live" data-p="" aria-pressed="${!T.live}">Sample talk</button><button data-a="live" data-p="1" aria-pressed="${T.live}" ${AI()?'':'disabled'}>Live AI</button></div><p class="dim" style="margin-top:6px">${!AI()?'Live AI isn\'t connected, so this plays a sample talk.':T.live?(hosted?'New every time. It uses your Claude limits.':'New every time.'):s.id=='own'?'Plays one fixed example, a visit to a friend\'s mother.':'Instant, and the same each time.'}</p></div>`:''}`}<p class="dim">${canHear()?'You talk, they talk back. Your browser will ask to use your mic.':'No mic here, so you tap the line you\'d say. Chrome with the mic allowed lets you talk for real.'}</p>${!s.turns&&!T.live?`<p class="msg bad">This call needs live AI. ${hosted?'Open the prototype in Chrome and allow it.':'Add your key to .env and restart.'}</p>`:''}<button class="btn" data-a="start" ${!s.turns&&!T.live?'disabled':''}>Start the call</button></div></div></div>`},
+chat:()=>{const s=T.s,n=s.person.split(',')[0],m=[...T.log].reverse().find(m=>!m.me),you=T.log[T.log.length-1],nud=T.log.filter(m=>m.me).pop(),mic=canHear(),L3=T.live?(T.sug||[]).map(o=>[o.ml,o.ro,o.en]):s.turns[T.i]?.o||[],show=T.ph=='listen'&&(!mic||T.hint);
+return`<div class="call ${T.ph}"><header><div><p>${esc(s.goal)}</p><p id="clock" style="opacity:.8">${tick()}</p></div>${T.help?'<p class="mood">Practice, no pressure</p>':`<div class="mood"><p>${esc(n)}'s patience</p><div class="bar" role="meter" aria-valuenow="${T.pat}" aria-label="Patience"><i style="width:${T.pat}%"></i></div></div>`}</header>
+<div class="who"><div class="av">${face(s.face)}</div><h1>${esc(n)}</h1><p class="stt" id="stt" role="status">${T.err?esc(T.err):T.ph=='talk'?'Talking':T.ph=='think'?'Thinking':T.ph=='ring'?'Ringing':!mic?'Your turn. Tap the line you\'d say':T.mute?'Mic is off':'Your turn, just talk'}</p>
+<div class="cap" aria-live="polite">${T.ph=='think'&&you?.me?`${two(you.ml||you.ro,you.ml?you.ro:'','t2')}<p>You</p>`:m&&T.cap?`${two(m.ml,m.ro,'t2')}${T.help?`<p>${esc(m.en)}</p>`:''}`:''}</div>
+${nud?.better&&T.ph!='think'?`<p class="nud"><b>${LAB[nud.v]}</b> Another way: ${esc(nud.better)}${nud.bml?` · ${esc(nud.bml)}`:''}</p>`:''}</div>
+<div class="stack">${T.err?`<button class="btn" style="justify-self:center" data-a="retry">Try again</button>`:show?`<div class="lines">${L3.map((o,i)=>`<button data-a="say" data-p="${i}">${two(o[0],o[1])}${T.help&&o[2]&&o[1]?esc(o[2]):''}</button>`).join('')}</div>`:''}
+<div class="ctl">${mic?`<button class="m ${T.ph=='listen'&&!T.mute?'on':''}" data-a="mute" aria-pressed="${!T.mute}"><i>${ic('mic')}</i>${T.mute?'Unmute':'Mute'}</button>`:''}<button data-a="again2" ${T.ph=='listen'?'':'disabled'}><i>${ic('play')}</i>Say again</button><button data-a="cap" aria-pressed="${!!T.cap}"><i>${ic('talk')}</i>Text</button>${mic?`<button data-a="hint" aria-pressed="${!!T.hint}"><i>${ic('words')}</i>I'm stuck</button>`:''}<button class="e" data-a="hang"><i>${ic('x')}</i>End</button></div></div></div>`},
+result:()=>{const s=T.s,f=T.log.filter(m=>m.me&&m.better).slice(0,3),t=`${T.sec>59?Math.floor(T.sec/60)+' min ':''}${T.sec%60} s`;return`<div class="pg">${top(T.won?'You did it':T.out?'Time to go':T.hung?'You ended the call':'They switched',s.mod?'home':'talk','x')}<div class="g2"><div class="share"><p>${T.won?'Goal reached in Malayalam in':'I lasted'}</p><p class="big">${t}</p><p>${T.won?esc(s.name):T.hung?'talking Malayalam':`in Malayalam before ${esc(s.person.split(',')[0])} switched to English`}</p>${AUTO}</div>
+<div class="stack">${f.length?`<h2>Other ways to say it</h2>${f.map(m=>`<div class="opt"><span>You said: ${esc(m.ro)}</span>${two(m.bml||m.better,m.bml?m.better:'')}</div>`).join('')}<p class="dim">Saved to My words. You can practise them any time.</p>`:T.log.some(m=>m.v=='silent')?'':(T.live?'<h2>Every line sounded natural</h2>':'<h2>You got through it your own way</h2>')}<details class="tr"><summary>What you both said</summary>${T.log.map(m=>`<p><b>${m.me?'You':esc(s.person.split(',')[0])}:</b> ${esc(m.ro||m.ml)}${m.ml&&m.ro?` <span class="dim">${esc(m.ml)}${m.en?`, ${esc(m.en)}`:''}</span>`:''}</p>`).join('')}</details>${T.log.some(m=>m.w)?`<div class="chips">${T.log.map((m,i)=>m.w?`<button data-a="keep" data-p="${i}">${m.kept?'Saved':'Save'} “${esc(m.w[1])}”, ${esc(m.w[2])}</button>`:'').join('')}</div>`:''}<div class="acts"><button class="btn" data-a="again">Try again</button>${S.mine.length?'<button class="btn alt" data-a="go" data-p="words">Practise my words</button>':''}</div></div></div></div>`},
+own:()=>`<div class="pg">${top('Your situation','talk')}<div class="g2"><div class="stack"><label for="sit">Who do you need to talk to, and about what?</label><textarea id="sit" rows="6" placeholder="My landlord wants the rent early">${esc(own.text)}</textarea>${own.err?`<p class="msg bad" role="status">${esc(own.err)}</p>`:''}<p class="dim">${AI()?'The AI turns it into a scene. You can change it before you start.':'Live AI isn\'t connected, so you\'ll get a sample scene.'}</p><button class="btn" data-a="make" ${own.busy?'disabled':''}>${own.busy?'Setting the scene...':'Set the scene'}</button></div><div class="stack"><h3>Or start from one of these</h3><div class="chips">${["My landlord wants the rent early","Meeting my friend's mother for the first time","Asking a neighbour for help with a parcel","Telling a doctor's receptionist I'm late"].map(x=>`<button data-a="chip" data-p="${esc(x)}">${esc(x)}</button>`).join('')}</div></div></div></div>`,
+preview:()=>`<div class="pg" style="max-width:940px">${top('Is this right?','own')}<p>Change anything you like.</p><div class="g2">${[['person','Who you\'re talking to'],['place','Where'],['goal','Your goal'],['others','Who else is there']].map(([k,n])=>`<label for="f-${k}">${n}<input id="f-${k}" value="${esc(own.s[k])}"></label>`).join('')}</div><button class="btn" data-a="okscene">Looks right</button></div>`,
+words:()=>`<div class="pg"><header class="acts" style="justify-content:space-between"><div><h1>My words</h1><p class="dim">Lines you missed and words you saved while talking.</p></div>${S.mine.length?'<button class="btn" data-a="review">Quiz me on these</button>':''}</header>${S.mine.length?`<div class="g3">${S.mine.map(w=>`<button class="opt" data-a="play" data-p="${esc(w.ml)}">${two(w.ml,w.ro)}<span style="color:var(--ink)">${esc(w.en)}</span><span>${esc(w.why)}</span></button>`).join('')}</div>`:`<div class="band"><div><h2>Nothing here yet</h2><p>Talk to someone. Lines you miss and words you save land here.</p></div><button class="btn" data-a="go" data-p="talk">Find a conversation</button></div>`}</div>`,
+me:()=>`<div class="pg"><h1>Me</h1><div class="g4">${[[S.done.length,`of ${ALL.length} lines learnt`],[S.best+'s','longest talk'],[S.wins,'goals reached'],[S.mine.length,'cards to practise']].map(([a,b])=>`<div class="card stat"><div><b class="big">${a}</b>${b}</div></div>`).join('')}</div><div class="band"><div><h2>Check the wording</h2><p>All the Malayalam is a draft. Malayali friends can correct it here.</p></div><button class="btn" data-a="go" data-p="fixes">Open the list</button></div><h2>For testing</h2><div class="acts"><button class="btn alt" data-a="unlock">${S.all?'Everything is unlocked':'Skip to a conversation (unlock all)'}</button><button class="btn alt" data-a="go" data-p="level">Change my level</button><button class="btn alt" data-a="reset">Reset my progress</button></div></div>`
+};
+const scenes=()=>`<div class="g3">${SCENES.map(s=>`<button class="card" data-a="scene" data-p="${s.id}" ${open(s)?'':'disabled'}><div class="hd">${face(s.face)}${open(s)?'':`<span class="ic">${ic('lock')}</span>`}</div><div><h3>${s.name}</h3><p>${s.goal}</p></div><span class="go">${open(s)?'Talk to '+s.person.split(',')[0]+' '+ic('go'):'Finish “'+MODULES.find(m=>m.id==s.need).name+'” to open'}</span></button>`).join('')}</div>`;
+
+/* conversation */
+const PTS={natural:15,too_long:-10,too_short:-10,textbook:-25,unclear:-30,english:-40,silent:-15};
+const LAB={natural:'Natural.',too_long:'Longer than needed.',too_short:'Too short here.',textbook:'Sounds like a textbook.',unclear:'Not clear.',english:'That was English.',silent:'You froze.'};
+const tick=()=>{const n=Math.floor((Date.now()-T.t0)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const newTalk=(s,o={})=>{T={s,help:true,live:AI()&&(!hosted||!s.turns),twist:s.twists?.length?s.twists[Math.floor(Math.random()*s.twists.length)]:'',...o}};
+const init=()=>{Object.assign(T,{log:[],i:0,pat:100,over:false,err:'',sug:[],quiet:0,mute:false,hint:false,cap:T.help,ph:'ring',t0:Date.now()})};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), on=me=>T===me&&S.v=='chat';
+
+/* ears: the browser's own speech recognition, standing in for Saaras */
+const SR=self.SpeechRecognition||self.webkitSpeechRecognition;let micOff=!SR,rec=null,mike=null;
+const canHear=()=>!micOff;
+const deaf=()=>{const r=rec;rec=null;try{r?.abort()}catch{}};
+const dropMic=()=>{mike?.st.getTracks().forEach(t=>t.stop());mike?.cx.close().catch(()=>{});mike=null};
+/* Saaras: record until they stop talking, then send that one line */
+const HUSH=900,LONGEST=15000,NOTHING=8000;
+const hearSarvam=async done=>{deaf();let stop=false,mr=null;const me=rec={abort(){stop=true;try{mr?.state=='recording'&&mr.stop()}catch{}}};
+  try{if(!mike){const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}),cx=new AudioContext(),an=cx.createAnalyser();an.fftSize=1024;cx.createMediaStreamSource(st).connect(an);mike={st,cx,an}}await mike.cx.resume()}
+  catch{if(rec===me){rec=null;micOff=true;done(null,true)}return}
+  if(stop){if(S.v!='chat')dropMic();return}
+  const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t)),bits=[];mr=new MediaRecorder(mike.st,type?{mimeType:type}:{});mr.ondataavailable=e=>e.data.size&&bits.push(e.data);
+  const buf=new Float32Array(1024),an=mike.an,t0=Date.now();let floor=.01,loud=0,spoke=false,last=0;mr.start();
+  const tm=setInterval(()=>{if(stop)return clearInterval(tm);an.getFloatTimeDomainData(buf);let e=0;for(const v of buf)e+=v*v;e=Math.sqrt(e/1024);const now=Date.now();
+    if(e>Math.max(.015,floor*3)){if(++loud>2){spoke=true;last=now}}else{loud=0;floor=floor*.95+e*.05}
+    if(spoke&&now-last>HUSH||now-t0>LONGEST||!spoke&&now-t0>NOTHING){clearInterval(tm);mr.stop()}},50);
+  mr.onstop=async()=>{clearInterval(tm);if(stop||rec!==me)return;if(!spoke){rec=null;return done('')}const e=$('stt');if(e&&S.v=='chat')e.textContent='Got it';
+    try{const j=await(await api('hear',new Blob(bits,{type:mr.mimeType}),{'Content-Type':mr.mimeType})).json();if(rec!==me)return;rec=null;done(j.text)}catch{if(rec!==me)return;rec=null;done('',false,true)}}};
+const hearOnce=(done,live)=>{if(srv.voice)return hearSarvam(done);deaf();const r=rec=new SR();let fin='',bad='';r.lang='ml-IN';r.interimResults=true;r.maxAlternatives=3;
+  r.onresult=e=>{const x=[...e.results].map(q=>q[0].transcript).join(' ');live?.(x);if(e.results[e.results.length-1].isFinal)fin=x};
+  r.onerror=e=>{bad=e.error};r.onend=()=>{if(rec!==r)return;rec=null;if(/not-allowed|audio-capture|service|language/.test(bad)){micOff=true;done(null,true)}else done(fin.trim())};
+  try{r.start()}catch{rec=null;micOff=true;done(null,true)}};
+const norm=x=>x.toLowerCase().replace(/[\s.,?!\u200c\u200d]/g,'').replace(/ൽ/g,'ല').replace(/ൻ/g,'ന').replace(/ർ/g,'ര').replace(/ൾ/g,'ള').replace(/ൺ/g,'ണ');
+const like=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=q}return 1-p[b.length]/Math.max(a.length,b.length)};
+
+/* voice: Claude's voice if this view has it, else the robot clips. Bulbul in the real app */
+let tts=null;window.claude?.use?.('tts').then(t=>tts=t).catch(()=>{});
+const man=()=>T?.s.voice?T.s.voice=='male':['auto','chai'].includes(T?.s.face);
+const voice=(x,en)=>Promise.race([wait(15000),(async()=>{if(tts)try{return await tts.speak(x,{language:en?'en':'ml',rate:T.help&&!en?.85:1})}catch{}const n=++turn,u=await sound(x,en?{lang:'en-IN',who:man()?'male':'female'}:T.live||srv.voice?{who:man()?'male':'female'}:{})||clips[x];if(u&&n==turn)return put(u);await wait(1800)})()]);
+const hush=()=>{deaf();au.pause();try{tts?.stop()}catch{};dropMic()};
+
+const talk=async(l,w,last)=>{const me=T;if(l)T.log.push({ml:l[0],ro:l[1],en:l[2],w});T.ph='talk';T.hint=false;draw();const m=[...T.log].reverse().find(m=>!m.me);await wait(250);if(!on(me))return;await voice(m.ml,!m.ro);if(!on(me))return;if(last){await wait(500);if(on(me))go('result')}else listen()};
+const listen=()=>{const me=T;T.ph='listen';draw();if(!canHear()||T.mute)return;
+  hearOnce((x,fail,lost)=>{if(!on(me)||T.ph!='listen')return;if(fail)return draw();if(lost){T.err='The line dropped, I missed that.';T.ear=true;return draw()}
+    if(x){T.quiet=0;return heard(x)}
+    if(++T.quiet>3){T.mute=true;return draw()}
+    if(T.help){T.hint=T.quiet>1;return listen()}
+    quietTurn()},x=>{const e=$('stt');if(e&&on(me))e.textContent='“'+x+'”'})};
+const score=v=>{if(!T.help)T.pat=Math.max(0,Math.min(100,T.pat+(PTS[v]??0)))};
+const end=(won,quit)=>{T.over=true;T.won=won;T.sec=Math.max(1,Math.round((Date.now()-T.t0)/1000));if(quit)T.log.push({ml:quit,ro:'',en:''});S.pend=null;if(T.s.mod)won&&!S.calls.includes(T.s.mod)&&S.calls.push(T.s.mod);S.talks++;if(won)S.wins++;if(!T.s.mod)S.best=Math.max(S.best,T.sec);save()};
+const gaveUp=()=>{end(false,!T.live&&T.s.quit||'Okay, okay. Let\'s just speak in English.');talk(null,null,true)};
+const begin=async()=>{init();const s=T.s;S.pend={t:Date.now(),s,help:T.help,live:T.live};S.v='chat';draw();const me=T;if(T.live)return ask();await wait(900);if(on(me))talk(s.turns[0].l,s.turns[0].w)};
+const sayLine=(m,v,best)=>{score(v);const x={me:1,ml:m[1]?m[0]:'',ro:m[1]||m[0],v};
+  if(v!='natural'&&best){x.better=best[1];x.bml=best[0];if(v=='too_short')x.why='Two people are here, so say who.';addMine(best[0],best[1],best[2],'You missed this in '+T.s.name.toLowerCase())}T.log.push(x)};
+const best=()=>T.s.turns[T.i].o.find(o=>o[3]=='natural');
+const quietTurn=async()=>{const me=T;if(T.live){score('silent');return T.pat<=0?gaveUp():talk()}sayLine(['(silence)',''],'silent',best());if(T.pat<=0)return gaveUp();await wait(300);if(on(me))talk()};
+const scripted=async(o,as)=>{const me=T;deaf();if(o)sayLine(as?[as,'']:o,o[3],best());if(as){const x=T.log[T.log.length-1];x.ro=as}T.ph='think';draw();await wait(900);if(!on(me))return;
+  if(!T.help&&T.pat<=0)return gaveUp();T.i++;const n=T.s.turns[T.i];if(n)talk(n.l,n.w);else{end(true);talk(T.s.bye,null,true)}};
+const heard=x=>{if(T.live)return speak('',x);const r=T.s.turns[T.i].o.map(o=>[Math.max(like(x,o[0]),like(x,o[1])),o]).sort((a,b)=>b[0]-a[0])[0];
+  if(r[0]>.55)return scripted(r[1],r[1][3]=='english'?x:null);
+  /* they said it their own way. There's no AI here to judge it, so take it and carry on */
+  T.log.push({me:1,ml:x,ro:'',v:'natural'});scripted(null)};
+/* what the prompt needs to know about this learner and this call */
+/* two weak lines make it easier, three good ones make it quicker */
+const level=()=>{const v=T.log.filter(m=>m.me&&m.v).map(m=>m.v=='natural');return v.length>1&&!v.at(-1)&&!v.at(-2)?'easy':v.length>2&&v.slice(-3).every(Boolean)?'quick':'normal'};
+const facts=line=>{const s=T.s,p=!!s.mod,ws=p?MODULES[s.mod-1].words:MODULES.filter(m=>m.id<=(s.need||28)).slice(-2).flatMap(m=>m.words),n=T.log.filter(m=>m.me).length,past=line==null?T.log:T.log.slice(0,-1);
+  return{scene:{person:s.person,place:s.place,goal:s.goal,others:s.others,tone:s.tone},twist:T.twist,practice:p,known:ALL.filter(w=>S.done.includes(w.id)||p&&w.mod<=s.mod).map(w=>w.st[1]),missed:S.mine.slice(0,3).map(w=>w.ro),
+  style:ws.slice(0,10).map(w=>w.st[0]),stiff:ws.filter(w=>w.tb[0]!=w.st[0]).slice(0,5).map(w=>w.tb[0]),openings:S.opens||[],said:T.log.filter(m=>!m.me).map(m=>m.ml),level:level(),turnsLeft:(p?5:10)-n,log:past.map(m=>({me:!!m.me,text:m.ml||m.ro})),line}};
+const ask=async line=>{const me=T;T.ph='think';T.err='';T.last=line;draw();
+  try{const f=facts(line);let r=await brain('talk',f);if(!on(me))return;
+    /* the AI is told not to repeat itself, but it forgets. Ask once more */
+    if(r?.reply?.ml&&!r.done&&f.said.some(x=>like(x,r.reply.ml)>.85)){r=await brain('talk',f);if(!on(me))return}
+    if(r?.blocked){T.err='This scene can\'t be played. End the call and try another one.';return draw()}if(!r?.reply?.ml)throw 0;if(line==null)S.opens=[r.reply.ml,...S.opens||[]].slice(0,3);
+    if(line!=null){const u=T.log[T.log.length-1];u.v=r.verdict in PTS?r.verdict:'natural';score(u.v);if(u.v!='natural'&&r.better?.ro){u.better=r.better.ro;u.bml=r.better.ml;addMine(r.better.ml,r.better.ro,r.better.en,'You missed this in '+T.s.name.toLowerCase())}}
+    if(!T.help&&T.pat<=0)return gaveUp();
+    const w=r.new_word,out=line!=null&&!r.done&&f.turnsLeft<=0,fin=r.done&&line!=null||out;T.sug=(r.suggestions||[]).slice(0,3);if(fin)end(!out);if(out)T.hung=T.out=true;talk([r.reply.ml,r.reply.ro,r.reply.en],w?.ml?[w.ml,w.ro,w.en]:null,fin)
+  }catch(e){if(!on(me))return;T.err=e?.code=='rate_limited'?'Too many requests just now. Wait a little, then try again.':e?.code=='not_granted'?'Live AI wasn\'t allowed. End the call and try again.':'The line dropped for a moment.';draw()}
+  save()};
+const speak=(ml,ro)=>{deaf();T.log.push({me:1,ml,ro});ask(ml||ro)};
+const makeScene=async()=>{own.text=$('sit').value.trim();own.err='';if(!own.text){own.err='Type a situation, or tap one below.';return draw()}
+  const base={...SAMPLE_TALK};if(!AI()){own.s=base;S.v='preview';return draw()}own.busy=true;draw();
+  try{const r=await brain('scene',{text:own.text});
+    if(r.blocked)own.err='Ooru can\'t play that one. Try another situation.';else{own.s={...base,turns:null,need:9,person:r.person,place:r.place,goal:r.goal,others:r.others||'Nobody',tone:r.tone,twists:r.twists||[],voice:r.voice,face:r.voice=='male'?'chai':'market'};own.ai=true;if(S.v=='own')S.v='preview'}
+  }catch(e){own.err=e?.code=='not_granted'?'Live AI wasn\'t allowed, so you can\'t use your own situation yet.':'The AI didn\'t answer. Try again.'}own.busy=false;draw()};
+
+const go=v=>{if(S.v=='chat'&&v!='chat')hush();if(v=='home'||v=='words')review=null;S.v=v;draw()};
+const A={go,play:p=>play(p),slow:p=>play(p,1),begin:()=>go('home'),
+check(){review=null;L={steps:['1.1','2.1','3.1','5.2','13.4','21.2'].map(i=>X.pick(LINE[i])),i:0,right:0,n:0,back:'level',end(){if(L.right>4)S.all=true;go('checked')}};step()},
+less:p=>{const[a,b]=p.split(',');start(+a,+b)},
+pick(p){if(Q.pick!=null)return;Q.pick=+p;const o=Q.o[p];if(!Q.again)L.n++;if(o.ok){if(!Q.again)L.right++;if(review)S.mine=S.mine.filter(w=>w.ml!=Q.w.st[0])}else{if(Q.w)addMine(Q.w.st[0],Q.w.st[1],Q.w.en,'You mixed this up in a lesson');if(!L.end)L.steps.push({...Q,again:1,o:shuffle(Q.o)})}if(Q.k!='mean'&&o.ok)play(o.ml);draw()},
+pair(p){Q.miss=null;if(!Q.sel||Q.sel[0]==p[0]){Q.sel=p;if(p[0]=='l')play(Q.l[p.slice(1)].ml);return draw()}const a=Q[Q.sel[0]][Q.sel.slice(1)],b=Q[p[0]][p.slice(1)];if(a.en==b.en)Q.got.push(a.en);else Q.miss=p;Q.sel=null;draw()},
+next(){if(!solved())return;if(Q.w&&Q.k!='card'&&Q.o[Q.pick].ok&&!S.done.includes(Q.w.id))S.done.push(Q.w.id);L.i++;step()},
+mic(){if(L.mic=='live')return;const me=L,i=L.i,w=Q.w;au.pause();L.mic='live';draw();hearOnce((x,f)=>{dropMic();if(L!==me||L.i!=i||S.v!='lesson')return;L.mic=!x||f?'':Math.max(like(x,w.st[0]),like(x,w.st[1]),like(x,w.tb[0]))>.5?'good':'bad';draw()})},
+copyfix(){const t='Ooru corrections\n'+Object.entries(S.fix).map(([i,x])=>`${i} ${LINE[i].en}: ${LINE[i].st[1]} -> ${x}`).join('\n');navigator.clipboard?.writeText(t).then(()=>{S.copied=1;draw();S.copied=0}).catch(()=>{prompt('Copy this',t)})},
+scene:p=>{newTalk(SCENES.find(s=>s.id==p));go('intro')},
+help:p=>{T.help=!!p;draw()},live:p=>{T.live=!!p;draw()},start:()=>{wake();begin()},again:()=>{newTalk(T.s,{help:T.help,live:T.live});wake();begin()},
+say:p=>T.live?speak(T.sug[p].ml,T.sug[p].ro):scripted(T.s.turns[T.i].o[p]),retry(){T.err='';if(T.ear){T.ear=false;return listen()}ask(T.last)},
+mute(){T.mute=!T.mute;T.quiet=0;deaf();if(T.ph=='listen')T.mute?draw():listen();else draw()},cap(){T.cap=!T.cap;draw()},hint(){T.hint=!T.hint;draw()},again2(){deaf();talk()},
+hang(){if(!T.log.some(m=>m.me))return go('talk');hush();if(!T.over)end(false);T.hung=true;go('result')},
+practice:p=>{newTalk(PRACTICE[p]);go('intro')},
+show:p=>{T.log[p].show=1;draw()},keep:p=>{const m=T.log[p];m.kept=1;addMine(...m.w,'You saved this while talking');draw()},
+chip:p=>{own.text=p;own.err='';draw()},make:()=>makeScene(),
+okscene(){for(const k of['person','place','goal','others'])own.s[k]=$('f-'+k).value.trim()||own.s[k];newTalk(own.s,{live:!!own.ai&&AI()});go('intro')},
+review(){review=1;L={steps:S.mine.slice(0,6).map(w=>X.pick(ALL.find(x=>x.st[0]==w.ml)||{st:[w.ml,w.ro],tb:[w.ml,w.ro],en:w.en,id:w.ml,mod:9,note:''})),i:0,right:0,n:0,back:'words',end(){review=null;go('words')}};step()},
+unlock:()=>{S.all=true;draw()},reset:()=>{S=fresh();draw()}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.p)});
+app.addEventListener('input',e=>{if(e.target.id=='sit')own.text=e.target.value;const f=e.target.dataset.fix;if(f){const v=e.target.value.trim();v?S.fix[f]=v:delete S.fix[f];save();const n=Object.keys(S.fix).length,b=app.querySelector('[data-a=copyfix]');b.disabled=!n;b.textContent=`Copy my ${n||''} change${n==1?'':'s'}`}});
+
+/* jump list, for reviewing screens */
+const at=(m,p,k)=>{start(m,p);L.i=Math.max(0,L.steps.findIndex(x=>x.k==k));step()};
+const demo=(id,help)=>{newTalk(SCENES.find(s=>s.id==id),{help,live:false});begin()};
+const J=[['Welcome',()=>go('welcome')],['Pick your level',()=>go('level')],['Book learner check',A.check],['Modules',()=>go('home')],['New line',()=>at(2,0,'card')],['What does it mean',()=>at(2,0,'mean')],['How do you say it',()=>at(4,0,'pick')],['Tap the pairs',()=>at(10,2,'match')],['Friend or book',()=>at(7,0,'local')],['What would you say',()=>at(22,2,'sit')],['Which reply fits',()=>at(23,2,'chat')],['Check the wording',()=>go('fixes')],['Scenes',()=>{S.all=true;go('talk')}],['Scene setup',()=>A.scene('auto')],['Practice call',()=>A.practice(25)],['Talk, help on',()=>demo('chai',true)],['Talk, patience on',()=>demo('auto',false)],
+['They switched',()=>{newTalk(SCENES.find(x=>x.id=='auto'),{help:false,live:false});init();for(let i=0;i<3;i++){const t=T.s.turns[i];sayLine(t.o.find(o=>o[3]=='english'),'english',t.o.find(o=>o[3]=='natural'))}end(false,T.s.quit);T.sec=102;go('result')}],['Your own situation',()=>go('own')],['My words',()=>go('words')],['Progress',()=>go('me')]];
+let cur=0;$('jump').innerHTML=J.map((j,i)=>`<button data-i="${i}">${j[0]}</button>`).join('');
+$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;J[cur][1]();$('rev').open=false});
+let lastV='';
+const BARE=['welcome','level','checked','lesson','chat'];
+function draw(){save();const k=S.v+(L?.i??'')+(Q?.k??''),same=k==lastV;lastV=k;const bare=BARE.includes(S.v);
+ app.className='shell'+(bare?' bare':'');app.innerHTML=(bare?'':nav())+`<main>${V[S.v]()}</main>`;
+ if(!same)scrollTo(0,0);}
+/* keyboard: 1-4 picks an answer or a reply, Enter continues */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const n=+e.key-1;if(n>=0&&n<4){const b=app.querySelector(`[data-a=pick][data-p="${n}"],[data-a=say][data-p="${n}"],[data-a=sug][data-p="${n}"]`);if(b&&!b.disabled)b.click()}
+ else if(e.key=='Enter'&&e.target.tagName!='BUTTON'){const b=app.querySelector('[data-a=next]');if(b&&!b.disabled)b.click()}});
+setInterval(()=>{const c=$('clock');if(c&&!T.over)c.textContent=tick()},500);
+if(S.pend&&Date.now()-S.pend.t<120000){newTalk(S.pend.s,{help:S.pend.help,live:false,wasLive:S.pend.live,note:'Pick up where you left off. Start the call again.'});S.v='intro'}S.pend=null;
+if(!hosted){$('rev').hidden=true;fetch('api/status').then(q=>q.json()).then(j=>{srv=j;if(j.voice)micOff=!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);if(['intro','own','welcome'].includes(S.v))draw()}).catch(()=>{})}
+draw();
+}
+</script></body></html>
